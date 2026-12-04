@@ -1,0 +1,26 @@
+  skip BTCUSDT BTCUSDT-30m-2026-11: download failed: https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/30m/BTCUSDT-30m-2026-11.zip
+BTCUSDT: 119735 bars 2020-01-01 00:00:00+00:00 -> 2026-10-31 23:30:00+00:00
+BTCUSDT: 4250 trades re-derived, fills and exits match, max trades per day 2, stop hits 14
+  skip ETHUSDT ETHUSDT-30m-2026-11: download failed: https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/30m/ETHUSDT-30m-2026-11.zip
+ETHUSDT: 119735 bars 2020-01-01 00:00:00+00:00 -> 2026-10-31 23:30:00+00:00
+ETHUSDT: 4330 trades re-derived, fills and exits match, max trades per day 2, stop hits 0
+  skip SOLUSDT SOLUSDT-30m-2020-03: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-03.zip
+  skip SOLUSDT SOLUSDT-30m-2020-01: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-01.zip
+  skip SOLUSDT SOLUSDT-30m-2020-02: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-02.zip
+  skip SOLUSDT SOLUSDT-30m-2020-06: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-06.zip
+  skip SOLUSDT SOLUSDT-30m-2020-07: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-07.zip
+  skip SOLUSDT SOLUSDT-30m-2020-04: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-04.zip
+  skip SOLUSDT SOLUSDT-30m-2026-11: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2026-11.zip
+  skip SOLUSDT SOLUSDT-30m-2020-05: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-05.zip
+SOLUSDT: 109048 bars 2020-08-11 06:00:00+00:00 -> 2026-10-31 23:30:00+00:00
+SOLUSDT: 4088 trades re-derived, fills and exits match, max trades per day 2, stop hits 0
+NQ=F: 2251 bars 2026-09-25 04:00:00+00:00 -> 2026-12-04 14:57:43+00:00
+NQ=F: 86 trades re-derived, fills and exits match, max trades per day 2, stop hits 12
+ES=F: 2253 bars 2026-09-25 04:00:00+00:00 -> 2026-12-04 14:57:47+00:00
+ES=F: 88 trades re-derived, fills and exits match, max trades per day 2, stop hits 0
+YM=F: 2247 bars 2026-09-25 04:00:00+00:00 -> 2026-12-04 14:57:47+00:00
+YM=F: 94 trades re-derived, fills and exits match, max trades per day 2, stop hits 1
+QQQ: 763 bars 2026-09-11 13:30:00+00:00 -> 2026-12-04 15:07:53+00:00
+QQQ: 53 trades re-derived, fills and exits match, max trades per day 2, stop hits 0
+SPY: 762 bars 2026-09-11 13:30:00+00:00 -> 2026-12-04 15:07:52+00:00
+SPY: 54 trades re-derived, fills and exits match, max trades per day 2, stop hits 0

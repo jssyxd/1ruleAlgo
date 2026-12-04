@@ -1,0 +1,17 @@
+# 访问令牌，绝不入库
+githubToken.md
+*.token
+.env
+
+# 上游 alphakiln 克隆，不随本仓库分发
+repo/
+
+# 可复现的下载缓存
+audit/cache/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 本地 agent 会话目录
+.pi/

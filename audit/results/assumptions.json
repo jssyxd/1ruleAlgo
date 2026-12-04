@@ -1,0 +1,8 @@
+[
+  "The 50-bar window uses completed bars only, so bar t never sees its own high or low.",
+  "A stop order fills at the level, or at the bar open when the open is already beyond it.",
+  "When one bar reaches both the long and the short level, the level closer to the bar open fills first.",
+  "The fixed stop can only bind inside the entry bar, because the next bar exits at market open.",
+  "A trading day resets at day_boundary_utc_hour, which stands in for the undefined session boundary.",
+  "One contract per trade, no compounding, no position sizing."
+]

@@ -1,0 +1,52 @@
+# 1ruleAlgo
+
+One Rule, One Bar 突破策略的规格、独立审计与可复跑的回测工具。
+
+规则来自 Breakout Trading Academy 的公开文章与 @onlybreakouts 的 X 帖子。本仓库不包含原策略的代码或数据，只包含对它的独立检验。
+
+## 内容
+
+| 路径 | 说明 |
+| --- | --- |
+| `strategy/one_rule_one_bar.md` | 策略规格。原文规则、本项目对未定义项的取值、参数表、各市场止损换算、数据要求、已知风险 |
+| `audit/one_bar_audit.py` | 回测主程序。规则实现加敏感性变体 |
+| `audit/verify_sim.py` | 从原始 K 线重新推导每笔成交并断言一致 |
+| `audit/published_numbers.py` | 公开数字的算术检验 |
+| `audit/side_breakdown.py` | 多空拆分与市场漂移对照 |
+| `audit/stop_reachability.py` | 止损距离与 K 线振幅的关系 |
+| `audit/results/` | 指标、覆盖度、逐笔成交、假设清单 |
+| `对话.html` | 本项目全部会话的汇总记录 |
+
+## 重跑
+
+需要 Python 3.11 或 3.12，以及 pandas 和 numpy。
+
+```shell
+python3 audit/one_bar_audit.py --out audit/results --cache audit/cache
+python3 audit/verify_sim.py
+python3 audit/published_numbers.py
+python3 audit/side_breakdown.py
+python3 audit/stop_reachability.py
+```
+
+数据从 Binance Vision 与 Yahoo Finance 免费下载到 `audit/cache/`，该目录不入库。Binance 月线在当月结束后才有，脚本会跳过缺失月份并打印。
+
+## 结论摘要
+
+- 规则在加密样本里有真实但很小的毛效应，每笔 5 至 11 个基点，低于现货往返成本。
+- NQ 的结果被一个未写明的 K 线内止损规则主导，同一批成交在两种假设下符号相反。
+- 公开证据没有期间、笔数与成本口径，标题数字来自样本内优化。
+- 同一条 X 线程里有 2026 年单合约亏损约 $15,000、回撤接近 $40,000 的独立报告。
+
+完整论证见 `对话.html` 与 `strategy/one_rule_one_bar.md`。
+
+## 依赖与归属
+
+- 回测工具只用 pandas 与 numpy。
+- AlphaKiln 是上游依赖，用 `pip install alphakiln` 获取，本仓库不分发其源码。
+- 规则文本的版权归 Breakout Trading Academy 所有，这里只引用其公开描述用于审计。
+- 保证金数字来自 futuresspecs.com 对 CME 数据的引用，属二手来源。
+
+## 安全
+
+`githubToken.md` 与任何令牌文件都不入库，见 `.gitignore`。令牌一旦出现在聊天记录或明文文件里，用完应当轮换。
