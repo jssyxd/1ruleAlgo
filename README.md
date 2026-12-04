@@ -16,6 +16,7 @@ One Rule, One Bar 突破策略的规格、独立审计与可复跑的回测工�
 | `audit/stop_reachability.py` | 止损距离与 K 线振幅的关系 |
 | `audit/results/` | 指标、覆盖度、逐笔成交、假设清单 |
 | `对话.html` | 本项目全部会话的汇总记录 |
+| `vendor/alphakiln/` | 上游 AlphaKiln v0.3.1 的源码快照，见"上游快照"一节 |
 
 ## 重跑
 
@@ -40,10 +41,17 @@ python3 audit/stop_reachability.py
 
 完整论证见 `对话.html` 与 `strategy/one_rule_one_bar.md`。
 
+## 上游快照
+
+`vendor/alphakiln/` 是 AlphaKiln 的源码快照，取自 `github.com/GSX-Eis/alphakiln`，提交 `224a3f17dcb191e19414d1d6f7803284646f4252`，版本 0.3.1，共 850 个文件。
+
+- 版权归其作者所有，按 Apache License 2.0 授权。`vendor/alphakiln/LICENSE` 与 `vendor/alphakiln/NOTICE` 原样保留。
+- 快照不带 git 历史。要跟上游更新，删除该目录后重新克隆，或在该目录里执行 `git init` 并添加上游远端。
+- 本项目自己的改动都在 `strategy/`、`audit/` 与根目录文件里，没有改动快照内容。
+
 ## 依赖与归属
 
 - 回测工具只用 pandas 与 numpy。
-- AlphaKiln 是上游依赖，用 `pip install alphakiln` 获取，本仓库不分发其源码。
 - 规则文本的版权归 Breakout Trading Academy 所有，这里只引用其公开描述用于审计。
 - 保证金数字来自 futuresspecs.com 对 CME 数据的引用，属二手来源。
 

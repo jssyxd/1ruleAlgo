@@ -1,0 +1,662 @@
+"""Unit tests for portfolio-overlay logic in VectorBTBacktestRunner.
+
+Covers turnover-control selection (banding hysteresis + tranche throttle),
+risk-aware weighting (inverse-vol / signal / max-weight cap) and the
+endogenous tail-risk exposure schedule (vol targeting / drawdown control).
+These exercise the pure overlay helpers without running a full VectorBT
+simulation so they stay fast and deterministic.
+"""
+
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from factor_synthesis.vectorbt_adapter.backtest_runner import VectorBTBacktestRunner
+from factor_synthesis.vectorbt_adapter.equity_runner import (
+    compute_exposure_by_date,
+    load_external_regime_signal,
+    mvo_weights,
+    parse_overlay_config,
+    shrunk_covariance,
+    trailing_volatility,
+)
+from utils.trading_calendar import TradingCalendar
+
+
+def _runner(overlay: dict) -> VectorBTBacktestRunner:
+    cfg = {"top_k_strategy": {"top_k": 5, **overlay}}
+    return VectorBTBacktestRunner(cfg)
+
+
+class TestOverlayConfig:
+    def test_defaults_inactive(self):
+        runner = _runner({})
+        assert runner.overlay_active is False
+
+    def test_banding_activates(self):
+        runner = _runner({"banding": {"enabled": True}})
+        assert runner.overlay_active is True
+
+    def test_equal_weight_not_active(self):
+        runner = _runner({"weighting": {"scheme": "equal"}})
+        assert runner.overlay_active is False
+
+    def test_inverse_vol_activates(self):
+        runner = _runner({"weighting": {"scheme": "inverse_vol"}})
+        assert runner.overlay_active is True
+
+    def test_raw_score_activates(self):
+        runner = _runner({"weighting": {"scheme": "raw_score"}})
+        assert runner.overlay_active is True
+
+    def test_max_weight_activates(self):
+        runner = _runner({"weighting": {"max_weight": 0.2}})
+        assert runner.overlay_active is True
+
+    def test_single_tranche_not_active(self):
+        runner = _runner({"tranches": {"enabled": True, "n_tranches": 1}})
+        assert runner.overlay_active is False
+
+
+class TestSelectionOverlays:
+    def _ranked(self, n: int) -> pd.Series:
+        return pd.Series(
+            np.linspace(1.0, 0.0, n),
+            index=[f"S{i:03d}" for i in range(n)],
+        )
+
+    def test_no_overlay_is_plain_topk(self):
+        runner = _runner({})
+        ranked = self._ranked(100)
+        # overlay inactive -> helper still mirrors head(k) when called directly
+        selected = runner._select_with_overlays(ranked, 5, set())
+        assert selected == ["S000", "S001", "S002", "S003", "S004"]
+
+    def test_banding_retains_held_in_sell_band(self):
+        runner = _runner(
+            {"banding": {"enabled": True, "buy_rank_pct": 0.04, "sell_rank_pct": 0.10}}
+        )
+        ranked = self._ranked(100)
+        # A held name now ranked 7th (inside 10% sell band) should be retained
+        held = {"S007"}
+        selected = runner._select_with_overlays(ranked, 5, held)
+        assert "S007" in selected
+        assert len(selected) == 5
+
+    def test_banding_fills_topk_from_empty_book(self):
+        runner = _runner(
+            {"banding": {"enabled": True, "buy_rank_pct": 0.04, "sell_rank_pct": 0.10}}
+        )
+        selected = runner._select_with_overlays(self._ranked(100), 5, set())
+        assert selected == ["S000", "S001", "S002", "S003", "S004"]
+
+    def test_banding_drops_held_outside_sell_band(self):
+        runner = _runner(
+            {"banding": {"enabled": True, "buy_rank_pct": 0.04, "sell_rank_pct": 0.10}}
+        )
+        ranked = self._ranked(100)
+        held = {"S050"}  # ranked 50th, far outside 10% band
+        selected = runner._select_with_overlays(ranked, 5, held)
+        assert "S050" not in selected
+
+    def test_tranche_throttles_new_entries(self):
+        base = {"banding": {"enabled": True, "buy_rank_pct": 0.10, "sell_rank_pct": 0.20}}
+        ranked = self._ranked(100)
+        held = {"S050", "S051", "S052"}  # all stale, would all be replaced
+        no_tranche = _runner(base)
+        full = no_tranche._select_with_overlays(ranked, 5, held)
+        new_full = [s for s in full if s not in held]
+
+        tranche = _runner({**base, "tranches": {"enabled": True, "n_tranches": 5}})
+        throttled = tranche._select_with_overlays(ranked, 5, held)
+        new_throttled = [s for s in throttled if s not in held]
+        # tranche throttle must not add more new names than the no-throttle case
+        assert len(new_throttled) <= len(new_full)
+        assert len(new_throttled) <= 1  # ceil(5/5) == 1
+
+    def test_selection_diagnostic_keeps_actual_books(self):
+        runner = _runner({})
+        runner._record_selection_diagnostic(
+            date=pd.Timestamp("2023-01-03"),
+            pool_count=3,
+            valid_score_count=3,
+            tradeable_count=3,
+            ranked=pd.Series([3.0, 2.0, 1.0], index=["C", "A", "B"]),
+            selected=["C", "A"],
+            previous_holdings={"A", "B"},
+        )
+        row = runner._selection_diagnostics[0]
+        assert row["selected_stocks"] == ["A", "C"]
+        assert row["previous_holdings"] == ["A", "B"]
+
+
+class TestWeighting:
+    def test_mvo_records_fallback_state(self, monkeypatch):
+        runner = _runner({"weighting": {"scheme": "mvo", "max_weight": 0.2}})
+        monkeypatch.setattr(runner, "_mvo_weights", lambda *args, **kwargs: None)
+        selected = ["A", "B", "C", "D", "E"]
+
+        weights = runner._compute_overlay_weights(
+            selected,
+            pd.Series([5, 4, 3, 2, 1], index=selected),
+            pd.DataFrame(),
+            "2024-01-02",
+        )
+
+        assert sum(weights.values()) == pytest.approx(1.0)
+        assert runner._mvo_diagnostics == [
+            {"date": "2024-01-02", "state": "fallback_signal"}
+        ]
+
+    def test_equal_weights_sum_to_one(self):
+        runner = _runner({"weighting": {"scheme": "equal"}})
+        w = runner._compute_overlay_weights(["A", "B", "C", "D"], pd.Series(dtype=float), pd.DataFrame(), None)
+        assert abs(sum(w.values()) - 1.0) < 1e-9
+        assert all(abs(v - 0.25) < 1e-9 for v in w.values())
+
+    def test_signal_weighting_monotonic(self):
+        runner = _runner({"weighting": {"scheme": "signal"}})
+        # selected is already best-first
+        w = runner._compute_overlay_weights(["A", "B", "C"], pd.Series(dtype=float), pd.DataFrame(), None)
+        assert w["A"] > w["B"] > w["C"]
+        assert abs(sum(w.values()) - 1.0) < 1e-9
+
+    def test_raw_score_preserves_positive_magnitudes(self):
+        runner = _runner({"weighting": {"scheme": "raw_score"}})
+        w = runner._compute_overlay_weights(
+            ["A", "B", "C"], pd.Series({"A": 2.0, "B": 6.0, "C": -1.0}), pd.DataFrame(), None
+        )
+        assert w == {"A": 0.25, "B": 0.75, "C": 0.0}
+
+    def test_raw_score_falls_back_equal_when_no_positive_score(self):
+        runner = _runner({"weighting": {"scheme": "raw_score"}})
+        w = runner._compute_overlay_weights(
+            ["A", "B"], pd.Series({"A": float("nan"), "B": -1.0}), pd.DataFrame(), None
+        )
+        assert w == {"A": 0.5, "B": 0.5}
+
+    def test_inverse_vol_weighting(self):
+        dates = pd.date_range("2023-01-01", periods=40, freq="B")
+        # A: low vol (small wiggle), B: high vol (big wiggle)
+        a = 100 + np.sin(np.arange(40)) * 0.1
+        b = 100 + np.sin(np.arange(40)) * 5.0
+        price = pd.DataFrame({"A": a, "B": b}, index=dates)
+        runner = _runner({"weighting": {"scheme": "inverse_vol", "vol_lookback_days": 20}})
+        w = runner._compute_overlay_weights(["A", "B"], pd.Series(dtype=float), price, dates[-1])
+        assert w["A"] > w["B"]  # low-vol name gets more weight
+        assert abs(sum(w.values()) - 1.0) < 1e-9
+
+    def test_max_weight_cap_redistributes(self):
+        runner = _runner({"weighting": {"scheme": "signal", "max_weight": 0.3}})
+        w = runner._compute_overlay_weights(["A", "B", "C", "D"], pd.Series(dtype=float), pd.DataFrame(), None)
+        assert all(v <= 0.3 + 1e-9 for v in w.values())
+        assert abs(sum(w.values()) - 1.0) < 1e-9
+
+    def test_max_weight_cap_infeasible_falls_back_equal(self):
+        runner = _runner({"weighting": {"scheme": "signal"}})
+        # cap * n < 1 -> infeasible -> equal weight
+        capped = runner._apply_max_weight_cap({"A": 0.6, "B": 0.4}, 0.1)
+        assert abs(capped["A"] - 0.5) < 1e-9
+        assert abs(capped["B"] - 0.5) < 1e-9
+
+
+class TestExposureSchedule:
+    def _returns(self, vals) -> pd.Series:
+        dates = pd.date_range("2023-01-01", periods=len(vals), freq="B")
+        return pd.Series(vals, index=dates)
+
+    def test_vol_targeting_scales_down_high_vol(self):
+        runner = _runner(
+            {
+                "risk_overlay": {
+                    "vol_targeting": {
+                        "enabled": True,
+                        "target_annual_vol": 0.10,
+                        "lookback_days": 10,
+                        "min_exposure": 0.1,
+                        "max_exposure": 1.0,
+                    }
+                }
+            }
+        )
+        # high realized vol -> exposure < 1
+        rng = np.random.default_rng(0)
+        rets = self._returns(rng.normal(0, 0.05, 60))
+        reb_dates = list(rets.index[::10])
+        exposure = runner._compute_exposure_by_date(rets, reb_dates, pd.DataFrame(), [])
+        later = [v for d, v in exposure.items() if d > rets.index[15]]
+        assert later
+        assert all(v < 1.0 for v in later)
+
+    def test_drawdown_control_derisks(self):
+        runner = _runner(
+            {
+                "risk_overlay": {
+                    "drawdown_control": {
+                        "enabled": True,
+                        "derisk_dd": -0.05,
+                        "derisk_exposure": 0.5,
+                        "exit_dd": -0.50,
+                        "reentry_dd": -0.02,
+                    }
+                }
+            }
+        )
+        # steady losses build a drawdown beyond -5%
+        rets = self._returns([-0.01] * 40)
+        reb_dates = list(rets.index[::5])
+        exposure = runner._compute_exposure_by_date(rets, reb_dates, pd.DataFrame(), [])
+        later = [v for d, v in exposure.items() if d > rets.index[20]]
+        assert later
+        assert all(v <= 0.5 + 1e-9 for v in later)
+
+    def test_no_risk_overlay_returns_unit_exposure(self):
+        runner = _runner({"banding": {"enabled": True}})
+        rets = self._returns([0.001] * 30)
+        reb_dates = list(rets.index[::5])
+        exposure = runner._compute_exposure_by_date(rets, reb_dates, pd.DataFrame(), [])
+        assert all(abs(v - 1.0) < 1e-9 for v in exposure.values())
+
+
+class TestPartialRebalance:
+    def test_activates_overlay(self):
+        runner = _runner({"partial_rebalance": {"enabled": True, "trade_rate": 0.3}})
+        assert runner.overlay_active is True
+        assert runner.overlay["partial_rebalance"]["trade_rate"] == 0.3
+
+    def test_blend_moves_partially_toward_target(self):
+        runner = _runner(
+            {"partial_rebalance": {"enabled": True, "trade_rate": 0.5, "min_weight": 0.0}}
+        )
+        prev = {"A": 0.5, "B": 0.5}
+        target = {"B": 0.5, "C": 0.5}
+        blended = runner._blend_partial_rebalance(target, prev)
+        assert abs(blended["A"] - 0.25) < 1e-9
+        assert abs(blended["B"] - 0.50) < 1e-9
+        assert abs(blended["C"] - 0.25) < 1e-9
+        assert abs(sum(blended.values()) - 1.0) < 1e-9
+
+    def test_empty_book_jumps_to_target(self):
+        runner = _runner({"partial_rebalance": {"enabled": True, "trade_rate": 0.3}})
+        target = {"A": 0.5, "B": 0.5}
+        assert runner._blend_partial_rebalance(target, {}) == target
+
+    def test_dust_positions_liquidated_and_renormalized(self):
+        runner = _runner(
+            {"partial_rebalance": {"enabled": True, "trade_rate": 0.5, "min_weight": 0.05}}
+        )
+        prev = {"A": 0.04, "B": 0.96}  # A is decaying out
+        target = {"B": 1.0}
+        blended = runner._blend_partial_rebalance(target, prev)
+        # A blends to 0.02 < min_weight -> dropped, B renormalized to 1.0
+        assert "A" not in blended
+        assert abs(blended["B"] - 1.0) < 1e-9
+
+    def test_geometric_convergence_to_target(self):
+        runner = _runner(
+            {"partial_rebalance": {"enabled": True, "trade_rate": 0.5, "min_weight": 0.0}}
+        )
+        weights = {"A": 1.0}
+        target = {"B": 1.0}
+        for _ in range(12):
+            weights = runner._blend_partial_rebalance(target, weights)
+        assert weights.get("B", 0.0) > 0.999
+
+
+class TestCrisisGuard:
+    def _runner_cg(self, **cg_kwargs) -> VectorBTBacktestRunner:
+        cg = {
+            "enabled": True,
+            "min_triggers": 2,
+            "derisk_exposure": 0.3,
+            "hard_exit_triggers": 3,
+            "cooldown_days": 2,
+            "signals": {
+                # DB-backed signals off so unit tests stay offline.
+                "limit_down": {"enabled": False},
+                "turnover_collapse": {"enabled": False},
+                "breadth": {"enabled": True, "loss_threshold": -0.05, "breadth_threshold": 0.4},
+                "spread": {"enabled": False},
+            },
+        }
+        cg.update(cg_kwargs)
+        return _runner({"risk_overlay": {"crisis_guard": cg}})
+
+    def test_activates_risk_overlay(self):
+        runner = self._runner_cg()
+        assert runner.overlay_active is True
+        assert runner._risk_overlay_active(runner.overlay) is True
+
+    def test_single_signal_below_min_triggers_keeps_full_exposure(self):
+        runner = self._runner_cg(min_triggers=2)
+        dates = pd.date_range("2023-01-02", periods=10, freq="B")
+        # all 4 pool names crash every day -> breadth fires, but it is the
+        # only enabled signal and min_triggers=2 -> never de-risk
+        price = pd.DataFrame(
+            {f"S{i}": 100 * (0.9 ** np.arange(len(dates))) for i in range(4)}, index=dates
+        )
+        rets = pd.Series(-0.02, index=dates)
+        exposure = runner._compute_exposure_by_date(rets, list(dates[2:]), price, list(price.columns))
+        assert all(abs(v - 1.0) < 1e-9 for v in exposure.values())
+
+    def test_min_triggers_one_breadth_derisks_with_cooldown(self):
+        runner = self._runner_cg(min_triggers=1, hard_exit_triggers=9, cooldown_days=2)
+        dates = pd.date_range("2023-01-02", periods=12, freq="B")
+        # crash for the first 4 days, flat afterwards
+        path = [0.9] * 4 + [1.0] * 8
+        levels = 100 * np.cumprod(path)
+        price = pd.DataFrame({f"S{i}": levels for i in range(4)}, index=dates)
+        rets = pd.Series(0.0, index=dates)
+        reb = list(dates)
+        exposure = runner._compute_exposure_by_date(rets, reb, price, list(price.columns))
+        # day after a crash day -> derisk_exposure
+        assert abs(exposure[dates[2]] - 0.3) < 1e-9
+        # cooldown keeps the book de-risked right after the crash stops
+        assert abs(exposure[dates[5]] - 0.3) < 1e-9
+        assert abs(exposure[dates[6]] - 0.3) < 1e-9
+        # exposure recovers once cooldown has elapsed
+        assert abs(exposure[dates[-1]] - 1.0) < 1e-9
+
+    def test_hard_exit_zeroes_exposure(self):
+        runner = self._runner_cg(min_triggers=1, hard_exit_triggers=1, cooldown_days=0)
+        dates = pd.date_range("2023-01-02", periods=6, freq="B")
+        levels = 100 * np.cumprod([0.9] * 6)
+        price = pd.DataFrame({f"S{i}": levels for i in range(4)}, index=dates)
+        rets = pd.Series(0.0, index=dates)
+        exposure = runner._compute_exposure_by_date(rets, list(dates[2:]), price, list(price.columns))
+        assert all(v == 0.0 for v in exposure.values())
+
+
+class TestEquityRunnerInvariantsAndAnnualization:
+    @staticmethod
+    def _panel(n_bars: int = 30, n_assets: int = 4, seed: int = 19) -> tuple[pd.DataFrame, pd.Series]:
+        rng = np.random.default_rng(seed)
+        dates = pd.bdate_range("2024-01-02", periods=n_bars)
+        cols = [f"S{i}" for i in range(n_assets)]
+        rets_mat = rng.normal(0.0005, 0.02, size=(n_bars, n_assets))
+        prices = 100.0 * np.cumprod(1.0 + rets_mat, axis=0)
+        return pd.DataFrame(prices, index=dates, columns=cols), pd.Series(rets_mat.mean(axis=1), index=dates)
+
+    @pytest.mark.parametrize("tamper_mode", ["scale_100x", "nan_future", "scale_0_01x"])
+    def test_prefix_invariance_causal_slicing_2a1_ce1(self, tamper_mode: str) -> None:
+        """2A1-CE1 (I1): Future perturbations after T1 must not alter outputs at t <= T1."""
+        price_df, port_rets = self._panel(n_bars=30, n_assets=4, seed=23)
+        stocks, cutoff_idx = list(price_df.columns), 19
+        t1 = price_df.index[cutoff_idx]
+        trunc_prices, trunc_rets = price_df.iloc[: cutoff_idx + 1].copy(), port_rets.iloc[: cutoff_idx + 1].copy()
+        tamp_prices, tamp_rets = price_df.copy(), port_rets.copy()
+        if tamper_mode == "scale_100x":
+            tamp_prices.iloc[cutoff_idx + 1 :] *= 100.0
+            tamp_rets.iloc[cutoff_idx + 1 :] = 2.5
+        elif tamper_mode == "nan_future":
+            tamp_prices.iloc[cutoff_idx + 1 :], tamp_rets.iloc[cutoff_idx + 1 :] = np.nan, np.nan
+        else:
+            tamp_prices.iloc[cutoff_idx + 1 :] *= 0.01
+            tamp_rets.iloc[cutoff_idx + 1 :] = -0.95
+
+        runner = _runner({
+            "weighting": {"scheme": "mvo", "vol_lookback_days": 15,
+                          "mvo": {"cov_lookback_days": 20, "cov_min_obs": 10, "style_dev_limit": None, "industry_dev_limit": None}},
+            "risk_overlay": {
+                "vol_targeting": {"enabled": True, "target_annual_vol": 0.15, "lookback_days": 10, "min_exposure": 0.2, "max_exposure": 1.0},
+                "drawdown_control": {"enabled": True, "derisk_dd": -0.02, "derisk_exposure": 0.5, "exit_dd": -0.20, "reentry_dd": -0.01},
+                "breadth_filter": {"enabled": True, "loss_threshold": -0.02, "breadth_threshold": 0.5, "derisk_exposure": 0.5},
+                "crisis_guard": {"enabled": True, "min_triggers": 1, "hard_exit_triggers": 2, "derisk_exposure": 0.4, "cooldown_days": 2,
+                                 "signals": {"limit_down": {"enabled": False}, "turnover_collapse": {"enabled": False}, "spread": {"enabled": False},
+                                             "breadth": {"enabled": True, "loss_threshold": -0.02, "breadth_threshold": 0.5}}},
+            },
+        })
+        mvo_cfg = runner.overlay["weighting"]["mvo"]
+
+        cov_trunc = runner._shrunk_covariance(stocks, trunc_prices, t1, mvo_cfg)
+        cov_tamp = runner._shrunk_covariance(stocks, tamp_prices, t1, mvo_cfg)
+        cov_direct = shrunk_covariance(stocks, tamp_prices, t1, mvo_cfg)
+        assert cov_trunc is not None and cov_tamp is not None and cov_direct is not None
+        np.testing.assert_allclose(cov_tamp, cov_trunc, rtol=0.0, atol=0.0)
+        np.testing.assert_allclose(cov_direct, cov_trunc, rtol=0.0, atol=0.0)
+
+        vol_trunc = runner._trailing_volatility(stocks, trunc_prices, t1)
+        vol_tamp = runner._trailing_volatility(stocks, tamp_prices, t1)
+        vol_direct = trailing_volatility(stocks, tamp_prices, t1, 15)
+        for s in stocks:
+            assert vol_trunc[s] is not None
+            np.testing.assert_allclose(vol_tamp[s], vol_trunc[s], rtol=0.0, atol=0.0)
+            np.testing.assert_allclose(vol_direct[s], vol_trunc[s], rtol=0.0, atol=0.0)
+
+        reb_prefix = list(price_df.index[10 : cutoff_idx + 1])
+        exp_trunc = runner._compute_exposure_by_date(trunc_rets, reb_prefix, trunc_prices, stocks)
+        exp_tamp = runner._compute_exposure_by_date(tamp_rets, reb_prefix, tamp_prices, stocks)
+        exp_direct = compute_exposure_by_date(tamp_rets, reb_prefix, tamp_prices, stocks, runner.overlay["risk_overlay"])
+        for d in reb_prefix:
+            np.testing.assert_allclose(exp_tamp[d], exp_trunc[d], rtol=0.0, atol=0.0)
+            np.testing.assert_allclose(exp_direct[d], exp_trunc[d], rtol=0.0, atol=0.0)
+
+    @pytest.mark.parametrize("case_id", ["before_start", "not_in_index_insufficient_prefix", "nat_cutoff", "none_cutoff", "invalid_str", "tz_mismatch", "non_monotonic_index"])
+    def test_as_of_date_fail_closed_no_tail_fallback_2a1_ce2(self, case_id: str) -> None:
+        """2A1-CE2: Early, insufficient-prefix, invalid, or non-monotonic inputs fail closed without .tail() leakage."""
+        price_df, port_rets = self._panel(n_bars=30, n_assets=4, seed=31)
+        stocks = list(price_df.columns)
+        price_df.iloc[3:] = price_df.iloc[3:] * np.cumprod(np.full((27, 4), 0.85), axis=0)
+        port_rets.iloc[:] = -0.15
+
+        if case_id == "before_start":
+            as_of: object = price_df.index[0] - pd.Timedelta(days=10)
+        elif case_id == "not_in_index_insufficient_prefix":
+            # Mid-day timestamp after bar 0: not in daily index, only 1 bar (0 returns) <= cutoff.
+            as_of = price_df.index[0] + pd.Timedelta(hours=12)
+        elif case_id == "nat_cutoff":
+            as_of = pd.NaT
+        elif case_id == "none_cutoff":
+            as_of = None
+        elif case_id == "invalid_str":
+            as_of = "not-a-valid-date"
+        elif case_id == "non_monotonic_index":
+            perm = list(range(len(price_df)))
+            perm[5], perm[6] = perm[6], perm[5]
+            price_df = price_df.iloc[perm]
+            as_of = price_df.index[-1]
+        else:
+            as_of = pd.Timestamp(price_df.index[-1]).tz_localize("UTC")
+
+        runner = _runner({
+            "weighting": {"scheme": "mvo", "vol_lookback_days": 10,
+                          "mvo": {"cov_lookback_days": 20, "cov_min_obs": 10, "style_dev_limit": None, "industry_dev_limit": None}},
+            "risk_overlay": {
+                "vol_targeting": {"enabled": True, "target_annual_vol": 0.10, "lookback_days": 5, "min_exposure": 0.2, "max_exposure": 1.0},
+                "drawdown_control": {"enabled": True, "derisk_dd": -0.05, "derisk_exposure": 0.5, "exit_dd": -0.20, "reentry_dd": -0.02},
+            },
+        })
+        mvo_cfg = runner.overlay["weighting"]["mvo"]
+        scores = pd.Series({s: float(i + 1) for i, s in enumerate(stocks)})
+        assert runner._shrunk_covariance(stocks, price_df, as_of, mvo_cfg) is None
+        assert runner._mvo_weights(stocks, scores, price_df, as_of, {}) is None
+        assert runner._trailing_volatility(stocks, price_df, as_of) == {s: None for s in stocks}
+        if case_id == "before_start":
+            assert runner._compute_exposure_by_date(port_rets, [as_of], price_df, stocks) == {pd.Timestamp(as_of).normalize(): 1.0}
+        assert runner._compute_exposure_by_date(port_rets, [], price_df, stocks) == {}
+
+    @pytest.mark.parametrize("tamper_mode", ["scale_100x", "nan_future", "scale_0_01x"])
+    def test_off_grid_cutoff_with_sufficient_history_2a1_ce2(self, tamper_mode: str) -> None:
+        """2A1-CE2 positive case: valid off-grid cutoff uses <= cutoff history with zero future leakage."""
+        price_df, _ = self._panel(n_bars=30, n_assets=4, seed=811)
+        stocks, cutoff_idx = list(price_df.columns), 20
+        as_of = price_df.index[cutoff_idx] + pd.Timedelta(hours=12)
+        assert as_of not in price_df.index
+        trunc_df, tamp_df = price_df.iloc[: cutoff_idx + 1].copy(), price_df.copy()
+        if tamper_mode == "scale_100x":
+            tamp_df.iloc[cutoff_idx + 1 :] *= 100.0
+        elif tamper_mode == "nan_future":
+            tamp_df.iloc[cutoff_idx + 1 :] = np.nan
+        else:
+            tamp_df.iloc[cutoff_idx + 1 :] *= 0.01
+        cfg = parse_overlay_config({"weighting": {"scheme": "mvo", "mvo": {"cov_lookback_days": 20, "cov_min_obs": 10}}})["weighting"]["mvo"]
+        cov_trunc = shrunk_covariance(stocks, trunc_df, as_of, cfg)
+        cov_tamp = shrunk_covariance(stocks, tamp_df, as_of, cfg)
+        assert cov_trunc is not None and cov_tamp is not None
+        np.testing.assert_allclose(cov_tamp, cov_trunc, rtol=0.0, atol=0.0)
+        vol_trunc = trailing_volatility(stocks, trunc_df, as_of, 20)
+        vol_tamp = trailing_volatility(stocks, tamp_df, as_of, 20)
+        for s in stocks:
+            assert vol_trunc[s] is not None
+            np.testing.assert_allclose(vol_tamp[s], vol_trunc[s], rtol=0.0, atol=0.0)
+
+    @pytest.mark.parametrize("bars_per_year,expected_ratio", [(252.0, 1.0), (12096.0, 48.0), (1008.0, 4.0), (52.0, 52.0 / 252.0)])
+    def test_shrunk_covariance_annualization_scaling_2a1_ce3(self, bars_per_year: float, expected_ratio: float) -> None:
+        """2A1-CE3: Covariance scales linearly with explicit bars_per_year; daily stays identical."""
+        price_df, _ = self._panel(n_bars=35, n_assets=4, seed=41)
+        stocks, as_of = list(price_df.columns), price_df.index[-1]
+        cfg = parse_overlay_config({"weighting": {"scheme": "mvo", "mvo": {"cov_lookback_days": 30, "cov_min_obs": 15}}})["weighting"]["mvo"]
+        cov_daily = shrunk_covariance(stocks, price_df, as_of, cfg, bars_per_year=252.0)
+        cov_scaled = shrunk_covariance(stocks, price_df, as_of, cfg, bars_per_year=bars_per_year)
+        runner_daily = _runner({"weighting": {"scheme": "mvo", "mvo": {"cov_lookback_days": 30, "cov_min_obs": 15}}})
+        cov_r_def = runner_daily._shrunk_covariance(stocks, price_df, as_of, cfg)
+        cov_r_exp = runner_daily._shrunk_covariance(stocks, price_df, as_of, cfg, bars_per_year=bars_per_year)
+        assert cov_daily is not None and cov_scaled is not None and cov_r_def is not None and cov_r_exp is not None
+        np.testing.assert_allclose(cov_r_def, cov_daily, rtol=0.0, atol=0.0)
+        np.testing.assert_allclose(cov_r_exp, cov_scaled, rtol=0.0, atol=0.0)
+        np.testing.assert_allclose(cov_scaled, cov_daily * expected_ratio, rtol=1e-12, atol=0.0)
+        np.testing.assert_allclose(np.diag(cov_scaled) / np.diag(cov_daily), expected_ratio, rtol=1e-12, atol=0.0)
+
+    def test_slot_provider_passes_non_daily_bars_per_year_to_mvo(self) -> None:
+        """VectorBTBacktestRunner forwards slot annualization_spec bars_per_year to optimizer."""
+        price_df, _ = self._panel(n_bars=35, n_assets=4, seed=55)
+        stocks = list(price_df.columns)
+        price_utc = price_df.copy()
+        price_utc.index = price_df.index.tz_localize("UTC")
+        as_of = price_utc.index[-1]
+        sessions = pd.bdate_range("2024-01-02", "2024-12-31")
+        slot_5m = SimpleNamespace(
+            slot_id="probe_5m",
+            calendar=TradingCalendar(sessions, sessions[0], sessions[-1]),
+            market_db_profile=SimpleNamespace(market_rules={"bars_per_session": {"5min": 48}}),
+            microstructure=SimpleNamespace(execution_profile=None),
+        )
+        cfg = {"top_k_strategy": {"top_k": 4, "weighting": {"scheme": "mvo", "mvo": {
+            "cov_lookback_days": 30, "cov_min_obs": 15, "style_dev_limit": None, "industry_dev_limit": None}}}}
+        r_1d, r_5m = VectorBTBacktestRunner(cfg, slot=slot_5m, frequency="1d"), VectorBTBacktestRunner(cfg, slot=slot_5m, frequency="5min")
+        mvo_cfg = r_5m.overlay["weighting"]["mvo"]
+        cov_1d = r_1d._shrunk_covariance(stocks, price_utc, as_of, mvo_cfg)
+        cov_5m = r_5m._shrunk_covariance(stocks, price_utc, as_of, mvo_cfg)
+        assert cov_1d is not None and cov_5m is not None
+        np.testing.assert_allclose(cov_5m, cov_1d * 48.0, rtol=1e-12, atol=0.0)
+        np.testing.assert_allclose(np.diag(cov_5m) / np.diag(cov_1d), 48.0, rtol=1e-12, atol=0.0)
+        scores = pd.Series({"S0": 3.0, "S1": 2.0, "S2": 1.0, "S3": 0.5})
+        w_direct = mvo_weights(stocks, scores, price_utc, as_of, {}, mvo_cfg, bars_per_year=12096.0)
+        w_runner = r_5m._mvo_weights(stocks, scores, price_utc, as_of, {})
+        assert w_direct is not None and w_runner is not None
+        for s in stocks:
+            assert w_runner[s] == pytest.approx(w_direct[s], rel=1e-12, abs=1e-12)
+
+    def test_daily_calendar_annualization_alignment_2a1_ce3(self) -> None:
+        """2A1-CE3: Weekday/slot=None daily preserves 252.0; 24x7 daily aligns to annualization_spec=365.0."""
+        dates_7d = pd.date_range("2024-01-01", periods=30)
+        stocks = list("ABCD")
+        x = np.random.default_rng(811).normal(0, 0.04, (30, 4))
+        price_7d = pd.DataFrame(100.0 * np.cumprod(1.0 + x, axis=0), index=dates_7d, columns=stocks)
+        slot_7d = SimpleNamespace(
+            slot_id="7d", calendar=TradingCalendar(dates_7d, dates_7d[0], dates_7d[-1]),
+            market_db_profile=SimpleNamespace(market_rules={}),
+            microstructure=SimpleNamespace(execution_profile=None),
+        )
+        b_dates = pd.bdate_range("2024-01-01", periods=30)
+        slot_5d = SimpleNamespace(
+            slot_id="5d", calendar=TradingCalendar(b_dates, b_dates[0], b_dates[-1]),
+            market_db_profile=SimpleNamespace(market_rules={}),
+            microstructure=SimpleNamespace(execution_profile=None),
+        )
+        cfg_dict = {"top_k_strategy": {"top_k": 4, "weighting": {"scheme": "mvo", "mvo": {
+            "cov_min_obs": 10, "cov_lookback_days": 20, "style_dev_limit": None, "industry_dev_limit": None}}}}
+        r_7d, r_5d, r_none = VectorBTBacktestRunner(cfg_dict, slot=slot_7d, frequency="1d"), VectorBTBacktestRunner(cfg_dict, slot=slot_5d, frequency="1d"), VectorBTBacktestRunner(cfg_dict, frequency="1d")
+        mvo_cfg, scores = r_7d.overlay["weighting"]["mvo"], pd.Series([3.0, 2.0, 1.0, 0.5], index=stocks)
+        cov_252 = shrunk_covariance(stocks, price_7d, dates_7d[-1], mvo_cfg, bars_per_year=252.0)
+        cov_365 = shrunk_covariance(stocks, price_7d, dates_7d[-1], mvo_cfg, bars_per_year=365.0)
+        cov_7d = r_7d._shrunk_covariance(stocks, price_7d, dates_7d[-1], mvo_cfg)
+        assert cov_252 is not None and cov_365 is not None and cov_7d is not None
+        np.testing.assert_allclose(cov_7d, cov_365, rtol=0.0, atol=0.0)
+        np.testing.assert_allclose(cov_7d, cov_252 * (365.0 / 252.0), rtol=1e-12, atol=0.0)
+        assert r_7d._mvo_weights(stocks, scores, price_7d, dates_7d[-1], {}) == r_7d._mvo_weights(stocks, scores, price_7d, dates_7d[-1], {}, bars_per_year=365.0)
+        price_5d = pd.DataFrame(price_7d.to_numpy(), index=b_dates, columns=stocks)
+        cov_5d_exp = shrunk_covariance(stocks, price_5d, b_dates[-1], mvo_cfg, bars_per_year=252.0)
+        np.testing.assert_allclose(r_5d._shrunk_covariance(stocks, price_5d, b_dates[-1], mvo_cfg), cov_5d_exp, rtol=0.0, atol=0.0)
+        np.testing.assert_allclose(r_none._shrunk_covariance(stocks, price_5d, b_dates[-1], mvo_cfg), cov_5d_exp, rtol=0.0, atol=0.0)
+
+    @pytest.mark.parametrize("bad_bars", [0.0, -252.0, float("nan"), float("inf")])
+    def test_shrunk_covariance_rejects_non_positive_bars_per_year(self, bad_bars: float) -> None:
+        price_df, _ = self._panel(n_bars=25, n_assets=2, seed=7)
+        cfg = parse_overlay_config({})["weighting"]["mvo"]
+        with pytest.raises(ValueError, match="bars_per_year"):
+            shrunk_covariance(["S0", "S1"], price_df, price_df.index[-1], cfg, bars_per_year=bad_bars)
+
+    def test_load_external_regime_signal_resolves_relative_path_from_repo_root(self, tmp_path: Path) -> None:
+        path = tmp_path / "ext_sig.parquet"
+        pd.DataFrame({
+            "effective_date": pd.to_datetime(["2024-02-01"]),
+            "observed_through": pd.to_datetime(["2024-01-31"]),
+            "regime_score": [0.25],
+        }).to_parquet(path, index=False)
+        cfg = parse_overlay_config({"risk_overlay": {"external_regime": {
+            "enabled": True, "position_plugin_id": "one_sided_linear_v1",
+            "signal_path": str(path.relative_to(tmp_path)),
+            "signal_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        }}})["risk_overlay"]["external_regime"]
+        loaded = load_external_regime_signal(cfg, repo_root=tmp_path)
+        assert len(loaded) == 1 and float(loaded["score"].iloc[0]) == pytest.approx(0.25)
+
+    def test_branch_overlay_uses_execution_price_not_mark_price_2a2_ce1(self, monkeypatch) -> None:
+        """2A2-CE1 (I6): branch_overlay aligns with branch_topk on 5% open/close gap and conserves cash+holdings."""
+        dates = pd.bdate_range("2024-02-01", periods=4)
+        cal = TradingCalendar(dates, dates[0], dates[-1])
+        monkeypatch.setattr("utils.trading_calendar.load_trading_calendar", lambda *a, **k: cal)
+
+        scores_flip = pd.DataFrame([[2.0, 1.0], [1.0, 2.0], [1.0, 2.0], [1.0, 2.0]], index=dates, columns=["A", "B"])
+        open_gap = pd.DataFrame(100.0, index=dates, columns=["A", "B"])
+        open_gap.loc[dates[2], :] = 105.0
+        close_gap = pd.DataFrame(100.0, index=dates, columns=["A", "B"])
+        close_gap.loc[dates[1], "A"] = 105.0
+
+        base_cfg = {"top_k": 1, "cost_rate": 0.0, "slippage": 0.0, "init_cash": 100_000.0,
+                    "score_source": "input_factor", "enable_tday_filter": False}
+        r_topk = VectorBTBacktestRunner({"top_k_strategy": dict(base_cfg)})
+        r_overlay = VectorBTBacktestRunner(
+            {"top_k_strategy": {**base_cfg, "banding": {"enabled": True, "buy_rank_pct": 0.5, "sell_rank_pct": 0.5}}}
+        )
+        res_topk = r_topk.run_backtest(scores_flip, close_gap, open_df=open_gap, rebalance_dates=[dates[1], dates[2]])
+        res_overlay = r_overlay.run_backtest(scores_flip, close_gap, open_df=open_gap, rebalance_dates=[dates[1], dates[2]])
+        assert r_overlay._last_target_weights.loc[dates[2], "B"] == pytest.approx(105_000.0, abs=1e-9)
+        np.testing.assert_allclose(r_overlay._last_target_weights.fillna(0.0).to_numpy(float),
+                                   r_topk._last_target_weights.fillna(0.0).to_numpy(float), rtol=0.0, atol=1e-9)
+        np.testing.assert_allclose(res_overlay["portfolio"].value().to_numpy(float),
+                                   res_topk["portfolio"].value().to_numpy(float), rtol=0.0, atol=1e-9)
+        pf = res_overlay["portfolio"]
+        nav = pf.cash() + pf.asset_value(group_by=False).sum(axis=1)
+        np.testing.assert_allclose(nav.to_numpy(float), pf.value().to_numpy(float), rtol=0.0, atol=1e-9)
+
+    def test_overlay_holds_when_unchanged_target_has_no_open(self, monkeypatch) -> None:
+        """B2 (2A2-CE1 / I6): Held position with unchanged notional and missing open must emit NaN and hold."""
+        dates = pd.bdate_range("2024-02-01", periods=4)
+        cal = TradingCalendar(dates, dates[0], dates[-1])
+        monkeypatch.setattr("utils.trading_calendar.load_trading_calendar", lambda *a, **k: cal)
+
+        scores = pd.DataFrame(1.0, index=dates, columns=["A", "B"])
+        close = pd.DataFrame(100.0, index=dates, columns=scores.columns)
+        op = close.copy()
+        op.loc[dates[2], "A"] = np.nan
+
+        r = VectorBTBacktestRunner({"top_k_strategy": {
+            "top_k": 2, "cost_rate": 0.0, "slippage": 0.0, "init_cash": 100_000.0,
+            "score_source": "input_factor", "enable_tday_filter": False, "weighting": {"scheme": "signal"},
+        }})
+        res = r.run_backtest(scores, close, open_df=op, rebalance_dates=[dates[1], dates[2]])
+        assert "error" not in res and r.overlay_active
+        assert pd.isna(r._last_target_weights.loc[dates[2], "A"])
+        pf = res["portfolio"]
+        assert pf.assets().loc[dates[1], "A"] == pytest.approx(666.6666666666666)
+        assert pf.assets().loc[dates[2], "A"] == pytest.approx(pf.assets().loc[dates[1], "A"])
+        assert pf.cash().loc[dates[2]] == pytest.approx(pf.cash().loc[dates[1]])
+        assert not (pf.orders.records_readable["Timestamp"] == dates[2]).any()

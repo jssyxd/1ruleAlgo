@@ -3,8 +3,8 @@ githubToken.md
 *.token
 .env
 
-# 上游 alphakiln 克隆，不随本仓库分发
-repo/
+# vendor/alphakiln 是上游快照，不要在里面再放一个 git 仓库
+vendor/alphakiln/.git
 
 # 可复现的下载缓存
 audit/cache/
