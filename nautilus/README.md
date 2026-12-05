@@ -1,0 +1,47 @@
+# Nautilus implementation of One Rule, One Bar
+
+`one_bar_breakout.py` is the strategy file in NautilusTrader form. `backtest.py` runs it on the
+datalake, `verify_semantics.py` checks the fill behaviour on a hand-computed series, and
+`crosscheck.py` re-derives every trade with an independent pandas model.
+
+Run from the project root with system `python3` (NautilusTrader 1.221.0, Python 3.11):
+
+```shell
+python3 -m nautilus.verify_semantics
+python3 -m nautilus.backtest --out results/nautilus --jobs 5
+python3 -m nautilus.crosscheck --series ES EMD YM QQQ SPY
+```
+
+## What the strategy does
+
+- On every closed 30-minute bar, take the highest high and the lowest low of the last 50 completed bars.
+- Submit a buy stop at the high and a sell stop at the low, so the market has to come to the level.
+- Close the position with a market order on the next bar event, which fills at that bar's close.
+- Allow at most two entries per trading day. When only one entry remains, submit the level nearer the signal bar's close.
+- Report whether the published $1,000 stop would have been reached inside the entry bar.
+
+## Three differences from the published rule
+
+A bar-only Nautilus backtest cannot express the published rule exactly. Each difference below was
+measured with a throwaway spike against the installed engine, not assumed.
+
+| Published rule | What the engine does | Why |
+| --- | --- | --- |
+| Entry fills at the level, or at the bar open when the open gapped past it | A stop-market order always fills at its trigger price | `MatchingCore.match_stop_market_order` prices the fill at `order.trigger_price` |
+| Exit at the next bar's market open | Exit fills at the close of the entry bar | Orders submitted while the entry bar is processed are drained at the end of that bar and fill against the post-bar book |
+| $1,000 stop inside the entry bar | Not enforced, reported as a diagnostic | Bracket entries must be market or limit, and a contingent stop cannot be attached to a stop-market entry |
+
+The first difference only matters on bars that gap past the level. The second is a real change of
+holding period, so these results are not comparable with the earlier pandas audit, which exited at
+the next open.
+
+## Instruments and proxies
+
+`series.py` is the registry. The datalake has no CME futures, so ES, EMD and YM run on proxies and
+each carries a caveat string that is copied into the results. Equity series trade 100 shares,
+futures proxies trade one contract at $5 per point.
+
+## Costs
+
+Each series carries a round-turn commission in `series.py`. Slippage is not modelled, so read the
+net numbers as commission-only.
