@@ -9,6 +9,11 @@ vendor/alphakiln/.git
 # 可复现的下载缓存
 audit/cache/
 
+# 派生的回测与治理产物，可由脚本重建
+results/operator/marketdb/
+results/operator/harness/
+audit_nautilus_run.log
+
 # Python
 __pycache__/
 *.py[cod]

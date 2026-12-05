@@ -1,0 +1,26 @@
+catalog   ES   succeeded  exit=0
+catalog   EMD  succeeded  exit=0
+catalog   YM   succeeded  exit=0
+catalog   QQQ  succeeded  exit=0
+catalog   SPY  succeeded  exit=0
+govern    ES   skipped    exit=2  volume must be finite and nonnegative
+govern    EMD  succeeded  exit=0
+govern    YM   skipped    exit=2  volume must be finite and nonnegative
+govern    QQQ  succeeded  exit=0
+govern    SPY  succeeded  exit=0
+causal    ES   skipped    exit=None  volume must be finite and nonnegative
+causal    EMD  succeeded  exit=0
+causal    YM   skipped    exit=None  volume must be finite and nonnegative
+causal    QQQ  succeeded  exit=0
+causal    SPY  succeeded  exit=0
+backtest  ES   succeeded  exit=0
+backtest  EMD  succeeded  exit=0
+backtest  YM   succeeded  exit=0
+backtest  QQQ  succeeded  exit=0
+backtest  SPY  succeeded  exit=0
+report    run  succeeded  exit=0
+report: results/operator/e2e.json  exit_code=0
+
+real	4m24.327s
+user	6m21.081s
+sys	0m21.568s

@@ -1,0 +1,2679 @@
+{
+  "ok": true,
+  "command": {
+    "name": "e2e",
+    "argv": [
+      "python3",
+      "operator/e2e.py",
+      "--series",
+      "ES",
+      "EMD",
+      "YM",
+      "QQQ",
+      "SPY"
+    ],
+    "mode": "local",
+    "run_id": "20261205T005734Z"
+  },
+  "summary": {
+    "action": "e2e",
+    "status": "succeeded",
+    "reason": "ok",
+    "output_dir": "results/operator",
+    "summary_path": "results/operator/e2e.json",
+    "started_at": "2026-12-05T00:57:34.333816+00:00",
+    "finished_at": "2026-12-05T01:01:57.811450+00:00",
+    "elapsed_sec": 263.478
+  },
+  "artifacts": [
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-ES/attempts/8632f64461b949cf9534723c7056c8bd/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-ES/attempts/1234809322ae4b53ad77c8c8e152591d/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-EMD/attempts/cec0b3d318e1430dba64b7c7d1c0a4ab/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-EMD/attempts/bb6cf5aa943847899ca43eb85a5b2699/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/audit-bars/20261205T005734Z-EMD/attempts/278ef037382e41629964cd5f800cbb94/summary.json"
+    },
+    {
+      "artifact_type": "market_db",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/EMD.db"
+    },
+    {
+      "artifact_type": "bars_csv",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/bars.csv"
+    },
+    {
+      "artifact_type": "instrument_metadata",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/metadata.json"
+    },
+    {
+      "artifact_type": "market_db_profile",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/profile.json"
+    },
+    {
+      "artifact_type": "slot_config",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/slot.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-YM/attempts/c08a22e8377344a9819066df9f7cc2fd/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-YM/attempts/e199b4245d824a6db653d95b366fb3af/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-QQQ/attempts/86376676fa014d2684ea8b762a0d8dd8/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-QQQ/attempts/872bda6ecf894fcf8698fb1ef2bd905d/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/audit-bars/20261205T005734Z-QQQ/attempts/79bdb81c74404ef68d3ebfacd713e88d/summary.json"
+    },
+    {
+      "artifact_type": "market_db",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/QQQ.db"
+    },
+    {
+      "artifact_type": "bars_csv",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/bars.csv"
+    },
+    {
+      "artifact_type": "instrument_metadata",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/metadata.json"
+    },
+    {
+      "artifact_type": "market_db_profile",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/profile.json"
+    },
+    {
+      "artifact_type": "slot_config",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/slot.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-SPY/attempts/2cc92a67aeb34b549fd34128c6fa0e90/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-SPY/attempts/d7e7e6d6c4af49caa55d868cb6c903ac/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/audit-bars/20261205T005734Z-SPY/attempts/39422f7442c444f8be3288c7c9b2f29b/summary.json"
+    },
+    {
+      "artifact_type": "market_db",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/SPY.db"
+    },
+    {
+      "artifact_type": "bars_csv",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/bars.csv"
+    },
+    {
+      "artifact_type": "instrument_metadata",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/metadata.json"
+    },
+    {
+      "artifact_type": "market_db_profile",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/profile.json"
+    },
+    {
+      "artifact_type": "slot_config",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/slot.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/verify-factor-causality/20261205T005734Z-EMD/attempts/2d99d5e8dbf541a2a5758ed4e09aca47/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/verify-factor-causality/20261205T005734Z-QQQ/attempts/f620c4ac6a394922a348f44641fad254/summary.json"
+    },
+    {
+      "artifact_type": "harness_summary",
+      "path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/verify-factor-causality/20261205T005734Z-SPY/attempts/83f929e1372c4e9da39b4f30f1f3702b/summary.json"
+    },
+    {
+      "artifact_type": "backtest_metrics",
+      "path": "results/nautilus/ES.json"
+    },
+    {
+      "artifact_type": "backtest_metrics",
+      "path": "results/nautilus/EMD.json"
+    },
+    {
+      "artifact_type": "backtest_metrics",
+      "path": "results/nautilus/YM.json"
+    },
+    {
+      "artifact_type": "backtest_metrics",
+      "path": "results/nautilus/QQQ.json"
+    },
+    {
+      "artifact_type": "backtest_metrics",
+      "path": "results/nautilus/SPY.json"
+    },
+    {
+      "artifact_type": "report",
+      "path": "results/operator/e2e.json"
+    }
+  ],
+  "metrics": {
+    "series": [
+      "ES",
+      "EMD",
+      "YM",
+      "QQQ",
+      "SPY"
+    ],
+    "stages": [
+      {
+        "stage": "catalog",
+        "series": "ES",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+          "--series",
+          "ES"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "series": "ES",
+          "proxy": "US500 index CFD",
+          "instrument_kind": "futures",
+          "lake_root": "/home/da/\u684c\u9762/datalake/03_governed_lake/v2_parquet_lake",
+          "lake_path": "global_futures/index_cfd/US500/30m",
+          "files": 8,
+          "rows": 90448,
+          "unique_ts_event": 90448,
+          "duplicate_ts_event": 0,
+          "first_timestamp_utc": "2019-01-02T01:00:00Z",
+          "last_timestamp_utc": "2026-10-01T19:00:00Z",
+          "symbol": "US500",
+          "bar_type": "US500.CFD-30-MINUTE-LAST-EXTERNAL",
+          "timeframe": "30m",
+          "volume_all_null": true,
+          "caveat": "Not ES. US500 is an index CFD at S&P 500 level with a Globex-like session and no volume. ES economics ($5 per point) are applied to it, so dollar PnL is comparable, but the order book, the tick grid and the licence are not ES."
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "probe",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+              "--series",
+              "ES"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 0.8658348719982314
+          }
+        ],
+        "started_at": "2026-12-05T00:57:34.333835+00:00",
+        "finished_at": "2026-12-05T00:57:35.199768+00:00",
+        "elapsed_sec": 0.865923899000336
+      },
+      {
+        "stage": "catalog",
+        "series": "EMD",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+          "--series",
+          "EMD"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "series": "EMD",
+          "proxy": "MDY ETF",
+          "instrument_kind": "equity",
+          "lake_root": "/home/da/\u684c\u9762/datalake/03_governed_lake/v2_parquet_lake",
+          "lake_path": "us_equities/MDY/30m",
+          "files": 7,
+          "rows": 24273,
+          "unique_ts_event": 24273,
+          "duplicate_ts_event": 0,
+          "first_timestamp_utc": "2020-12-04T14:30:00Z",
+          "last_timestamp_utc": "2026-12-04T00:00:00Z",
+          "symbol": "MDY",
+          "bar_type": "MDY.SIP-30-MINUTE-LAST-EXTERNAL",
+          "timeframe": "30m",
+          "volume_all_null": false,
+          "caveat": "Not EMD. MDY tracks the S&P MidCap 400 but trades near $600, roughly a fifth of the index level, and the lake's MDY bars are effectively regular-hours only. Run with equity economics (100 shares), so dollar PnL is not comparable to an EMD contract."
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "probe",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+              "--series",
+              "EMD"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 0.7609230300004128
+          }
+        ],
+        "started_at": "2026-12-05T00:57:35.199794+00:00",
+        "finished_at": "2026-12-05T00:57:35.960828+00:00",
+        "elapsed_sec": 0.7610253669990925
+      },
+      {
+        "stage": "catalog",
+        "series": "YM",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+          "--series",
+          "YM"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "series": "YM",
+          "proxy": "US30 index CFD",
+          "instrument_kind": "futures",
+          "lake_root": "/home/da/\u684c\u9762/datalake/03_governed_lake/v2_parquet_lake",
+          "lake_path": "global_futures/index_cfd/US30/30m",
+          "files": 8,
+          "rows": 90530,
+          "unique_ts_event": 90530,
+          "duplicate_ts_event": 0,
+          "first_timestamp_utc": "2019-01-02T01:00:00Z",
+          "last_timestamp_utc": "2026-10-01T19:00:00Z",
+          "symbol": "US30",
+          "bar_type": "US30.CFD-30-MINUTE-LAST-EXTERNAL",
+          "timeframe": "30m",
+          "volume_all_null": true,
+          "caveat": "Not YM. US30 is an index CFD at Dow level with a Globex-like session and no volume. YM economics ($5 per point) are applied to it."
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "probe",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+              "--series",
+              "YM"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 0.7562734550010646
+          }
+        ],
+        "started_at": "2026-12-05T00:57:35.960856+00:00",
+        "finished_at": "2026-12-05T00:57:36.717241+00:00",
+        "elapsed_sec": 0.7563754859947949
+      },
+      {
+        "stage": "catalog",
+        "series": "QQQ",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+          "--series",
+          "QQQ"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "series": "QQQ",
+          "proxy": "QQQ ETF",
+          "instrument_kind": "equity",
+          "lake_root": "/home/da/\u684c\u9762/datalake/03_governed_lake/v2_parquet_lake",
+          "lake_path": "us_equities/QQQ/30m",
+          "files": 7,
+          "rows": 47631,
+          "unique_ts_event": 47631,
+          "duplicate_ts_event": 0,
+          "first_timestamp_utc": "2020-12-04T00:00:00Z",
+          "last_timestamp_utc": "2026-12-04T00:30:00Z",
+          "symbol": "QQQ",
+          "bar_type": "QQQ.SIP-30-MINUTE-LAST-EXTERNAL",
+          "timeframe": "30m",
+          "volume_all_null": false,
+          "caveat": "Exact instrument, but the backtest keeps regular trading hours only. The lake also holds extended-hours bars, and on those illiquid bars the engine and the independent model disagree on fill prices."
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "probe",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+              "--series",
+              "QQQ"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 0.7370960889966227
+          }
+        ],
+        "started_at": "2026-12-05T00:57:36.717270+00:00",
+        "finished_at": "2026-12-05T00:57:37.454468+00:00",
+        "elapsed_sec": 0.7371880159989814
+      },
+      {
+        "stage": "catalog",
+        "series": "SPY",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+          "--series",
+          "SPY"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "series": "SPY",
+          "proxy": "SPY ETF",
+          "instrument_kind": "equity",
+          "lake_root": "/home/da/\u684c\u9762/datalake/03_governed_lake/v2_parquet_lake",
+          "lake_path": "us_equities/SPY/30m",
+          "files": 7,
+          "rows": 47712,
+          "unique_ts_event": 47712,
+          "duplicate_ts_event": 0,
+          "first_timestamp_utc": "2020-12-04T00:00:00Z",
+          "last_timestamp_utc": "2026-12-04T00:30:00Z",
+          "symbol": "SPY",
+          "bar_type": "SPY.SIP-30-MINUTE-LAST-EXTERNAL",
+          "timeframe": "30m",
+          "volume_all_null": false,
+          "caveat": "Exact instrument, same regular-hours restriction as QQQ."
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "probe",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/probe.py",
+              "--series",
+              "SPY"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 0.6876276309994864
+          }
+        ],
+        "started_at": "2026-12-05T00:57:37.454496+00:00",
+        "finished_at": "2026-12-05T00:57:38.142216+00:00",
+        "elapsed_sec": 0.6877120149947586
+      },
+      {
+        "stage": "govern",
+        "series": "ES",
+        "status": "skipped",
+        "command": [
+          "/tmp/ak-smoke/bin/python",
+          "-m",
+          "tools.agent_harness.cli",
+          "import-bars",
+          "--db",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/ES.db",
+          "--bars",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/bars.csv",
+          "--metadata",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/metadata.json",
+          "--bucket-strategy",
+          "session_clock",
+          "--run-id",
+          "20261205T005734Z-ES",
+          "--output-root",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+        ],
+        "exit_code": 2,
+        "metrics": {
+          "instrument_id": "US500.CFD",
+          "exchange": "CFD",
+          "asset_class": "index_cfd",
+          "calendar_id": "operator_es_eth",
+          "calendar_source": "custom_sessions",
+          "declared_session": {
+            "timezone": "America/New_York",
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "segments": [
+              {
+                "open": "00:00",
+                "close": "00:00",
+                "open_day_offset": 0,
+                "close_day_offset": 1
+              }
+            ]
+          },
+          "observed_session": {
+            "session_open_local": "00:00",
+            "session_close_local": "00:00",
+            "session_weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "first_bar_local": "2019-01-01T20:00:00-05:00",
+            "last_bar_local": "2026-10-01T15:00:00-04:00"
+          },
+          "calendar_coverage": "2018-12-31..2026-10-08",
+          "bars_written": 90448,
+          "volume_all_null": true,
+          "source": "Kaggle bpwqsdd/us-futures-1-minute-candlesticks, index CFD 1m -> 30m; proxy for ES; no volume; licence unknown",
+          "data_version": "1.0.0",
+          "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/ES.db",
+          "removed_previous_database": [
+            "ES.db"
+          ],
+          "profile_hash": "69ed81dbc3a4731469272671cdf8216596447475315e20ce9c36b5d3a6838642",
+          "import_metrics": {
+            "message": "volume must be finite and nonnegative"
+          }
+        },
+        "error": "volume must be finite and nonnegative",
+        "warnings": [
+          "session window and weekdays are derived from the observed bar starts, so US market holidays are declared open and show up as missing-bar sessions in bar_quality"
+        ],
+        "steps": [
+          {
+            "name": "market-db init",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "market-db",
+              "init",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/ES.db",
+              "--profile",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/profile.json",
+              "--run-id",
+              "20261205T005734Z-ES",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "operation": "init",
+              "dry_run": false,
+              "operation_committed": true,
+              "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/ES.db",
+              "db_id": "operator_es_v1",
+              "profile": {
+                "schema_version": 1,
+                "db_id": "operator_es_v1",
+                "market_domain": "custom:operator_cfd",
+                "allowed_slot_providers": [
+                  "duckdb_table"
+                ],
+                "asset_classes": [
+                  "index_cfd"
+                ],
+                "timezone": "America/New_York",
+                "calendar_id": "operator_es_eth",
+                "calendar_source": "custom_sessions",
+                "calendar_coverage": "2018-12-31..2026-10-08",
+                "exchanges": [
+                  "CFD"
+                ],
+                "exchange_aliases": {},
+                "instrument_id_pattern": "^[A-Z0-9]+\\.CFD$",
+                "currency": "USD",
+                "frequencies": [
+                  "30min"
+                ],
+                "session_views": [
+                  "ETH",
+                  "RTH"
+                ],
+                "market_rules": {
+                  "st_filter": false,
+                  "price_limit": false,
+                  "t_plus": 0
+                },
+                "default_execution_profile": "close_to_close",
+                "created_at_utc": "2026-12-05T00:00:00Z",
+                "profile_hash": "69ed81dbc3a4731469272671cdf8216596447475315e20ce9c36b5d3a6838642"
+              },
+              "profile_hash": "69ed81dbc3a4731469272671cdf8216596447475315e20ce9c36b5d3a6838642",
+              "source_kind": "table",
+              "validation_status": "passed"
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-ES/attempts/8632f64461b949cf9534723c7056c8bd/summary.json",
+            "elapsed_sec": 7.288766389996454
+          },
+          {
+            "name": "import-bars",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "import-bars",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/ES.db",
+              "--bars",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/bars.csv",
+              "--metadata",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/metadata.json",
+              "--bucket-strategy",
+              "session_clock",
+              "--run-id",
+              "20261205T005734Z-ES",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 2,
+            "status": "failed",
+            "metrics": {
+              "message": "volume must be finite and nonnegative"
+            },
+            "error": "volume must be finite and nonnegative",
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-ES/attempts/1234809322ae4b53ad77c8c8e152591d/summary.json",
+            "elapsed_sec": 2.6497221380050178
+          }
+        ],
+        "started_at": "2026-12-05T00:57:38.142248+00:00",
+        "finished_at": "2026-12-05T00:57:49.719199+00:00",
+        "elapsed_sec": 11.57694164699933
+      },
+      {
+        "stage": "govern",
+        "series": "EMD",
+        "status": "succeeded",
+        "command": [
+          "/tmp/ak-smoke/bin/python",
+          "-m",
+          "tools.agent_harness.cli",
+          "import-bars",
+          "--db",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/EMD.db",
+          "--bars",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/bars.csv",
+          "--metadata",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/metadata.json",
+          "--bucket-strategy",
+          "session_clock",
+          "--run-id",
+          "20261205T005734Z-EMD",
+          "--output-root",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "instrument_id": "MDY.SIP",
+          "exchange": "SIP",
+          "asset_class": "etf",
+          "calendar_id": "operator_emd_eth",
+          "calendar_source": "custom_sessions",
+          "declared_session": {
+            "timezone": "America/New_York",
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "segments": [
+              {
+                "open": "09:30",
+                "close": "16:00",
+                "open_day_offset": 0,
+                "close_day_offset": 0
+              }
+            ]
+          },
+          "observed_session": {
+            "session_open_local": "09:30",
+            "session_close_local": "16:00",
+            "session_weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "first_bar_local": "2020-12-04T09:30:00-05:00",
+            "last_bar_local": "2026-12-03T15:30:00-05:00"
+          },
+          "calendar_coverage": "2020-12-03..2026-12-10",
+          "bars_written": 19538,
+          "volume_all_null": false,
+          "source": "Alpaca market data v2 stocks bars, SIP consolidated, adjustment=raw; stand-in for EMD (S&P MidCap 400 E-mini), NOT the futures contract",
+          "data_version": "1.0.0",
+          "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/EMD.db",
+          "removed_previous_database": [
+            "EMD.db"
+          ],
+          "profile_hash": "527788f7fba73222739d6aa1d4bfde350faf058e5d201820efc06b69d69c90c4",
+          "imported_bars": 19538,
+          "audited_sessions": 1565,
+          "bar_catalog": [
+            {
+              "frequency": "30min",
+              "table_name": "market_bars_30min",
+              "instrument_id": "MDY.SIP",
+              "bucket_strategy": "session_clock",
+              "quality_status": "scanned",
+              "coverage_start": "2020-12-04",
+              "coverage_end": "2026-12-03",
+              "rows": 19538
+            }
+          ],
+          "quality_status_counts": {
+            "complete": 1495,
+            "missing_session": 59,
+            "partial": 11
+          },
+          "expected_bars": 20345,
+          "actual_bars": 19538,
+          "instruments": [
+            "MDY.SIP"
+          ],
+          "bar_table": "market_bars_30min",
+          "slot_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/slot.json"
+        },
+        "error": null,
+        "warnings": [
+          "session window and weekdays are derived from the observed bar starts, so US market holidays are declared open and show up as missing-bar sessions in bar_quality"
+        ],
+        "steps": [
+          {
+            "name": "market-db init",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "market-db",
+              "init",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/EMD.db",
+              "--profile",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/profile.json",
+              "--run-id",
+              "20261205T005734Z-EMD",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "operation": "init",
+              "dry_run": false,
+              "operation_committed": true,
+              "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/EMD.db",
+              "db_id": "operator_emd_v1",
+              "profile": {
+                "schema_version": 1,
+                "db_id": "operator_emd_v1",
+                "market_domain": "custom:operator_equity",
+                "allowed_slot_providers": [
+                  "duckdb_table"
+                ],
+                "asset_classes": [
+                  "etf"
+                ],
+                "timezone": "America/New_York",
+                "calendar_id": "operator_emd_eth",
+                "calendar_source": "custom_sessions",
+                "calendar_coverage": "2020-12-03..2026-12-10",
+                "exchanges": [
+                  "SIP"
+                ],
+                "exchange_aliases": {},
+                "instrument_id_pattern": "^[A-Z0-9]+\\.SIP$",
+                "currency": "USD",
+                "frequencies": [
+                  "30min"
+                ],
+                "session_views": [
+                  "ETH",
+                  "RTH"
+                ],
+                "market_rules": {
+                  "st_filter": false,
+                  "price_limit": false,
+                  "t_plus": 0
+                },
+                "default_execution_profile": "close_to_close",
+                "created_at_utc": "2026-12-05T00:00:00Z",
+                "profile_hash": "527788f7fba73222739d6aa1d4bfde350faf058e5d201820efc06b69d69c90c4"
+              },
+              "profile_hash": "527788f7fba73222739d6aa1d4bfde350faf058e5d201820efc06b69d69c90c4",
+              "source_kind": "table",
+              "validation_status": "passed"
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-EMD/attempts/cec0b3d318e1430dba64b7c7d1c0a4ab/summary.json",
+            "elapsed_sec": 2.258228204998886
+          },
+          {
+            "name": "import-bars",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "import-bars",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/EMD.db",
+              "--bars",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/bars.csv",
+              "--metadata",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/metadata.json",
+              "--bucket-strategy",
+              "session_clock",
+              "--run-id",
+              "20261205T005734Z-EMD",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "imported_bars": 19538
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-EMD/attempts/bb6cf5aa943847899ca43eb85a5b2699/summary.json",
+            "elapsed_sec": 6.823673990002135
+          },
+          {
+            "name": "audit-bars",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "audit-bars",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/EMD.db",
+              "--bucket-strategy",
+              "session_clock",
+              "--run-id",
+              "20261205T005734Z-EMD",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "audited_sessions": 1565
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/audit-bars/20261205T005734Z-EMD/attempts/278ef037382e41629964cd5f800cbb94/summary.json",
+            "elapsed_sec": 7.530710710998392
+          },
+          {
+            "name": "inspect-db",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/inspect_db.py",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/EMD.db"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 0.20570463300100528
+          }
+        ],
+        "started_at": "2026-12-05T00:57:49.719236+00:00",
+        "finished_at": "2026-12-05T00:58:06.946209+00:00",
+        "elapsed_sec": 17.226957127997593
+      },
+      {
+        "stage": "govern",
+        "series": "YM",
+        "status": "skipped",
+        "command": [
+          "/tmp/ak-smoke/bin/python",
+          "-m",
+          "tools.agent_harness.cli",
+          "import-bars",
+          "--db",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/YM.db",
+          "--bars",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/bars.csv",
+          "--metadata",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/metadata.json",
+          "--bucket-strategy",
+          "session_clock",
+          "--run-id",
+          "20261205T005734Z-YM",
+          "--output-root",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+        ],
+        "exit_code": 2,
+        "metrics": {
+          "instrument_id": "US30.CFD",
+          "exchange": "CFD",
+          "asset_class": "index_cfd",
+          "calendar_id": "operator_ym_eth",
+          "calendar_source": "custom_sessions",
+          "declared_session": {
+            "timezone": "America/New_York",
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "segments": [
+              {
+                "open": "00:00",
+                "close": "00:00",
+                "open_day_offset": 0,
+                "close_day_offset": 1
+              }
+            ]
+          },
+          "observed_session": {
+            "session_open_local": "00:00",
+            "session_close_local": "00:00",
+            "session_weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "first_bar_local": "2019-01-01T20:00:00-05:00",
+            "last_bar_local": "2026-10-01T15:00:00-04:00"
+          },
+          "calendar_coverage": "2018-12-31..2026-10-08",
+          "bars_written": 90530,
+          "volume_all_null": true,
+          "source": "Kaggle bpwqsdd/us-futures-1-minute-candlesticks, index CFD 1m -> 30m; proxy for YM; no volume; licence unknown",
+          "data_version": "1.0.0",
+          "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/YM.db",
+          "removed_previous_database": [
+            "YM.db"
+          ],
+          "profile_hash": "350fb6df123841c2d1005e6dc62538b4b7d4e292e82fc3036f6e435c49f19b8f",
+          "import_metrics": {
+            "message": "volume must be finite and nonnegative"
+          }
+        },
+        "error": "volume must be finite and nonnegative",
+        "warnings": [
+          "session window and weekdays are derived from the observed bar starts, so US market holidays are declared open and show up as missing-bar sessions in bar_quality"
+        ],
+        "steps": [
+          {
+            "name": "market-db init",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "market-db",
+              "init",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/YM.db",
+              "--profile",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/profile.json",
+              "--run-id",
+              "20261205T005734Z-YM",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "operation": "init",
+              "dry_run": false,
+              "operation_committed": true,
+              "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/YM.db",
+              "db_id": "operator_ym_v1",
+              "profile": {
+                "schema_version": 1,
+                "db_id": "operator_ym_v1",
+                "market_domain": "custom:operator_cfd",
+                "allowed_slot_providers": [
+                  "duckdb_table"
+                ],
+                "asset_classes": [
+                  "index_cfd"
+                ],
+                "timezone": "America/New_York",
+                "calendar_id": "operator_ym_eth",
+                "calendar_source": "custom_sessions",
+                "calendar_coverage": "2018-12-31..2026-10-08",
+                "exchanges": [
+                  "CFD"
+                ],
+                "exchange_aliases": {},
+                "instrument_id_pattern": "^[A-Z0-9]+\\.CFD$",
+                "currency": "USD",
+                "frequencies": [
+                  "30min"
+                ],
+                "session_views": [
+                  "ETH",
+                  "RTH"
+                ],
+                "market_rules": {
+                  "st_filter": false,
+                  "price_limit": false,
+                  "t_plus": 0
+                },
+                "default_execution_profile": "close_to_close",
+                "created_at_utc": "2026-12-05T00:00:00Z",
+                "profile_hash": "350fb6df123841c2d1005e6dc62538b4b7d4e292e82fc3036f6e435c49f19b8f"
+              },
+              "profile_hash": "350fb6df123841c2d1005e6dc62538b4b7d4e292e82fc3036f6e435c49f19b8f",
+              "source_kind": "table",
+              "validation_status": "passed"
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-YM/attempts/c08a22e8377344a9819066df9f7cc2fd/summary.json",
+            "elapsed_sec": 2.2394085319974693
+          },
+          {
+            "name": "import-bars",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "import-bars",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/YM.db",
+              "--bars",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/bars.csv",
+              "--metadata",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/metadata.json",
+              "--bucket-strategy",
+              "session_clock",
+              "--run-id",
+              "20261205T005734Z-YM",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 2,
+            "status": "failed",
+            "metrics": {
+              "message": "volume must be finite and nonnegative"
+            },
+            "error": "volume must be finite and nonnegative",
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-YM/attempts/e199b4245d824a6db653d95b366fb3af/summary.json",
+            "elapsed_sec": 2.6984096269952715
+          }
+        ],
+        "started_at": "2026-12-05T00:58:06.946260+00:00",
+        "finished_at": "2026-12-05T00:58:13.570800+00:00",
+        "elapsed_sec": 6.6245274460015935
+      },
+      {
+        "stage": "govern",
+        "series": "QQQ",
+        "status": "succeeded",
+        "command": [
+          "/tmp/ak-smoke/bin/python",
+          "-m",
+          "tools.agent_harness.cli",
+          "import-bars",
+          "--db",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/QQQ.db",
+          "--bars",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/bars.csv",
+          "--metadata",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/metadata.json",
+          "--bucket-strategy",
+          "session_clock",
+          "--run-id",
+          "20261205T005734Z-QQQ",
+          "--output-root",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "instrument_id": "QQQ.SIP",
+          "exchange": "SIP",
+          "asset_class": "etf",
+          "calendar_id": "operator_qqq_eth",
+          "calendar_source": "custom_sessions",
+          "declared_session": {
+            "timezone": "America/New_York",
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "segments": [
+              {
+                "open": "09:30",
+                "close": "16:00",
+                "open_day_offset": 0,
+                "close_day_offset": 0
+              }
+            ]
+          },
+          "observed_session": {
+            "session_open_local": "09:30",
+            "session_close_local": "16:00",
+            "session_weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "first_bar_local": "2020-12-04T09:30:00-05:00",
+            "last_bar_local": "2026-12-03T15:30:00-05:00"
+          },
+          "calendar_coverage": "2020-12-03..2026-12-10",
+          "bars_written": 19578,
+          "volume_all_null": false,
+          "source": "Alpaca market data v2 stocks bars, SIP consolidated, adjustment=raw",
+          "data_version": "1.0.0",
+          "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/QQQ.db",
+          "removed_previous_database": [
+            "QQQ.db"
+          ],
+          "profile_hash": "018aa2c49f187aa584fdc37956c307814835e786775d5dc72449e8d576e88ba6",
+          "imported_bars": 19578,
+          "audited_sessions": 1565,
+          "bar_catalog": [
+            {
+              "frequency": "30min",
+              "table_name": "market_bars_30min",
+              "instrument_id": "QQQ.SIP",
+              "bucket_strategy": "session_clock",
+              "quality_status": "scanned",
+              "coverage_start": "2020-12-04",
+              "coverage_end": "2026-12-03",
+              "rows": 19578
+            }
+          ],
+          "quality_status_counts": {
+            "complete": 1506,
+            "missing_session": 59
+          },
+          "expected_bars": 20345,
+          "actual_bars": 19578,
+          "instruments": [
+            "QQQ.SIP"
+          ],
+          "bar_table": "market_bars_30min",
+          "slot_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/slot.json"
+        },
+        "error": null,
+        "warnings": [
+          "session window and weekdays are derived from the observed bar starts, so US market holidays are declared open and show up as missing-bar sessions in bar_quality"
+        ],
+        "steps": [
+          {
+            "name": "market-db init",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "market-db",
+              "init",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/QQQ.db",
+              "--profile",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/profile.json",
+              "--run-id",
+              "20261205T005734Z-QQQ",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "operation": "init",
+              "dry_run": false,
+              "operation_committed": true,
+              "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/QQQ.db",
+              "db_id": "operator_qqq_v1",
+              "profile": {
+                "schema_version": 1,
+                "db_id": "operator_qqq_v1",
+                "market_domain": "custom:operator_equity",
+                "allowed_slot_providers": [
+                  "duckdb_table"
+                ],
+                "asset_classes": [
+                  "etf"
+                ],
+                "timezone": "America/New_York",
+                "calendar_id": "operator_qqq_eth",
+                "calendar_source": "custom_sessions",
+                "calendar_coverage": "2020-12-03..2026-12-10",
+                "exchanges": [
+                  "SIP"
+                ],
+                "exchange_aliases": {},
+                "instrument_id_pattern": "^[A-Z0-9]+\\.SIP$",
+                "currency": "USD",
+                "frequencies": [
+                  "30min"
+                ],
+                "session_views": [
+                  "ETH",
+                  "RTH"
+                ],
+                "market_rules": {
+                  "st_filter": false,
+                  "price_limit": false,
+                  "t_plus": 0
+                },
+                "default_execution_profile": "close_to_close",
+                "created_at_utc": "2026-12-05T00:00:00Z",
+                "profile_hash": "018aa2c49f187aa584fdc37956c307814835e786775d5dc72449e8d576e88ba6"
+              },
+              "profile_hash": "018aa2c49f187aa584fdc37956c307814835e786775d5dc72449e8d576e88ba6",
+              "source_kind": "table",
+              "validation_status": "passed"
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-QQQ/attempts/86376676fa014d2684ea8b762a0d8dd8/summary.json",
+            "elapsed_sec": 2.1611350739985937
+          },
+          {
+            "name": "import-bars",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "import-bars",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/QQQ.db",
+              "--bars",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/bars.csv",
+              "--metadata",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/metadata.json",
+              "--bucket-strategy",
+              "session_clock",
+              "--run-id",
+              "20261205T005734Z-QQQ",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "imported_bars": 19578
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-QQQ/attempts/872bda6ecf894fcf8698fb1ef2bd905d/summary.json",
+            "elapsed_sec": 5.878934431995731
+          },
+          {
+            "name": "audit-bars",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "audit-bars",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/QQQ.db",
+              "--bucket-strategy",
+              "session_clock",
+              "--run-id",
+              "20261205T005734Z-QQQ",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "audited_sessions": 1565
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/audit-bars/20261205T005734Z-QQQ/attempts/79bdb81c74404ef68d3ebfacd713e88d/summary.json",
+            "elapsed_sec": 7.117007355998794
+          },
+          {
+            "name": "inspect-db",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/inspect_db.py",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/QQQ.db"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 0.1819717819962534
+          }
+        ],
+        "started_at": "2026-12-05T00:58:13.570835+00:00",
+        "finished_at": "2026-12-05T00:58:29.489970+00:00",
+        "elapsed_sec": 15.91912242899707
+      },
+      {
+        "stage": "govern",
+        "series": "SPY",
+        "status": "succeeded",
+        "command": [
+          "/tmp/ak-smoke/bin/python",
+          "-m",
+          "tools.agent_harness.cli",
+          "import-bars",
+          "--db",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/SPY.db",
+          "--bars",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/bars.csv",
+          "--metadata",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/metadata.json",
+          "--bucket-strategy",
+          "session_clock",
+          "--run-id",
+          "20261205T005734Z-SPY",
+          "--output-root",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "instrument_id": "SPY.SIP",
+          "exchange": "SIP",
+          "asset_class": "etf",
+          "calendar_id": "operator_spy_eth",
+          "calendar_source": "custom_sessions",
+          "declared_session": {
+            "timezone": "America/New_York",
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "segments": [
+              {
+                "open": "09:30",
+                "close": "16:00",
+                "open_day_offset": 0,
+                "close_day_offset": 0
+              }
+            ]
+          },
+          "observed_session": {
+            "session_open_local": "09:30",
+            "session_close_local": "16:00",
+            "session_weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "first_bar_local": "2020-12-04T09:30:00-05:00",
+            "last_bar_local": "2026-12-03T15:30:00-05:00"
+          },
+          "calendar_coverage": "2020-12-03..2026-12-10",
+          "bars_written": 19578,
+          "volume_all_null": false,
+          "source": "Alpaca market data v2 stocks bars, SIP consolidated, adjustment=raw",
+          "data_version": "1.0.0",
+          "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/SPY.db",
+          "removed_previous_database": [
+            "SPY.db"
+          ],
+          "profile_hash": "940448433466baa5c68bcb8c0a49115a39db5005570c86eedd0947dfeefc688d",
+          "imported_bars": 19578,
+          "audited_sessions": 1565,
+          "bar_catalog": [
+            {
+              "frequency": "30min",
+              "table_name": "market_bars_30min",
+              "instrument_id": "SPY.SIP",
+              "bucket_strategy": "session_clock",
+              "quality_status": "scanned",
+              "coverage_start": "2020-12-04",
+              "coverage_end": "2026-12-03",
+              "rows": 19578
+            }
+          ],
+          "quality_status_counts": {
+            "complete": 1506,
+            "missing_session": 59
+          },
+          "expected_bars": 20345,
+          "actual_bars": 19578,
+          "instruments": [
+            "SPY.SIP"
+          ],
+          "bar_table": "market_bars_30min",
+          "slot_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/slot.json"
+        },
+        "error": null,
+        "warnings": [
+          "session window and weekdays are derived from the observed bar starts, so US market holidays are declared open and show up as missing-bar sessions in bar_quality"
+        ],
+        "steps": [
+          {
+            "name": "market-db init",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "market-db",
+              "init",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/SPY.db",
+              "--profile",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/profile.json",
+              "--run-id",
+              "20261205T005734Z-SPY",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "operation": "init",
+              "dry_run": false,
+              "operation_committed": true,
+              "database_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/SPY.db",
+              "db_id": "operator_spy_v1",
+              "profile": {
+                "schema_version": 1,
+                "db_id": "operator_spy_v1",
+                "market_domain": "custom:operator_equity",
+                "allowed_slot_providers": [
+                  "duckdb_table"
+                ],
+                "asset_classes": [
+                  "etf"
+                ],
+                "timezone": "America/New_York",
+                "calendar_id": "operator_spy_eth",
+                "calendar_source": "custom_sessions",
+                "calendar_coverage": "2020-12-03..2026-12-10",
+                "exchanges": [
+                  "SIP"
+                ],
+                "exchange_aliases": {},
+                "instrument_id_pattern": "^[A-Z0-9]+\\.SIP$",
+                "currency": "USD",
+                "frequencies": [
+                  "30min"
+                ],
+                "session_views": [
+                  "ETH",
+                  "RTH"
+                ],
+                "market_rules": {
+                  "st_filter": false,
+                  "price_limit": false,
+                  "t_plus": 0
+                },
+                "default_execution_profile": "close_to_close",
+                "created_at_utc": "2026-12-05T00:00:00Z",
+                "profile_hash": "940448433466baa5c68bcb8c0a49115a39db5005570c86eedd0947dfeefc688d"
+              },
+              "profile_hash": "940448433466baa5c68bcb8c0a49115a39db5005570c86eedd0947dfeefc688d",
+              "source_kind": "table",
+              "validation_status": "passed"
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/market-db/20261205T005734Z-SPY/attempts/2cc92a67aeb34b549fd34128c6fa0e90/summary.json",
+            "elapsed_sec": 2.0319856889982475
+          },
+          {
+            "name": "import-bars",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "import-bars",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/SPY.db",
+              "--bars",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/bars.csv",
+              "--metadata",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/metadata.json",
+              "--bucket-strategy",
+              "session_clock",
+              "--run-id",
+              "20261205T005734Z-SPY",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "imported_bars": 19578
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/import-bars/20261205T005734Z-SPY/attempts/d7e7e6d6c4af49caa55d868cb6c903ac/summary.json",
+            "elapsed_sec": 5.576002406000043
+          },
+          {
+            "name": "audit-bars",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "audit-bars",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/SPY.db",
+              "--bucket-strategy",
+              "session_clock",
+              "--run-id",
+              "20261205T005734Z-SPY",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "audited_sessions": 1565
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/audit-bars/20261205T005734Z-SPY/attempts/39422f7442c444f8be3288c7c9b2f29b/summary.json",
+            "elapsed_sec": 6.932899698993424
+          },
+          {
+            "name": "inspect-db",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/inspect_db.py",
+              "--db",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/SPY.db"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 0.16759461900073802
+          }
+        ],
+        "started_at": "2026-12-05T00:58:29.490028+00:00",
+        "finished_at": "2026-12-05T00:58:44.585892+00:00",
+        "elapsed_sec": 15.095853227001498
+      },
+      {
+        "stage": "causal",
+        "series": "ES",
+        "status": "skipped",
+        "command": [],
+        "exit_code": null,
+        "metrics": {
+          "reason": "no usable MarketDB from stage govern"
+        },
+        "error": "volume must be finite and nonnegative",
+        "warnings": [],
+        "steps": [],
+        "started_at": "2026-12-05T00:58:44.585935+00:00",
+        "finished_at": "2026-12-05T00:58:44.585966+00:00",
+        "elapsed_sec": 6.3300030888058245e-06
+      },
+      {
+        "stage": "causal",
+        "series": "EMD",
+        "status": "succeeded",
+        "command": [
+          "/tmp/ak-smoke/bin/python",
+          "-m",
+          "tools.agent_harness.cli",
+          "verify-factor-causality",
+          "--factor",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/factors/breakout_50.py",
+          "--slot",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/slot.json",
+          "--frequency",
+          "30min",
+          "--view",
+          "ETH",
+          "--instruments",
+          "MDY.SIP",
+          "--start-date",
+          "2020-12-04",
+          "--end-date",
+          "2026-12-03",
+          "--run-id",
+          "20261205T005734Z-EMD",
+          "--output-root",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "factor_module": "operator/factors/breakout_50.py",
+          "factor_name": "Breakout50Channel",
+          "slot_id": "operator_emd_30min",
+          "frequency": "30min",
+          "start_date": "2020-12-04",
+          "end_date": "2026-12-03",
+          "instruments": [
+            "MDY.SIP"
+          ],
+          "market_db": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/EMD.db",
+          "causal_gate": {
+            "schema_version": "causal_fast_path_gate.v1",
+            "ok": true,
+            "causal_passed": true,
+            "status": "passed",
+            "factor_name": "Breakout50Channel",
+            "fast_path_requested": true,
+            "fast_path_allowed": true,
+            "requested_mode": "auto",
+            "candidate_mode": "vectorized",
+            "resolved_mode": "vectorized",
+            "resolved_reason": "auto_causal_vectorized",
+            "historical_revision": false,
+            "historical_revision_reason": "immutable_no_revision",
+            "checks_performed": [
+              "random_time_truncation",
+              "pit_replay_sample_comparison",
+              "bfill_nan_probe"
+            ],
+            "seed": 42,
+            "truncation_cutoffs": [
+              "2021-06-17T18:00:00+00:00",
+              "2024-11-07T17:00:00+00:00",
+              "2025-07-28T14:30:00+00:00"
+            ],
+            "pit_sample_cutoffs": [
+              "2021-06-10T17:00:00+00:00",
+              "2021-06-29T16:30:00+00:00",
+              "2022-02-18T16:30:00+00:00",
+              "2025-02-10T16:30:00+00:00",
+              "2026-01-28T17:30:00+00:00"
+            ],
+            "max_abs_diff": 0.0,
+            "nan_mismatch_count": 0,
+            "failure_reason": null,
+            "mismatched_samples": [],
+            "elapsed_sec": 9.573281764001877
+          }
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "verify-factor-causality",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "verify-factor-causality",
+              "--factor",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/factors/breakout_50.py",
+              "--slot",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/EMD/slot.json",
+              "--frequency",
+              "30min",
+              "--view",
+              "ETH",
+              "--instruments",
+              "MDY.SIP",
+              "--start-date",
+              "2020-12-04",
+              "--end-date",
+              "2026-12-03",
+              "--run-id",
+              "20261205T005734Z-EMD",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "causal_gate": {
+                "schema_version": "causal_fast_path_gate.v1",
+                "ok": true,
+                "causal_passed": true,
+                "status": "passed",
+                "factor_name": "Breakout50Channel",
+                "factor_class": "_factor_loader_breakout_50_6c3d41382066.Breakout50Channel",
+                "fast_path_requested": true,
+                "fast_path_allowed": true,
+                "requested_mode": "auto",
+                "candidate_mode": "vectorized",
+                "resolved_mode": "vectorized",
+                "resolved_reason": "auto_causal_vectorized",
+                "historical_revision": false,
+                "historical_revision_reason": "immutable_no_revision",
+                "checks_performed": [
+                  "random_time_truncation",
+                  "pit_replay_sample_comparison",
+                  "bfill_nan_probe"
+                ],
+                "seed": 42,
+                "truncation_cutoffs": [
+                  "2021-06-17T18:00:00+00:00",
+                  "2024-11-07T17:00:00+00:00",
+                  "2025-07-28T14:30:00+00:00"
+                ],
+                "pit_sample_cutoffs": [
+                  "2021-06-10T17:00:00+00:00",
+                  "2021-06-29T16:30:00+00:00",
+                  "2022-02-18T16:30:00+00:00",
+                  "2025-02-10T16:30:00+00:00",
+                  "2026-01-28T17:30:00+00:00"
+                ],
+                "max_abs_diff": 0.0,
+                "nan_mismatch_count": 0,
+                "failure_reason": null,
+                "mismatched_samples": [],
+                "elapsed_sec": 9.573281764001877
+              },
+              "causal_gates": [
+                {
+                  "schema_version": "causal_fast_path_gate.v1",
+                  "ok": true,
+                  "causal_passed": true,
+                  "status": "passed",
+                  "factor_name": "Breakout50Channel",
+                  "factor_class": "_factor_loader_breakout_50_6c3d41382066.Breakout50Channel",
+                  "fast_path_requested": true,
+                  "fast_path_allowed": true,
+                  "requested_mode": "auto",
+                  "candidate_mode": "vectorized",
+                  "resolved_mode": "vectorized",
+                  "resolved_reason": "auto_causal_vectorized",
+                  "historical_revision": false,
+                  "historical_revision_reason": "immutable_no_revision",
+                  "checks_performed": [
+                    "random_time_truncation",
+                    "pit_replay_sample_comparison",
+                    "bfill_nan_probe"
+                  ],
+                  "seed": 42,
+                  "truncation_cutoffs": [
+                    "2021-06-17T18:00:00+00:00",
+                    "2024-11-07T17:00:00+00:00",
+                    "2025-07-28T14:30:00+00:00"
+                  ],
+                  "pit_sample_cutoffs": [
+                    "2021-06-10T17:00:00+00:00",
+                    "2021-06-29T16:30:00+00:00",
+                    "2022-02-18T16:30:00+00:00",
+                    "2025-02-10T16:30:00+00:00",
+                    "2026-01-28T17:30:00+00:00"
+                  ],
+                  "max_abs_diff": 0.0,
+                  "nan_mismatch_count": 0,
+                  "failure_reason": null,
+                  "mismatched_samples": [],
+                  "elapsed_sec": 9.573281764001877
+                }
+              ],
+              "slot_id": "operator_emd_30min",
+              "frequency": "30min",
+              "start_date": "2020-12-04",
+              "end_date": "2026-12-03",
+              "instruments": [
+                "MDY.SIP"
+              ]
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/verify-factor-causality/20261205T005734Z-EMD/attempts/2d99d5e8dbf541a2a5758ed4e09aca47/summary.json",
+            "elapsed_sec": 12.666755144993658
+          }
+        ],
+        "started_at": "2026-12-05T00:58:44.585975+00:00",
+        "finished_at": "2026-12-05T00:58:57.253061+00:00",
+        "elapsed_sec": 12.667077630998392
+      },
+      {
+        "stage": "causal",
+        "series": "YM",
+        "status": "skipped",
+        "command": [],
+        "exit_code": null,
+        "metrics": {
+          "reason": "no usable MarketDB from stage govern"
+        },
+        "error": "volume must be finite and nonnegative",
+        "warnings": [],
+        "steps": [],
+        "started_at": "2026-12-05T00:58:57.253107+00:00",
+        "finished_at": "2026-12-05T00:58:57.253112+00:00",
+        "elapsed_sec": 4.630004696082324e-06
+      },
+      {
+        "stage": "causal",
+        "series": "QQQ",
+        "status": "succeeded",
+        "command": [
+          "/tmp/ak-smoke/bin/python",
+          "-m",
+          "tools.agent_harness.cli",
+          "verify-factor-causality",
+          "--factor",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/factors/breakout_50.py",
+          "--slot",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/slot.json",
+          "--frequency",
+          "30min",
+          "--view",
+          "ETH",
+          "--instruments",
+          "QQQ.SIP",
+          "--start-date",
+          "2020-12-04",
+          "--end-date",
+          "2026-12-03",
+          "--run-id",
+          "20261205T005734Z-QQQ",
+          "--output-root",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "factor_module": "operator/factors/breakout_50.py",
+          "factor_name": "Breakout50Channel",
+          "slot_id": "operator_qqq_30min",
+          "frequency": "30min",
+          "start_date": "2020-12-04",
+          "end_date": "2026-12-03",
+          "instruments": [
+            "QQQ.SIP"
+          ],
+          "market_db": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/QQQ.db",
+          "causal_gate": {
+            "schema_version": "causal_fast_path_gate.v1",
+            "ok": true,
+            "causal_passed": true,
+            "status": "passed",
+            "factor_name": "Breakout50Channel",
+            "fast_path_requested": true,
+            "fast_path_allowed": true,
+            "requested_mode": "auto",
+            "candidate_mode": "vectorized",
+            "resolved_mode": "vectorized",
+            "resolved_reason": "auto_causal_vectorized",
+            "historical_revision": false,
+            "historical_revision_reason": "immutable_no_revision",
+            "checks_performed": [
+              "random_time_truncation",
+              "pit_replay_sample_comparison",
+              "bfill_nan_probe"
+            ],
+            "seed": 42,
+            "truncation_cutoffs": [
+              "2021-06-17T18:00:00+00:00",
+              "2024-11-07T17:00:00+00:00",
+              "2025-07-28T14:30:00+00:00"
+            ],
+            "pit_sample_cutoffs": [
+              "2021-06-10T17:00:00+00:00",
+              "2021-06-29T16:30:00+00:00",
+              "2022-02-18T16:30:00+00:00",
+              "2025-02-10T16:30:00+00:00",
+              "2026-01-28T17:30:00+00:00"
+            ],
+            "max_abs_diff": 0.0,
+            "nan_mismatch_count": 0,
+            "failure_reason": null,
+            "mismatched_samples": [],
+            "elapsed_sec": 11.614053819001128
+          }
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "verify-factor-causality",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "verify-factor-causality",
+              "--factor",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/factors/breakout_50.py",
+              "--slot",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/QQQ/slot.json",
+              "--frequency",
+              "30min",
+              "--view",
+              "ETH",
+              "--instruments",
+              "QQQ.SIP",
+              "--start-date",
+              "2020-12-04",
+              "--end-date",
+              "2026-12-03",
+              "--run-id",
+              "20261205T005734Z-QQQ",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "causal_gate": {
+                "schema_version": "causal_fast_path_gate.v1",
+                "ok": true,
+                "causal_passed": true,
+                "status": "passed",
+                "factor_name": "Breakout50Channel",
+                "factor_class": "_factor_loader_breakout_50_6c3d41382066.Breakout50Channel",
+                "fast_path_requested": true,
+                "fast_path_allowed": true,
+                "requested_mode": "auto",
+                "candidate_mode": "vectorized",
+                "resolved_mode": "vectorized",
+                "resolved_reason": "auto_causal_vectorized",
+                "historical_revision": false,
+                "historical_revision_reason": "immutable_no_revision",
+                "checks_performed": [
+                  "random_time_truncation",
+                  "pit_replay_sample_comparison",
+                  "bfill_nan_probe"
+                ],
+                "seed": 42,
+                "truncation_cutoffs": [
+                  "2021-06-17T18:00:00+00:00",
+                  "2024-11-07T17:00:00+00:00",
+                  "2025-07-28T14:30:00+00:00"
+                ],
+                "pit_sample_cutoffs": [
+                  "2021-06-10T17:00:00+00:00",
+                  "2021-06-29T16:30:00+00:00",
+                  "2022-02-18T16:30:00+00:00",
+                  "2025-02-10T16:30:00+00:00",
+                  "2026-01-28T17:30:00+00:00"
+                ],
+                "max_abs_diff": 0.0,
+                "nan_mismatch_count": 0,
+                "failure_reason": null,
+                "mismatched_samples": [],
+                "elapsed_sec": 11.614053819001128
+              },
+              "causal_gates": [
+                {
+                  "schema_version": "causal_fast_path_gate.v1",
+                  "ok": true,
+                  "causal_passed": true,
+                  "status": "passed",
+                  "factor_name": "Breakout50Channel",
+                  "factor_class": "_factor_loader_breakout_50_6c3d41382066.Breakout50Channel",
+                  "fast_path_requested": true,
+                  "fast_path_allowed": true,
+                  "requested_mode": "auto",
+                  "candidate_mode": "vectorized",
+                  "resolved_mode": "vectorized",
+                  "resolved_reason": "auto_causal_vectorized",
+                  "historical_revision": false,
+                  "historical_revision_reason": "immutable_no_revision",
+                  "checks_performed": [
+                    "random_time_truncation",
+                    "pit_replay_sample_comparison",
+                    "bfill_nan_probe"
+                  ],
+                  "seed": 42,
+                  "truncation_cutoffs": [
+                    "2021-06-17T18:00:00+00:00",
+                    "2024-11-07T17:00:00+00:00",
+                    "2025-07-28T14:30:00+00:00"
+                  ],
+                  "pit_sample_cutoffs": [
+                    "2021-06-10T17:00:00+00:00",
+                    "2021-06-29T16:30:00+00:00",
+                    "2022-02-18T16:30:00+00:00",
+                    "2025-02-10T16:30:00+00:00",
+                    "2026-01-28T17:30:00+00:00"
+                  ],
+                  "max_abs_diff": 0.0,
+                  "nan_mismatch_count": 0,
+                  "failure_reason": null,
+                  "mismatched_samples": [],
+                  "elapsed_sec": 11.614053819001128
+                }
+              ],
+              "slot_id": "operator_qqq_30min",
+              "frequency": "30min",
+              "start_date": "2020-12-04",
+              "end_date": "2026-12-03",
+              "instruments": [
+                "QQQ.SIP"
+              ]
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/verify-factor-causality/20261205T005734Z-QQQ/attempts/f620c4ac6a394922a348f44641fad254/summary.json",
+            "elapsed_sec": 14.512312945000303
+          }
+        ],
+        "started_at": "2026-12-05T00:58:57.253119+00:00",
+        "finished_at": "2026-12-05T00:59:11.765759+00:00",
+        "elapsed_sec": 14.512631796002097
+      },
+      {
+        "stage": "causal",
+        "series": "SPY",
+        "status": "succeeded",
+        "command": [
+          "/tmp/ak-smoke/bin/python",
+          "-m",
+          "tools.agent_harness.cli",
+          "verify-factor-causality",
+          "--factor",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/factors/breakout_50.py",
+          "--slot",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/slot.json",
+          "--frequency",
+          "30min",
+          "--view",
+          "ETH",
+          "--instruments",
+          "SPY.SIP",
+          "--start-date",
+          "2020-12-04",
+          "--end-date",
+          "2026-12-03",
+          "--run-id",
+          "20261205T005734Z-SPY",
+          "--output-root",
+          "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "factor_module": "operator/factors/breakout_50.py",
+          "factor_name": "Breakout50Channel",
+          "slot_id": "operator_spy_30min",
+          "frequency": "30min",
+          "start_date": "2020-12-04",
+          "end_date": "2026-12-03",
+          "instruments": [
+            "SPY.SIP"
+          ],
+          "market_db": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/SPY.db",
+          "causal_gate": {
+            "schema_version": "causal_fast_path_gate.v1",
+            "ok": true,
+            "causal_passed": true,
+            "status": "passed",
+            "factor_name": "Breakout50Channel",
+            "fast_path_requested": true,
+            "fast_path_allowed": true,
+            "requested_mode": "auto",
+            "candidate_mode": "vectorized",
+            "resolved_mode": "vectorized",
+            "resolved_reason": "auto_causal_vectorized",
+            "historical_revision": false,
+            "historical_revision_reason": "immutable_no_revision",
+            "checks_performed": [
+              "random_time_truncation",
+              "pit_replay_sample_comparison",
+              "bfill_nan_probe"
+            ],
+            "seed": 42,
+            "truncation_cutoffs": [
+              "2021-06-17T18:00:00+00:00",
+              "2024-11-07T17:00:00+00:00",
+              "2025-07-28T14:30:00+00:00"
+            ],
+            "pit_sample_cutoffs": [
+              "2021-06-10T17:00:00+00:00",
+              "2021-06-29T16:30:00+00:00",
+              "2022-02-18T16:30:00+00:00",
+              "2025-02-10T16:30:00+00:00",
+              "2026-01-28T17:30:00+00:00"
+            ],
+            "max_abs_diff": 0.0,
+            "nan_mismatch_count": 0,
+            "failure_reason": null,
+            "mismatched_samples": [],
+            "elapsed_sec": 9.172787522998988
+          }
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "verify-factor-causality",
+            "command": [
+              "/tmp/ak-smoke/bin/python",
+              "-m",
+              "tools.agent_harness.cli",
+              "verify-factor-causality",
+              "--factor",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/operator/factors/breakout_50.py",
+              "--slot",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/SPY/slot.json",
+              "--frequency",
+              "30min",
+              "--view",
+              "ETH",
+              "--instruments",
+              "SPY.SIP",
+              "--start-date",
+              "2020-12-04",
+              "--end-date",
+              "2026-12-03",
+              "--run-id",
+              "20261205T005734Z-SPY",
+              "--output-root",
+              "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {
+              "causal_gate": {
+                "schema_version": "causal_fast_path_gate.v1",
+                "ok": true,
+                "causal_passed": true,
+                "status": "passed",
+                "factor_name": "Breakout50Channel",
+                "factor_class": "_factor_loader_breakout_50_6c3d41382066.Breakout50Channel",
+                "fast_path_requested": true,
+                "fast_path_allowed": true,
+                "requested_mode": "auto",
+                "candidate_mode": "vectorized",
+                "resolved_mode": "vectorized",
+                "resolved_reason": "auto_causal_vectorized",
+                "historical_revision": false,
+                "historical_revision_reason": "immutable_no_revision",
+                "checks_performed": [
+                  "random_time_truncation",
+                  "pit_replay_sample_comparison",
+                  "bfill_nan_probe"
+                ],
+                "seed": 42,
+                "truncation_cutoffs": [
+                  "2021-06-17T18:00:00+00:00",
+                  "2024-11-07T17:00:00+00:00",
+                  "2025-07-28T14:30:00+00:00"
+                ],
+                "pit_sample_cutoffs": [
+                  "2021-06-10T17:00:00+00:00",
+                  "2021-06-29T16:30:00+00:00",
+                  "2022-02-18T16:30:00+00:00",
+                  "2025-02-10T16:30:00+00:00",
+                  "2026-01-28T17:30:00+00:00"
+                ],
+                "max_abs_diff": 0.0,
+                "nan_mismatch_count": 0,
+                "failure_reason": null,
+                "mismatched_samples": [],
+                "elapsed_sec": 9.172787522998988
+              },
+              "causal_gates": [
+                {
+                  "schema_version": "causal_fast_path_gate.v1",
+                  "ok": true,
+                  "causal_passed": true,
+                  "status": "passed",
+                  "factor_name": "Breakout50Channel",
+                  "factor_class": "_factor_loader_breakout_50_6c3d41382066.Breakout50Channel",
+                  "fast_path_requested": true,
+                  "fast_path_allowed": true,
+                  "requested_mode": "auto",
+                  "candidate_mode": "vectorized",
+                  "resolved_mode": "vectorized",
+                  "resolved_reason": "auto_causal_vectorized",
+                  "historical_revision": false,
+                  "historical_revision_reason": "immutable_no_revision",
+                  "checks_performed": [
+                    "random_time_truncation",
+                    "pit_replay_sample_comparison",
+                    "bfill_nan_probe"
+                  ],
+                  "seed": 42,
+                  "truncation_cutoffs": [
+                    "2021-06-17T18:00:00+00:00",
+                    "2024-11-07T17:00:00+00:00",
+                    "2025-07-28T14:30:00+00:00"
+                  ],
+                  "pit_sample_cutoffs": [
+                    "2021-06-10T17:00:00+00:00",
+                    "2021-06-29T16:30:00+00:00",
+                    "2022-02-18T16:30:00+00:00",
+                    "2025-02-10T16:30:00+00:00",
+                    "2026-01-28T17:30:00+00:00"
+                  ],
+                  "max_abs_diff": 0.0,
+                  "nan_mismatch_count": 0,
+                  "failure_reason": null,
+                  "mismatched_samples": [],
+                  "elapsed_sec": 9.172787522998988
+                }
+              ],
+              "slot_id": "operator_spy_30min",
+              "frequency": "30min",
+              "start_date": "2020-12-04",
+              "end_date": "2026-12-03",
+              "instruments": [
+                "SPY.SIP"
+              ]
+            },
+            "error": null,
+            "summary_path": "/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness/verify-factor-causality/20261205T005734Z-SPY/attempts/83f929e1372c4e9da39b4f30f1f3702b/summary.json",
+            "elapsed_sec": 12.855094790000294
+          }
+        ],
+        "started_at": "2026-12-05T00:59:11.765790+00:00",
+        "finished_at": "2026-12-05T00:59:24.621269+00:00",
+        "elapsed_sec": 12.855469273999915
+      },
+      {
+        "stage": "backtest",
+        "series": "ES",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "-m",
+          "nautilus.backtest",
+          "--series",
+          "ES",
+          "EMD",
+          "YM",
+          "QQQ",
+          "SPY",
+          "--out",
+          "results/nautilus"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "metrics_path": "results/nautilus/ES.json",
+          "metrics": {
+            "series": "ES",
+            "proxy": "US500 index CFD",
+            "trades": 3540,
+            "active_days": 1873,
+            "max_entries_in_a_session": 2,
+            "trades_per_active_day": 1.8900160170848905,
+            "win_rate": 0.415819209039548,
+            "avg_trade_gross": 2.7694632768361616,
+            "avg_trade_net": -1.7305367231638382,
+            "total_gross": 9803.900000000012,
+            "total_net": -6126.099999999988,
+            "annual_net": -790.7263980917027,
+            "max_dd": -6494.79999999999,
+            "sharpe": -1.0232439164370204,
+            "sortino": -1.0718339044346408,
+            "calmar": -0.12174761318157662,
+            "profit_factor": 0.8492289290654123,
+            "stop_breach_rate": 0.0,
+            "long_share": 0.5901129943502825,
+            "years": 7.747433264887063,
+            "first_trade": "2019-01-03 15:00:00+00:00",
+            "last_trade": "2026-10-01 15:00:00+00:00",
+            "caveat": "Not ES. US500 is an index CFD at S&P 500 level with a Globex-like session and no volume. ES economics ($5 per point) are applied to it, so dollar PnL is comparable, but the order book, the tick grid and the licence are not ES.",
+            "bars": 90448,
+            "entry_fills": 3540,
+            "bars_skipped_by_cap": 34492,
+            "round_turn_cost": 4.5,
+            "bar_type": "US500.CFD-30-MINUTE-LAST-EXTERNAL"
+          }
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "nautilus.backtest",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "-m",
+              "nautilus.backtest",
+              "--series",
+              "ES",
+              "EMD",
+              "YM",
+              "QQQ",
+              "SPY",
+              "--out",
+              "results/nautilus"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 153.1863917610026
+          }
+        ],
+        "started_at": "2026-12-05T00:59:24.621314+00:00",
+        "finished_at": "2026-12-05T01:01:57.808181+00:00",
+        "elapsed_sec": 153.18656667200412
+      },
+      {
+        "stage": "backtest",
+        "series": "EMD",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "-m",
+          "nautilus.backtest",
+          "--series",
+          "ES",
+          "EMD",
+          "YM",
+          "QQQ",
+          "SPY",
+          "--out",
+          "results/nautilus"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "metrics_path": "results/nautilus/EMD.json",
+          "metrics": {
+            "series": "EMD",
+            "proxy": "MDY ETF",
+            "trades": 1444,
+            "active_days": 930,
+            "max_entries_in_a_session": 2,
+            "trades_per_active_day": 1.5526881720430108,
+            "win_rate": 0.5325484764542936,
+            "avg_trade_gross": 29.009653739612226,
+            "avg_trade_net": 27.009653739612226,
+            "total_gross": 41889.94000000005,
+            "total_net": 39001.94000000005,
+            "annual_net": 6504.033140052514,
+            "max_dd": -2307.1000000000095,
+            "sharpe": 2.7614474917382172,
+            "sortino": 3.849738182965568,
+            "calmar": 2.8191379394271974,
+            "profit_factor": 1.6241198148024576,
+            "stop_breach_rate": 0.0,
+            "long_share": 0.5346260387811634,
+            "years": 5.996577686516085,
+            "first_trade": "2020-12-10 14:30:00+00:00",
+            "last_trade": "2026-12-03 16:00:00+00:00",
+            "caveat": "Not EMD. MDY tracks the S&P MidCap 400 but trades near $600, roughly a fifth of the index level, and the lake's MDY bars are effectively regular-hours only. Run with equity economics (100 shares), so dollar PnL is not comparable to an EMD contract.",
+            "bars": 19538,
+            "entry_fills": 1444,
+            "bars_skipped_by_cap": 2589,
+            "round_turn_cost": 2.0,
+            "bar_type": "MDY.SIP-30-MINUTE-LAST-EXTERNAL"
+          }
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "nautilus.backtest",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "-m",
+              "nautilus.backtest",
+              "--series",
+              "ES",
+              "EMD",
+              "YM",
+              "QQQ",
+              "SPY",
+              "--out",
+              "results/nautilus"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 153.1863917610026
+          }
+        ],
+        "started_at": "2026-12-05T00:59:24.621314+00:00",
+        "finished_at": "2026-12-05T01:01:57.808840+00:00",
+        "elapsed_sec": 153.18656667200412
+      },
+      {
+        "stage": "backtest",
+        "series": "YM",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "-m",
+          "nautilus.backtest",
+          "--series",
+          "ES",
+          "EMD",
+          "YM",
+          "QQQ",
+          "SPY",
+          "--out",
+          "results/nautilus"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "metrics_path": "results/nautilus/YM.json",
+          "metrics": {
+            "series": "YM",
+            "proxy": "US30 index CFD",
+            "trades": 3506,
+            "active_days": 1867,
+            "max_entries_in_a_session": 2,
+            "trades_per_active_day": 1.8778789501874664,
+            "win_rate": 0.4917284654877353,
+            "avg_trade_gross": 18.298787792356347,
+            "avg_trade_net": 13.798787792356347,
+            "total_gross": 64155.55000000135,
+            "total_net": 48378.55000000135,
+            "annual_net": 6244.461661807754,
+            "max_dd": -10073.749999999989,
+            "sharpe": 1.0207876052348444,
+            "sortino": 1.0694599142223733,
+            "calmar": 0.6198745910716229,
+            "profit_factor": 1.1802452310239042,
+            "stop_breach_rate": 0.03822019395322305,
+            "long_share": 0.5601825442099259,
+            "years": 7.747433264887063,
+            "first_trade": "2019-01-03 15:00:00+00:00",
+            "last_trade": "2026-10-01 08:00:00+00:00",
+            "caveat": "Not YM. US30 is an index CFD at Dow level with a Globex-like session and no volume. YM economics ($5 per point) are applied to it.",
+            "bars": 90530,
+            "entry_fills": 3506,
+            "bars_skipped_by_cap": 33412,
+            "round_turn_cost": 4.5,
+            "bar_type": "US30.CFD-30-MINUTE-LAST-EXTERNAL"
+          }
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "nautilus.backtest",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "-m",
+              "nautilus.backtest",
+              "--series",
+              "ES",
+              "EMD",
+              "YM",
+              "QQQ",
+              "SPY",
+              "--out",
+              "results/nautilus"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 153.1863917610026
+          }
+        ],
+        "started_at": "2026-12-05T00:59:24.621314+00:00",
+        "finished_at": "2026-12-05T01:01:57.808996+00:00",
+        "elapsed_sec": 153.18656667200412
+      },
+      {
+        "stage": "backtest",
+        "series": "QQQ",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "-m",
+          "nautilus.backtest",
+          "--series",
+          "ES",
+          "EMD",
+          "YM",
+          "QQQ",
+          "SPY",
+          "--out",
+          "results/nautilus"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "metrics_path": "results/nautilus/QQQ.json",
+          "metrics": {
+            "series": "QQQ",
+            "proxy": "QQQ ETF",
+            "trades": 1533,
+            "active_days": 975,
+            "max_entries_in_a_session": 2,
+            "trades_per_active_day": 1.5723076923076924,
+            "win_rate": 0.5388127853881278,
+            "avg_trade_gross": 24.04086105675137,
+            "avg_trade_net": 22.04086105675137,
+            "total_gross": 36854.639999999854,
+            "total_net": 33788.639999999854,
+            "annual_net": 5634.653925350963,
+            "max_dd": -2261.2800000000216,
+            "sharpe": 2.6517721053978858,
+            "sortino": 3.679653258438625,
+            "calmar": 2.4917984174232775,
+            "profit_factor": 1.6009280523758567,
+            "stop_breach_rate": 0.0,
+            "long_share": 0.5877364644487932,
+            "years": 5.996577686516085,
+            "first_trade": "2020-12-09 20:00:00+00:00",
+            "last_trade": "2026-12-03 17:30:00+00:00",
+            "caveat": "Exact instrument, but the backtest keeps regular trading hours only. The lake also holds extended-hours bars, and on those illiquid bars the engine and the independent model disagree on fill prices.",
+            "bars": 19578,
+            "entry_fills": 1533,
+            "bars_skipped_by_cap": 3147,
+            "round_turn_cost": 2.0,
+            "bar_type": "QQQ.SIP-30-MINUTE-LAST-EXTERNAL"
+          }
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "nautilus.backtest",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "-m",
+              "nautilus.backtest",
+              "--series",
+              "ES",
+              "EMD",
+              "YM",
+              "QQQ",
+              "SPY",
+              "--out",
+              "results/nautilus"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 153.1863917610026
+          }
+        ],
+        "started_at": "2026-12-05T00:59:24.621314+00:00",
+        "finished_at": "2026-12-05T01:01:57.810471+00:00",
+        "elapsed_sec": 153.18656667200412
+      },
+      {
+        "stage": "backtest",
+        "series": "SPY",
+        "status": "succeeded",
+        "command": [
+          "/home/da/.venv/bin/python",
+          "-m",
+          "nautilus.backtest",
+          "--series",
+          "ES",
+          "EMD",
+          "YM",
+          "QQQ",
+          "SPY",
+          "--out",
+          "results/nautilus"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "metrics_path": "results/nautilus/SPY.json",
+          "metrics": {
+            "series": "SPY",
+            "proxy": "SPY ETF",
+            "trades": 1554,
+            "active_days": 969,
+            "max_entries_in_a_session": 2,
+            "trades_per_active_day": 1.6037151702786379,
+            "win_rate": 0.5231660231660231,
+            "avg_trade_gross": 19.02176962676951,
+            "avg_trade_net": 17.02176962676951,
+            "total_gross": 29559.829999999823,
+            "total_net": 26451.829999999823,
+            "annual_net": 4411.154392192642,
+            "max_dd": -1528.8500000000604,
+            "sharpe": 2.549752549628549,
+            "sortino": 3.417636114978187,
+            "calmar": 2.8852761174689916,
+            "profit_factor": 1.5644577941747244,
+            "stop_breach_rate": 0.0,
+            "long_share": 0.6036036036036037,
+            "years": 5.996577686516085,
+            "first_trade": "2020-12-09 20:00:00+00:00",
+            "last_trade": "2026-12-01 19:00:00+00:00",
+            "caveat": "Exact instrument, same regular-hours restriction as QQQ.",
+            "bars": 19578,
+            "entry_fills": 1554,
+            "bars_skipped_by_cap": 3288,
+            "round_turn_cost": 2.0,
+            "bar_type": "SPY.SIP-30-MINUTE-LAST-EXTERNAL"
+          }
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [
+          {
+            "name": "nautilus.backtest",
+            "command": [
+              "/home/da/.venv/bin/python",
+              "-m",
+              "nautilus.backtest",
+              "--series",
+              "ES",
+              "EMD",
+              "YM",
+              "QQQ",
+              "SPY",
+              "--out",
+              "results/nautilus"
+            ],
+            "exit_code": 0,
+            "status": "succeeded",
+            "metrics": {},
+            "error": null,
+            "summary_path": null,
+            "elapsed_sec": 153.1863917610026
+          }
+        ],
+        "started_at": "2026-12-05T00:59:24.621314+00:00",
+        "finished_at": "2026-12-05T01:01:57.811340+00:00",
+        "elapsed_sec": 153.18656667200412
+      },
+      {
+        "stage": "report",
+        "series": null,
+        "status": "succeeded",
+        "command": [
+          "python3",
+          "operator/e2e.py",
+          "--series",
+          "ES",
+          "EMD",
+          "YM",
+          "QQQ",
+          "SPY"
+        ],
+        "exit_code": 0,
+        "metrics": {
+          "report_path": "results/operator/e2e.json"
+        },
+        "error": null,
+        "warnings": [],
+        "steps": [],
+        "started_at": "2026-12-05T01:01:57.811370+00:00",
+        "finished_at": "2026-12-05T01:01:57.811388+00:00",
+        "elapsed_sec": 1.643299765419215e-05
+      }
+    ],
+    "stage_status": {
+      "catalog": {
+        "ES": "succeeded",
+        "EMD": "succeeded",
+        "YM": "succeeded",
+        "QQQ": "succeeded",
+        "SPY": "succeeded"
+      },
+      "govern": {
+        "ES": "skipped",
+        "EMD": "succeeded",
+        "YM": "skipped",
+        "QQQ": "succeeded",
+        "SPY": "succeeded"
+      },
+      "causal": {
+        "ES": "skipped",
+        "EMD": "succeeded",
+        "YM": "skipped",
+        "QQQ": "succeeded",
+        "SPY": "succeeded"
+      },
+      "backtest": {
+        "ES": "succeeded",
+        "EMD": "succeeded",
+        "YM": "succeeded",
+        "QQQ": "succeeded",
+        "SPY": "succeeded"
+      },
+      "report": {
+        "run": "succeeded"
+      }
+    }
+  },
+  "warnings": [
+    "session window and weekdays are derived from the observed bar starts, so US market holidays are declared open and show up as missing-bar sessions in bar_quality"
+  ],
+  "exit_code": 0,
+  "next_actions": [
+    "python3 operator/e2e.py --series ES EMD YM QQQ SPY",
+    "# govern ES stopped at: /tmp/ak-smoke/bin/python -m tools.agent_harness.cli import-bars --db '/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/ES.db' --bars '/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/bars.csv' --metadata '/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/ES/metadata.json' --bucket-strategy session_clock --run-id 20261205T005734Z-ES --output-root '/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness'",
+    "# govern YM stopped at: /tmp/ak-smoke/bin/python -m tools.agent_harness.cli import-bars --db '/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/YM.db' --bars '/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/bars.csv' --metadata '/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/marketdb/YM/metadata.json' --bucket-strategy session_clock --run-id 20261205T005734Z-YM --output-root '/home/da/\u684c\u9762/alphakiln-1ruleAlgo/results/operator/harness'"
+  ],
+  "error": null
+}

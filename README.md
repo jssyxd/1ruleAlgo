@@ -15,6 +15,10 @@ One Rule, One Bar 突破策略的规格、独立审计与可复跑的回测工�
 | `audit/side_breakdown.py` | 多空拆分与市场漂移对照 |
 | `audit/stop_reachability.py` | 止损距离与 K 线振幅的关系 |
 | `audit/results/` | 指标、覆盖度、逐笔成交、假设清单 |
+| `nautilus/` | NautilusTrader 版的策略文件、回测运行器、语义校验与独立交叉核对 |
+| `operator/` | AlphaKiln 端到端操作员，驱动数据治理、因果门、回测与报告 |
+| `results/nautilus/` | 五个市场的回测指标与逐笔成交 |
+| `results/operator/e2e.json` | 操作员一次完整运行的信封 |
 | `对话.html` | 本项目全部会话的汇总记录 |
 | `vendor/alphakiln/` | 上游 AlphaKiln v0.3.1 的源码快照，见"上游快照"一节 |
 
@@ -31,6 +35,17 @@ python3 audit/stop_reachability.py
 ```
 
 数据从 Binance Vision 与 Yahoo Finance 免费下载到 `audit/cache/`，该目录不入库。Binance 月线在当月结束后才有，脚本会跳过缺失月份并打印。
+
+NautilusTrader 回测用系统 `python3`，它装有 NautilusTrader 1.221.0。
+
+```shell
+python3 -m nautilus.verify_semantics
+python3 -m nautilus.backtest --out results/nautilus --jobs 5
+python3 -m nautilus.crosscheck --series ES EMD YM QQQ SPY
+python3 operator/e2e.py --series ES EMD YM QQQ SPY
+```
+
+回测数据来自本机 `/home/da/桌面/datalake/03_governed_lake/v2_parquet_lake`，路径写在 `nautilus/series.py`。交叉核对用独立的 pandas 模型逐笔比对引擎成交，五个序列全部一致。
 
 ## 结论摘要
 
