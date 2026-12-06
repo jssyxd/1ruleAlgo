@@ -25,10 +25,12 @@ flowchart LR
   spec["strategy/one_rule_one_bar.md"] --> audit["audit/one_bar_audit.py"]
   spec --> strat["nautilus/one_bar_breakout.py"]
   spec --> okx["nautilus/okx_breakout.py"]
-  lake[("datalake governed parquet")] --> series["nautilus/series.py"]
+  lake[("datalake governed parquet")] --> prepare["nautilus/prepare.py"]
   lake --> path["nautilus/okx_path.py"]
   okxdata[("nautilus/okx_data/*.json")] --> okxspecs["nautilus/okx_specs.py"]
-  series --> backtest["nautilus/backtest.py"]
+  series["nautilus/series.py"] --> prepare
+  prepare --> backtest["nautilus/backtest.py"]
+  series --> backtest
   path --> okxrun["nautilus/okx_backtest.py"]
   okxspecs --> okxrun
   okxdata --> fill["nautilus/okx_fill.py"]
