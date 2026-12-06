@@ -45,8 +45,9 @@ futures proxies trade one contract at $5 per point.
 `prepare.py` owns everything between the lake and the engine: it loads the series, puts the prices
 on the declared grid, applies the session filter, and builds the instrument and the bars. It
 refuses to round a bar onto a grid that cannot hold it, refuses an instrument whose increment
-disagrees with its precision, and refuses a frame that still holds bars outside the declared
-session. The equity series declare six decimals because the lake holds a few six-decimal prices.
+disagrees with its precision, and re-derives the session window on the frame it is about to turn
+into bars, so a filter that never ran would be caught there. The equity series declare six decimals
+because the lake holds a few six-decimal prices.
 
 ## Costs
 

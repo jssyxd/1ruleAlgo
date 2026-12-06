@@ -136,8 +136,9 @@ Smoke-test a change on a slice before a full run: `python3 -m nautilus.okx_backt
 | `audit/one_bar_audit.py` | reference implementation; `Params`, `MARKETS`, `simulate()`, 12 variants |
 | `audit/verify_sim.py` | re-derives published trades from raw bars and asserts equality |
 | `nautilus/one_bar_breakout.py` | bar-driven strategy; `TradeRecord`, `OneBarBreakoutConfig` |
-| `nautilus/backtest.py` | venue/instrument construction, `metrics()`, parallel driver, artifact writer |
-| `nautilus/series.py` | `LAKE_ROOT`, `SERIES`, `load_series()` — proxy registry and RTH filter |
+| `nautilus/backtest.py` | venue and engine setup, `metrics()`, parallel driver, artifact writer |
+| `nautilus/series.py` | `LAKE_ROOT`, `SERIES` — proxy registry and economics |
+| `nautilus/prepare.py` | lake loading, price rounding, session filter, instrument and bar construction |
 | `nautilus/crosscheck.py` | independent pandas model vs engine CSVs, writes `crosscheck.csv` |
 | `nautilus/verify_semantics.py` | self-contained engine-semantics assertions on a synthetic series |
 | `nautilus/okx_specs.py` | OKX contract, fee, margin-tier, depth and funding facts |
