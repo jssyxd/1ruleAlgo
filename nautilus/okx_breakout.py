@@ -28,6 +28,8 @@ from nautilus_trader.model.identifiers import ClientOrderId, InstrumentId
 from nautilus_trader.model.objects import Price, Quantity
 from nautilus_trader.trading.strategy import Strategy
 
+from nautilus.rule import LOOKBACK, MAX_ENTRIES_PER_DAY
+
 
 @dataclass
 class TradeRecord:
@@ -54,8 +56,8 @@ class TradeRecord:
 class OkxBreakoutConfig(StrategyConfig, kw_only=True):
     instrument_id: str
     bar_type: str
-    lookback: int = 50
-    max_entries_per_day: int = 2
+    lookback: int = LOOKBACK
+    max_entries_per_day: int = MAX_ENTRIES_PER_DAY
     leverage: float = 3.0
     sizing: str = "leveraged"  # leveraged | fixed_notional
     fixed_notional: float = 60.0

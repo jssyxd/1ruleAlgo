@@ -19,9 +19,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from nautilus.okx_backtest import LOOKBACK, STARTING_BALANCE, VARIANTS, Variant, levels_for
+from nautilus.okx_backtest import STARTING_BALANCE, VARIANTS, Variant, levels_for
 from nautilus.okx_path import PathSpec, build_paths, build_quotes, load_bars, maker_send_index
 from nautilus.okx_specs import BAR_NS, load_specs
+from nautilus.rule import LOOKBACK
 
 
 def bar_of(ts_ns: int) -> int:

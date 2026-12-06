@@ -27,6 +27,16 @@ from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.objects import Price, Quantity
 from nautilus_trader.trading.strategy import Strategy
 
+from nautilus.rule import (
+    DAY_BOUNDARY_TZ,
+    DEFAULT_EXIT_MODE,
+    EQUITY_DAY_BOUNDARY_HOUR,
+    LOOKBACK,
+    MAX_ENTRIES_PER_DAY,
+    STOP_DOLLARS,
+    RuleParams,
+)
+
 
 @dataclass
 class TradeRecord:
@@ -58,15 +68,27 @@ class TradeRecord:
 class OneBarBreakoutConfig(StrategyConfig, kw_only=True):
     instrument_id: str
     bar_type: str
-    lookback: int = 50
-    max_entries_per_day: int = 2
+    lookback: int = LOOKBACK
+    max_entries_per_day: int = MAX_ENTRIES_PER_DAY
     trade_quantity: int = 1
     dollars_per_point: float = 1.0
     price_precision: int = 2
-    stop_dollars: float = 1000.0
-    day_boundary_tz: str = "America/New_York"
-    day_boundary_hour: int = 0
-    exit_mode: str = "entry_bar_close"  # entry_bar_close | next_bar_close
+    stop_dollars: float = STOP_DOLLARS
+    day_boundary_tz: str = DAY_BOUNDARY_TZ
+    day_boundary_hour: int = EQUITY_DAY_BOUNDARY_HOUR
+    exit_mode: str = DEFAULT_EXIT_MODE  # entry_bar_close | next_bar_close
+
+    @classmethod
+    def from_params(cls, params: RuleParams, **overrides) -> "OneBarBreakoutConfig":
+        return cls(
+            lookback=params.lookback,
+            max_entries_per_day=params.max_entries_per_day,
+            stop_dollars=params.stop_dollars,
+            day_boundary_tz=params.day_boundary_tz,
+            day_boundary_hour=params.day_boundary_hour,
+            exit_mode=params.exit_mode,
+            **overrides,
+        )
 
 
 class OneBarBreakout(Strategy):

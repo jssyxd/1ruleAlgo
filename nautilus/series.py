@@ -12,6 +12,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from nautilus.rule import (
+    DAY_BOUNDARY_TZ,
+    EQUITY_DAY_BOUNDARY_HOUR,
+    FUTURES_DAY_BOUNDARY_HOUR,
+    STOP_DOLLARS,
+)
+
 LAKE_ROOT = "/home/da/桌面/datalake/03_governed_lake/v2_parquet_lake"
 RTH_START_MINUTES = 9 * 60 + 30
 RTH_END_MINUTES = 16 * 60
@@ -45,9 +52,9 @@ SERIES: dict[str, SeriesSpec] = {
         trade_quantity=1,
         price_precision=2,
         price_increment="0.01",
-        day_boundary_tz="America/New_York",
-        day_boundary_hour=17,
-        stop_dollars=1000.0,
+        day_boundary_tz=DAY_BOUNDARY_TZ,
+        day_boundary_hour=FUTURES_DAY_BOUNDARY_HOUR,
+        stop_dollars=STOP_DOLLARS,
         round_turn_cost=4.50,
         session_filter="all",
         caveat=(
@@ -65,9 +72,9 @@ SERIES: dict[str, SeriesSpec] = {
         trade_quantity=100,
         price_precision=6,
         price_increment="0.000001",
-        day_boundary_tz="America/New_York",
-        day_boundary_hour=0,
-        stop_dollars=1000.0,
+        day_boundary_tz=DAY_BOUNDARY_TZ,
+        day_boundary_hour=EQUITY_DAY_BOUNDARY_HOUR,
+        stop_dollars=STOP_DOLLARS,
         round_turn_cost=2.00,
         session_filter="rth",
         caveat=(
@@ -85,9 +92,9 @@ SERIES: dict[str, SeriesSpec] = {
         trade_quantity=1,
         price_precision=2,
         price_increment="0.01",
-        day_boundary_tz="America/New_York",
-        day_boundary_hour=17,
-        stop_dollars=1000.0,
+        day_boundary_tz=DAY_BOUNDARY_TZ,
+        day_boundary_hour=FUTURES_DAY_BOUNDARY_HOUR,
+        stop_dollars=STOP_DOLLARS,
         round_turn_cost=4.50,
         session_filter="all",
         caveat=(
@@ -104,9 +111,9 @@ SERIES: dict[str, SeriesSpec] = {
         trade_quantity=100,
         price_precision=6,
         price_increment="0.000001",
-        day_boundary_tz="America/New_York",
-        day_boundary_hour=0,
-        stop_dollars=1000.0,
+        day_boundary_tz=DAY_BOUNDARY_TZ,
+        day_boundary_hour=EQUITY_DAY_BOUNDARY_HOUR,
+        stop_dollars=STOP_DOLLARS,
         round_turn_cost=2.00,
         session_filter="rth",
         caveat=(
@@ -124,9 +131,9 @@ SERIES: dict[str, SeriesSpec] = {
         trade_quantity=100,
         price_precision=6,
         price_increment="0.000001",
-        day_boundary_tz="America/New_York",
-        day_boundary_hour=0,
-        stop_dollars=1000.0,
+        day_boundary_tz=DAY_BOUNDARY_TZ,
+        day_boundary_hour=EQUITY_DAY_BOUNDARY_HOUR,
+        stop_dollars=STOP_DOLLARS,
         round_turn_cost=2.00,
         session_filter="rth",
         caveat="Exact instrument, same regular-hours restriction as QQQ.",

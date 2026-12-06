@@ -18,10 +18,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from nautilus.prepare import prepare
+from nautilus.rule import DEFAULT_EXIT_MODE, EXIT_MODES, RuleParams
 from nautilus.series import SERIES, SeriesSpec
-
-LOOKBACK = 50
-MAX_ENTRIES = 2
 
 
 def session_key(ts_ns: int, spec: SeriesSpec) -> str:
@@ -30,8 +28,9 @@ def session_key(ts_ns: int, spec: SeriesSpec) -> str:
     return local.strftime("%Y-%m-%d")
 
 
-def simulate(frame: pd.DataFrame, spec: SeriesSpec, exit_mode: str = "entry_bar_close") -> pd.DataFrame:
-    hold_bars = 1 if exit_mode == "entry_bar_close" else 2
+def simulate(frame: pd.DataFrame, spec: SeriesSpec, params: RuleParams | None = None) -> pd.DataFrame:
+    params = params or RuleParams()
+    hold_bars = 1 if params.exit_mode == "entry_bar_close" else 2
     high = frame["high"].to_numpy()
     low = frame["low"].to_numpy()
     close = frame["close"].to_numpy()
@@ -40,7 +39,7 @@ def simulate(frame: pd.DataFrame, spec: SeriesSpec, exit_mode: str = "entry_bar_
     session = None
     entries_today = 0
     busy_bar = -1
-    for t in range(LOOKBACK - 1, len(frame) - hold_bars):
+    for t in range(params.lookback - 1, len(frame) - hold_bars):
         key = session_key(int(ts[t]), spec)
         if key != session:
             session = key
@@ -49,11 +48,11 @@ def simulate(frame: pd.DataFrame, spec: SeriesSpec, exit_mode: str = "entry_bar_
             if t == busy_bar:
                 busy_bar = -1
             continue
-        capacity = MAX_ENTRIES - entries_today
+        capacity = params.max_entries_per_day - entries_today
         if capacity <= 0:
             continue
-        window_high = float(high[t - LOOKBACK + 1 : t + 1].max())
-        window_low = float(low[t - LOOKBACK + 1 : t + 1].min())
+        window_high = float(high[t - params.lookback + 1 : t + 1].max())
+        window_low = float(low[t - params.lookback + 1 : t + 1].min())
         sides = [("long", window_high), ("short", window_low)]
         if capacity == 1:
             sides = [min(sides, key=lambda item: abs(item[1] - float(close[t])))]
@@ -91,9 +90,9 @@ def simulate(frame: pd.DataFrame, spec: SeriesSpec, exit_mode: str = "entry_bar_
     return pd.DataFrame(rows)
 
 
-def compare(key: str, results: Path, exit_mode: str = "entry_bar_close") -> dict:
+def compare(key: str, results: Path, params: RuleParams | None = None) -> dict:
     spec = SERIES[key]
-    model = simulate(prepare(spec).frame, spec, exit_mode=exit_mode)
+    model = simulate(prepare(spec).frame, spec, params)
     path = results / f"trades_{key}.csv"
     if not path.exists():
         return {"series": key, "status": "no engine output"}
@@ -127,9 +126,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--series", nargs="+", default=list(SERIES))
     parser.add_argument("--results", default="results/nautilus")
-    parser.add_argument("--exit-mode", default="entry_bar_close", choices=["entry_bar_close", "next_bar_close"])
+    parser.add_argument("--exit-mode", default=DEFAULT_EXIT_MODE, choices=list(EXIT_MODES))
     args = parser.parse_args()
-    rows = [compare(key, Path(args.results), exit_mode=args.exit_mode) for key in args.series]
+    params = RuleParams(exit_mode=args.exit_mode)
+    rows = [compare(key, Path(args.results), params) for key in args.series]
     frame = pd.DataFrame(rows)
     frame.to_csv(Path(args.results) / "crosscheck.csv", index=False)
     print(frame.to_string(index=False))

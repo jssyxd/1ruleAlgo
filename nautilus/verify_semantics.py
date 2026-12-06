@@ -18,6 +18,7 @@ from nautilus_trader.model.objects import Money
 
 from nautilus.one_bar_breakout import OneBarBreakout, OneBarBreakoutConfig
 from nautilus.prepare import prepare
+from nautilus.rule import DAY_BOUNDARY_TZ, STOP_DOLLARS, RuleParams, day_boundary_hour_for
 from nautilus.series import SERIES
 
 logging.getLogger("nautilus_trader").setLevel(logging.WARNING)
@@ -57,9 +58,9 @@ def main() -> None:
         trade_quantity=1,
         price_precision=2,
         price_increment="0.01",
-        day_boundary_tz="America/New_York",
-        day_boundary_hour=17,
-        stop_dollars=1000.0,
+        day_boundary_tz=DAY_BOUNDARY_TZ,
+        day_boundary_hour=day_boundary_hour_for("futures"),
+        stop_dollars=STOP_DOLLARS,
         round_turn_cost=4.50,
         session_filter="all",
         caveat="",
@@ -80,17 +81,13 @@ def main() -> None:
     engine.add_instrument(prepared.instrument)
     engine.add_data(prepared.bars)
     strategy = OneBarBreakout(
-        OneBarBreakoutConfig(
+        OneBarBreakoutConfig.from_params(
+            RuleParams(day_boundary_hour=day_boundary_hour_for(spec.instrument_kind)),
             instrument_id=str(prepared.instrument_id),
             bar_type=str(prepared.bar_type),
-            lookback=50,
-            max_entries_per_day=2,
             trade_quantity=1,
             dollars_per_point=5.0,
-            stop_dollars=1000.0,
             price_precision=2,
-            day_boundary_tz="America/New_York",
-            day_boundary_hour=17,
         )
     )
     engine.add_strategy(strategy)
