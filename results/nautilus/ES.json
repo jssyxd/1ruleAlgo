@@ -22,6 +22,8 @@
   "first_trade": "2019-01-03 15:00:00+00:00",
   "last_trade": "2026-10-01 15:00:00+00:00",
   "caveat": "Not ES. US500 is an index CFD at S&P 500 level with a Globex-like session and no volume. ES economics ($5 per point) are applied to it, so dollar PnL is comparable, but the order book, the tick grid and the licence are not ES.",
+  "exit_mode": "entry_bar_close",
+  "slippage_ticks": 0,
   "bars": 90448,
   "entry_fills": 3540,
   "bars_skipped_by_cap": 34492,

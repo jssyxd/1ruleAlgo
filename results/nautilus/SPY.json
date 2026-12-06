@@ -22,6 +22,8 @@
   "first_trade": "2020-12-09 20:00:00+00:00",
   "last_trade": "2026-12-01 19:00:00+00:00",
   "caveat": "Exact instrument, same regular-hours restriction as QQQ.",
+  "exit_mode": "entry_bar_close",
+  "slippage_ticks": 0,
   "bars": 19578,
   "entry_fills": 1554,
   "bars_skipped_by_cap": 3288,

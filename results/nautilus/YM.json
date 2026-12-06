@@ -22,6 +22,8 @@
   "first_trade": "2019-01-03 15:00:00+00:00",
   "last_trade": "2026-10-01 08:00:00+00:00",
   "caveat": "Not YM. US30 is an index CFD at Dow level with a Globex-like session and no volume. YM economics ($5 per point) are applied to it.",
+  "exit_mode": "entry_bar_close",
+  "slippage_ticks": 0,
   "bars": 90530,
   "entry_fills": 3506,
   "bars_skipped_by_cap": 33412,

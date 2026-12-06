@@ -22,6 +22,8 @@
   "first_trade": "2020-12-10 14:30:00+00:00",
   "last_trade": "2026-12-03 16:00:00+00:00",
   "caveat": "Not EMD. MDY tracks the S&P MidCap 400 but trades near $600, roughly a fifth of the index level, and the lake's MDY bars are effectively regular-hours only. Run with equity economics (100 shares), so dollar PnL is not comparable to an EMD contract.",
+  "exit_mode": "entry_bar_close",
+  "slippage_ticks": 0,
   "bars": 19538,
   "entry_fills": 1444,
   "bars_skipped_by_cap": 2589,

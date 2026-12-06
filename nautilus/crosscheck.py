@@ -29,7 +29,8 @@ def session_key(ts_ns: int, spec: SeriesSpec) -> str:
     return local.strftime("%Y-%m-%d")
 
 
-def simulate(frame: pd.DataFrame, spec: SeriesSpec) -> pd.DataFrame:
+def simulate(frame: pd.DataFrame, spec: SeriesSpec, exit_mode: str = "entry_bar_close") -> pd.DataFrame:
+    hold_bars = 1 if exit_mode == "entry_bar_close" else 2
     high = frame["high"].to_numpy()
     low = frame["low"].to_numpy()
     close = frame["close"].to_numpy()
@@ -38,13 +39,14 @@ def simulate(frame: pd.DataFrame, spec: SeriesSpec) -> pd.DataFrame:
     session = None
     entries_today = 0
     busy_bar = -1
-    for t in range(LOOKBACK - 1, len(frame) - 1):
+    for t in range(LOOKBACK - 1, len(frame) - hold_bars):
         key = session_key(int(ts[t]), spec)
         if key != session:
             session = key
             entries_today = 0
-        if t == busy_bar:
-            busy_bar = -1
+        if busy_bar and t <= busy_bar:
+            if t == busy_bar:
+                busy_bar = -1
             continue
         capacity = MAX_ENTRIES - entries_today
         if capacity <= 0:
@@ -66,13 +68,15 @@ def simulate(frame: pd.DataFrame, spec: SeriesSpec) -> pd.DataFrame:
             touched = high[t + 1] >= level if side == "long" else low[t + 1] <= level
             if not touched:
                 continue
-            exit_px = float(close[t + 1])
+            exit_index = t + hold_bars
+            exit_px = float(close[exit_index])
             points = exit_px - level if side == "long" else level - exit_px
             rows.append(
                 {
                     "side": side,
                     "entry_ts": int(ts[t + 1]),
                     "entry_px": level,
+                    "exit_ts": int(ts[exit_index]),
                     "exit_px": exit_px,
                     "points": points,
                     "dollars": points * spec.dollars_per_point * spec.trade_quantity,
@@ -82,27 +86,31 @@ def simulate(frame: pd.DataFrame, spec: SeriesSpec) -> pd.DataFrame:
             entries_today += 1
             filled = True
         if filled:
-            busy_bar = t + 1
+            busy_bar = t + hold_bars
     return pd.DataFrame(rows)
 
 
-def compare(key: str, results: Path) -> dict:
+def compare(key: str, results: Path, exit_mode: str = "entry_bar_close") -> dict:
     spec = SERIES[key]
-    model = simulate(load_series(spec), spec)
+    model = simulate(load_series(spec), spec, exit_mode=exit_mode)
     path = results / f"trades_{key}.csv"
     if not path.exists():
         return {"series": key, "status": "no engine output"}
     engine = pd.read_csv(path)
     merged = len(model), len(engine)
     model_keys = {(row.side, int(row.entry_ts)): row for row in model.itertuples()}
-    engine_keys = {(row.side, int(row.entry_ts)): row for row in engine.itertuples()}
+    engine_keys = {(row.side, int(row.entry_ts_ns)): row for row in engine.itertuples()}
     mismatch = len(set(model_keys) ^ set(engine_keys))
     for trade_key in set(model_keys) & set(engine_keys):
         left, right = model_keys[trade_key], engine_keys[trade_key]
-        if abs(left.entry_px - right.entry_px) > 1e-9 or abs(left.exit_px - right.exit_px) > 1e-9:
+        if (
+            abs(left.entry_px - right.entry_fill_price) > 1e-9
+            or abs(left.exit_px - right.exit_fill_price) > 1e-9
+            or int(left.exit_ts) != int(right.exit_ts_ns)
+        ):
             mismatch += 1
     model_net = float(model["dollars"].sum()) if len(model) else 0.0
-    engine_gross = float(engine["dollars"].sum()) if len(engine) else 0.0
+    engine_gross = float(engine["gross_dollars"].sum()) if len(engine) else 0.0
     return {
         "series": key,
         "model_trades": merged[0],
@@ -118,8 +126,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--series", nargs="+", default=list(SERIES))
     parser.add_argument("--results", default="results/nautilus")
+    parser.add_argument("--exit-mode", default="entry_bar_close", choices=["entry_bar_close", "next_bar_close"])
     args = parser.parse_args()
-    rows = [compare(key, Path(args.results)) for key in args.series]
+    rows = [compare(key, Path(args.results), exit_mode=args.exit_mode) for key in args.series]
     frame = pd.DataFrame(rows)
     frame.to_csv(Path(args.results) / "crosscheck.csv", index=False)
     print(frame.to_string(index=False))

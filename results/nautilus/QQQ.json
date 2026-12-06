@@ -22,6 +22,8 @@
   "first_trade": "2020-12-09 20:00:00+00:00",
   "last_trade": "2026-12-03 17:30:00+00:00",
   "caveat": "Exact instrument, but the backtest keeps regular trading hours only. The lake also holds extended-hours bars, and on those illiquid bars the engine and the independent model disagree on fill prices.",
+  "exit_mode": "entry_bar_close",
+  "slippage_ticks": 0,
   "bars": 19578,
   "entry_fills": 1533,
   "bars_skipped_by_cap": 3147,

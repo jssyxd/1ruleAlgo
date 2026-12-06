@@ -31,15 +31,28 @@ from nautilus_trader.trading.strategy import Strategy
 @dataclass
 class TradeRecord:
     side: str
+    session: str
     entry_ts: int
     entry_px: float
+    entry_reference_px: float
+    entry_order_type: str
+    entry_client_order_id: str
+    entry_position_id: str
+    entry_liquidity: str
+    entry_quantity: int
+    entry_commission: float
     exit_ts: int = 0
     exit_px: float = 0.0
+    exit_reference_px: float = 0.0
+    exit_order_type: str = ""
+    exit_client_order_id: str = ""
+    exit_liquidity: str = ""
+    exit_quantity: int = 0
+    exit_commission: float = 0.0
     points: float = 0.0
     dollars: float = 0.0
     commission: float = 0.0
     stop_breached: bool = False
-    session: str = ""
 
 
 class OneBarBreakoutConfig(StrategyConfig, kw_only=True):
@@ -53,6 +66,7 @@ class OneBarBreakoutConfig(StrategyConfig, kw_only=True):
     stop_dollars: float = 1000.0
     day_boundary_tz: str = "America/New_York"
     day_boundary_hour: int = 0
+    exit_mode: str = "entry_bar_close"  # entry_bar_close | next_bar_close
 
 
 class OneBarBreakout(Strategy):
@@ -67,6 +81,8 @@ class OneBarBreakout(Strategy):
         self._entries_today = 0
         self._entry_order_ids: set[str] = set()
         self._open: dict[str, TradeRecord] = {}
+        self._entry_triggers: dict[str, float] = {}
+        self._exit_references: dict[str, float] = {}
         self._pending_breach: list[TradeRecord] = []
         self.trades: list[TradeRecord] = []
         self.entry_fills = 0
@@ -92,6 +108,14 @@ class OneBarBreakout(Strategy):
         self._pending_breach.clear()
 
         for position in self.cache.positions_open(instrument_id=self.instrument_id):
+            record = self._open.get(str(position.id))
+            if (
+                self.config.exit_mode == "next_bar_close"
+                and record is not None
+                and record.entry_ts == bar.ts_event
+            ):
+                continue
+            self._exit_references[str(position.id)] = float(bar.close)
             self.close_position(position)
 
         self._highs.append(float(bar.high))
@@ -142,6 +166,7 @@ class OneBarBreakout(Strategy):
                 time_in_force=TimeInForce.GTC,
             )
             self._entry_order_ids.add(str(order.client_order_id))
+            self._entry_triggers[str(order.client_order_id)] = float(trigger)
             self.submit_order(order)
 
     def _record_breach(self, record: TradeRecord, bar: Bar) -> None:
@@ -155,33 +180,47 @@ class OneBarBreakout(Strategy):
         client_order_id = str(event.client_order_id)
         price = float(event.last_px)
         commission = float(event.commission) if event.commission is not None else 0.0
+        position_id = str(event.position_id)
         if client_order_id in self._entry_order_ids:
             self._entry_order_ids.discard(client_order_id)
             self._entries_today += 1
             self.entry_fills += 1
             record = TradeRecord(
                 side="long" if event.order_side == OrderSide.BUY else "short",
+                session=self._session,
                 entry_ts=event.ts_event,
                 entry_px=price,
-                commission=commission,
-                session=self._session,
+                entry_reference_px=self._entry_triggers.pop(client_order_id, price),
+                entry_order_type=str(event.order_type),
+                entry_client_order_id=client_order_id,
+                entry_position_id=position_id,
+                entry_liquidity=str(event.liquidity_side),
+                entry_quantity=int(event.last_qty),
+                entry_commission=commission,
             )
-            self._open[str(event.position_id)] = record
+            self._open[position_id] = record
             self._pending_breach.append(record)
             return
 
-        record = self._open.pop(str(event.position_id), None)
+        record = self._open.pop(position_id, None)
         if record is None:
             return
         record.exit_ts = event.ts_event
         record.exit_px = price
+        record.exit_reference_px = self._exit_references.pop(position_id, price)
+        record.exit_order_type = str(event.order_type)
+        record.exit_client_order_id = client_order_id
+        record.exit_liquidity = str(event.liquidity_side)
+        record.exit_quantity = int(event.last_qty)
+        record.exit_commission = commission
         record.points = (
             record.exit_px - record.entry_px if record.side == "long" else record.entry_px - record.exit_px
         )
         record.dollars = record.points * self.config.dollars_per_point * self.config.trade_quantity
-        record.commission += commission
+        record.commission = record.entry_commission + record.exit_commission
         self.trades.append(record)
 
     def on_stop(self) -> None:
         for position in self.cache.positions_open(instrument_id=self.instrument_id):
+            self._exit_references[str(position.id)] = float(position.avg_px_open)
             self.close_position(position)

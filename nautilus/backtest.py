@@ -19,6 +19,7 @@ import pandas as pd
 
 from nautilus_trader.backtest.engine import BacktestEngine
 from nautilus_trader.backtest.models.fee import FixedFeeModel
+from nautilus_trader.backtest.models.fill import OneTickSlippageFillModel
 from nautilus_trader.model.currencies import USD
 from nautilus_trader.model.data import Bar, BarType
 from nautilus_trader.model.enums import AccountType, AssetClass, OmsType
@@ -158,7 +159,62 @@ def engine_logs_silenced():
         os.close(devnull)
 
 
-def run_series(key: str) -> tuple[dict, pd.DataFrame]:
+def trades_frame(records, spec: SeriesSpec) -> pd.DataFrame:
+    """One row per round trip with both legs, slippage, commission and running equity."""
+    tick = float(spec.price_increment)
+    size = spec.dollars_per_point * spec.trade_quantity
+    rows = []
+    equity = 0.0
+    for trade_id, record in enumerate(records, start=1):
+        direction = 1.0 if record.side == "long" else -1.0
+        reference_points = (record.exit_reference_px - record.entry_reference_px) * direction
+        gross_at_reference = reference_points * size
+        slippage_dollars = gross_at_reference - record.dollars
+        notional = record.entry_px * size
+        equity += record.dollars - record.commission
+        rows.append(
+            {
+                "series": spec.key,
+                "proxy": spec.proxy,
+                "trade_id": trade_id,
+                "session": record.session,
+                "side": record.side,
+                "quantity": record.entry_quantity,
+                "entry_ts_ns": record.entry_ts,
+                "entry_ts_utc": str(pd.Timestamp(record.entry_ts, unit="ns", tz="UTC")),
+                "entry_order_type": record.entry_order_type,
+                "entry_client_order_id": record.entry_client_order_id,
+                "entry_position_id": record.entry_position_id,
+                "entry_liquidity": record.entry_liquidity,
+                "entry_trigger_price": record.entry_reference_px,
+                "entry_fill_price": record.entry_px,
+                "entry_commission": record.entry_commission,
+                "exit_ts_ns": record.exit_ts,
+                "exit_ts_utc": str(pd.Timestamp(record.exit_ts, unit="ns", tz="UTC")),
+                "exit_order_type": record.exit_order_type,
+                "exit_client_order_id": record.exit_client_order_id,
+                "exit_liquidity": record.exit_liquidity,
+                "exit_reference_price": record.exit_reference_px,
+                "exit_fill_price": record.exit_px,
+                "exit_commission": record.exit_commission,
+                "notional_dollars": notional,
+                "points": record.points,
+                "gross_dollars": record.dollars,
+                "gross_at_reference": gross_at_reference,
+                "slippage_dollars": slippage_dollars,
+                "slippage_ticks": slippage_dollars / (tick * size),
+                "commission_dollars": record.commission,
+                "commission_ticks": record.commission / (tick * size),
+                "commission_bps": record.commission / notional * 1e4 if notional else float("nan"),
+                "net_dollars": record.dollars - record.commission,
+                "equity_after": equity,
+                "stop_breached": record.stop_breached,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def run_series(key: str, exit_mode: str = "entry_bar_close", slippage_ticks: int = 0) -> tuple[dict, pd.DataFrame]:
     spec = SERIES[key]
     frame = load_series(spec)
     symbol = frame["symbol"].iloc[0]
@@ -174,6 +230,7 @@ def run_series(key: str) -> tuple[dict, pd.DataFrame]:
         account_type=AccountType.MARGIN,
         starting_balances=[Money(STARTING_BALANCE, USD)],
         fee_model=FixedFeeModel(commission=Money(spec.round_turn_cost / 2, USD)),
+        fill_model=OneTickSlippageFillModel() if slippage_ticks else None,
         reject_stop_orders=False,
         use_message_queue=True,
         bar_execution=True,
@@ -193,6 +250,7 @@ def run_series(key: str) -> tuple[dict, pd.DataFrame]:
             stop_dollars=spec.stop_dollars,
             day_boundary_tz=spec.day_boundary_tz,
             day_boundary_hour=spec.day_boundary_hour,
+            exit_mode=exit_mode,
         )
     )
     engine.add_strategy(strategy)
@@ -200,6 +258,8 @@ def run_series(key: str) -> tuple[dict, pd.DataFrame]:
         engine.run()
 
     extra = {
+        "exit_mode": exit_mode,
+        "slippage_ticks": slippage_ticks,
         "bars": len(frame),
         "entry_fills": strategy.entry_fills,
         "bars_skipped_by_cap": strategy.skipped_by_cap,
@@ -207,12 +267,11 @@ def run_series(key: str) -> tuple[dict, pd.DataFrame]:
         "bar_type": str(bar_type),
     }
     row = metrics(strategy.trades, frame, spec, extra)
-    table = pd.DataFrame([asdict(t) for t in strategy.trades])
-    return row, table
+    return row, trades_frame(strategy.trades, spec)
 
 
-def run_and_write(key: str, out: Path) -> dict:
-    row, table = run_series(key)
+def run_and_write(key: str, out: Path, exit_mode: str, slippage_ticks: int) -> dict:
+    row, table = run_series(key, exit_mode=exit_mode, slippage_ticks=slippage_ticks)
     table.to_csv(out / f"trades_{key}.csv", index=False)
     (out / f"{key}.json").write_text(json.dumps(row, indent=2, default=str))
     return row
@@ -223,12 +282,22 @@ def main() -> None:
     parser.add_argument("--series", nargs="+", default=list(SERIES))
     parser.add_argument("--out", default="results/nautilus")
     parser.add_argument("--jobs", type=int, default=min(len(SERIES), os.cpu_count() or 1))
+    parser.add_argument("--exit-mode", default="entry_bar_close", choices=["entry_bar_close", "next_bar_close"])
+    parser.add_argument("--slippage-ticks", type=int, default=0, choices=[0, 1])
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-        rows = list(pool.map(run_and_write, args.series, [out] * len(args.series)))
+        rows = list(
+            pool.map(
+                run_and_write,
+                args.series,
+                [out] * len(args.series),
+                [args.exit_mode] * len(args.series),
+                [args.slippage_ticks] * len(args.series),
+            )
+        )
     pd.DataFrame(rows).to_csv(out / "metrics.csv", index=False)
     for row in rows:
         print(
