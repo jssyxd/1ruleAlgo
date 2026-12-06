@@ -27,6 +27,7 @@ from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.objects import Price, Quantity
 from nautilus_trader.trading.strategy import Strategy
 
+from nautilus.fills import FillContract, OrderRole, UnexpectedFillRoleError, require_within_ticks
 from nautilus.rule import (
     DAY_BOUNDARY_TZ,
     DEFAULT_EXIT_MODE,
@@ -101,10 +102,13 @@ class OneBarBreakout(Strategy):
         self._tz = ZoneInfo(config.day_boundary_tz)
         self._session = ""
         self._entries_today = 0
-        self._entry_order_ids: set[str] = set()
+        self._fills = FillContract()
+        # `instrument_for` builds the instrument with this increment, and the engine refuses an
+        # instrument whose increment does not match its precision.
+        self._tick = 10.0**-config.price_precision
+        self._last_close = 0.0
+        self._last_bar_ts = 0
         self._open: dict[str, TradeRecord] = {}
-        self._entry_triggers: dict[str, float] = {}
-        self._exit_references: dict[str, float] = {}
         self._pending_breach: list[TradeRecord] = []
         self.trades: list[TradeRecord] = []
         self.entry_fills = 0
@@ -124,6 +128,8 @@ class OneBarBreakout(Strategy):
         if session != self._session:
             self._session = session
             self._entries_today = 0
+        self._last_close = float(bar.close)
+        self._last_bar_ts = bar.ts_event
 
         for record in list(self._pending_breach):
             self._record_breach(record, bar)
@@ -137,8 +143,7 @@ class OneBarBreakout(Strategy):
                 and record.entry_ts == bar.ts_event
             ):
                 continue
-            self._exit_references[str(position.id)] = float(bar.close)
-            self.close_position(position)
+            self._close_position(position, float(bar.close), bar.ts_event)
 
         self._highs.append(float(bar.high))
         self._lows.append(float(bar.low))
@@ -174,7 +179,8 @@ class OneBarBreakout(Strategy):
             if side in desired and order.trigger_price == desired[side]:
                 kept.add(side)
                 continue
-            self._entry_order_ids.discard(str(order.client_order_id))
+            # Cancelling says nothing about whether the venue will still fill the order, so it must
+            # not touch what was declared for it.
             self.cancel_order(order)
         quantity = Quantity.from_int(self.config.trade_quantity)
         for side, trigger in desired.items():
@@ -187,9 +193,20 @@ class OneBarBreakout(Strategy):
                 trigger_price=trigger,
                 time_in_force=TimeInForce.GTC,
             )
-            self._entry_order_ids.add(str(order.client_order_id))
-            self._entry_triggers[str(order.client_order_id)] = float(trigger)
+            self._fills.declare(str(order.client_order_id), OrderRole.ENTRY, float(trigger), bar.ts_event)
             self.submit_order(order)
+
+    def _close_position(self, position, reference_price: float, bar_ts: int) -> None:
+        """Submit the closing market order with its role and reference already declared."""
+        order = self.order_factory.market(
+            instrument_id=self.instrument_id,
+            order_side=OrderSide.SELL if position.is_long else OrderSide.BUY,
+            quantity=position.quantity,
+            time_in_force=TimeInForce.GTC,
+            reduce_only=True,
+        )
+        self._fills.declare(str(order.client_order_id), OrderRole.EXIT, reference_price, bar_ts)
+        self.submit_order(order, position_id=position.id)
 
     def _record_breach(self, record: TradeRecord, bar: Bar) -> None:
         stop_points = self.config.stop_dollars / self.config.dollars_per_point
@@ -200,49 +217,58 @@ class OneBarBreakout(Strategy):
 
     def on_order_filled(self, event) -> None:
         client_order_id = str(event.client_order_id)
+        declared = self._fills.declared(client_order_id)
         price = float(event.last_px)
+        require_within_ticks(
+            price, declared.reference_price, self._tick, f"{declared.role.value} {client_order_id}"
+        )
         commission = float(event.commission) if event.commission is not None else 0.0
         position_id = str(event.position_id)
-        if client_order_id in self._entry_order_ids:
-            self._entry_order_ids.discard(client_order_id)
-            self._entries_today += 1
-            self.entry_fills += 1
-            record = TradeRecord(
-                side="long" if event.order_side == OrderSide.BUY else "short",
-                session=self._session,
-                entry_ts=event.ts_event,
-                entry_px=price,
-                entry_reference_px=self._entry_triggers.pop(client_order_id, price),
-                entry_order_type=str(event.order_type),
-                entry_client_order_id=client_order_id,
-                entry_position_id=position_id,
-                entry_liquidity=str(event.liquidity_side),
-                entry_quantity=int(event.last_qty),
-                entry_commission=commission,
+
+        if declared.role is OrderRole.EXIT:
+            if position_id not in self._open:
+                raise UnexpectedFillRoleError(
+                    f"exit {client_order_id} filled with no open record for position {position_id}"
+                )
+            record = self._open.pop(position_id)
+            record.exit_ts = event.ts_event
+            record.exit_px = price
+            record.exit_reference_px = declared.reference_price
+            record.exit_order_type = str(event.order_type)
+            record.exit_client_order_id = client_order_id
+            record.exit_liquidity = str(event.liquidity_side)
+            record.exit_quantity = int(event.last_qty)
+            record.exit_commission = commission
+            record.points = (
+                record.exit_px - record.entry_px if record.side == "long" else record.entry_px - record.exit_px
             )
-            self._open[position_id] = record
-            self._pending_breach.append(record)
+            record.dollars = record.points * self.config.dollars_per_point * self.config.trade_quantity
+            record.commission = record.entry_commission + record.exit_commission
+            self.trades.append(record)
             return
 
-        record = self._open.pop(position_id, None)
-        if record is None:
-            return
-        record.exit_ts = event.ts_event
-        record.exit_px = price
-        record.exit_reference_px = self._exit_references.pop(position_id, price)
-        record.exit_order_type = str(event.order_type)
-        record.exit_client_order_id = client_order_id
-        record.exit_liquidity = str(event.liquidity_side)
-        record.exit_quantity = int(event.last_qty)
-        record.exit_commission = commission
-        record.points = (
-            record.exit_px - record.entry_px if record.side == "long" else record.entry_px - record.exit_px
+        if position_id in self._open:
+            raise UnexpectedFillRoleError(
+                f"entry {client_order_id} filled into position {position_id}, which is already open"
+            )
+        self._entries_today += 1
+        self.entry_fills += 1
+        record = TradeRecord(
+            side="long" if event.order_side == OrderSide.BUY else "short",
+            session=self._session,
+            entry_ts=event.ts_event,
+            entry_px=price,
+            entry_reference_px=declared.reference_price,
+            entry_order_type=str(event.order_type),
+            entry_client_order_id=client_order_id,
+            entry_position_id=position_id,
+            entry_liquidity=str(event.liquidity_side),
+            entry_quantity=int(event.last_qty),
+            entry_commission=commission,
         )
-        record.dollars = record.points * self.config.dollars_per_point * self.config.trade_quantity
-        record.commission = record.entry_commission + record.exit_commission
-        self.trades.append(record)
+        self._open[position_id] = record
+        self._pending_breach.append(record)
 
     def on_stop(self) -> None:
         for position in self.cache.positions_open(instrument_id=self.instrument_id):
-            self._exit_references[str(position.id)] = float(position.avg_px_open)
-            self.close_position(position)
+            self._close_position(position, self._last_close, self._last_bar_ts)
