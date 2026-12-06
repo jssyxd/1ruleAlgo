@@ -150,9 +150,15 @@ the cases someone thought of.
 
 ### 2.4 C4 — fill role decided by a mutable id set
 
-`_entry_order_ids` is a `set` that is mutated on **cancel** (`:155`) as well as on fill. A resting
-entry stop whose id was already discarded can still fill, and `on_order_filled` then treats it as
-an **exit**. Measured on the full EMD frame with extended hours — all 83 mismatching trades have:
+**Corrected after U4's verification.** The mechanism below was first diagnosed as a cancelled order
+filling late. Two verification lanes measured it and found the real cause: an entry order that
+**partially fills prints more than once**, and the old code discarded the order id on the first
+fill, so the second print of the same order was classified as an **exit**. At base, 166 client
+order ids printed more than once, and every one of the 83 misclassified trades has
+`exit_client_order_id == entry_client_order_id`. The cancel path is real in the code but the engine
+never fills a cancelled stop, so a check built on cancel cannot fail on this defect.
+
+Measured on the full EMD frame with extended hours — all 83 mismatching trades have:
 
 * `exit_order_type == entry_order_type == STOP_MARKET` (the "exit" is an entry stop),
 * `exit_ts == entry_ts`,
@@ -620,8 +626,13 @@ filled anyway and was classified as an exit.
 
 **Yes, and it is quiet.** Across the ten committed default and `next_bar_close` CSVs: **0
 violations** on both legs. Across the five `results/nautilus_slip1/` CSVs: **11,365 entry
-violations**, 0 exit violations. On the EMD all-hours run it fires 83 times through the missing
-reference (once U4 makes the reference mandatory).
+violations**, 0 exit violations.
+
+**Corrected after U4 landed.** The EMD all-hours run no longer produces 83 mismatches. With U4 in
+place it completes with 1610 trades, 0 records whose exit leg is the entry order, and 0 legs whose
+recorded role differs from the declaration. The earlier prediction that the guard would fire 83
+times through a missing reference was wrong on both counts: the run does not abort, and the
+mechanism was never a missing reference.
 
 ### 5.13 How many verification surfaces can actually fail?
 
