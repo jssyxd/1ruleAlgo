@@ -13,6 +13,7 @@ audit/cache/
 # 派生的回测与治理产物，可由脚本重建
 results/operator/marketdb/
 results/operator/harness/
+results/operator/calibrated/
 audit_nautilus_run.log
 
 # Python
