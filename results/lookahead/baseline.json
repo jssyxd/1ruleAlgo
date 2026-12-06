@@ -1,0 +1,44 @@
+[
+  {
+    "variant": "maker_after_trigger",
+    "kind": "inputs",
+    "bar_ts": 0,
+    "verdict": "NOT VERIFIED",
+    "detail": "800/800 bars size their quotes from their own volume; 0/1500 queue gates flip on their own volume"
+  },
+  {
+    "variant": "maker_after_trigger",
+    "kind": "prefix",
+    "bar_ts": 1796364000000000000,
+    "verdict": "VERIFIED",
+    "detail": "identical"
+  },
+  {
+    "variant": "maker_after_trigger",
+    "kind": "volume",
+    "bar_ts": 1796364000000000000,
+    "verdict": "NOT VERIFIED",
+    "detail": "bar 1796364000000000000 bid_size 41.21 vs 123.62; bar 1796364000000000000 ask_size 137.92 vs 413.77"
+  },
+  {
+    "variant": "taker_stop",
+    "kind": "inputs",
+    "bar_ts": 0,
+    "verdict": "NOT VERIFIED",
+    "detail": "800/800 bars size their quotes from their own volume; 0/1 queue gates flip on their own volume"
+  },
+  {
+    "variant": "taker_stop",
+    "kind": "prefix",
+    "bar_ts": 1796364000000000000,
+    "verdict": "VERIFIED",
+    "detail": "identical"
+  },
+  {
+    "variant": "taker_stop",
+    "kind": "volume",
+    "bar_ts": 1796364000000000000,
+    "verdict": "NOT VERIFIED",
+    "detail": "bar 1796364000000000000 bid_size 41.21 vs 123.62; bar 1796364000000000000 ask_size 137.92 vs 413.77"
+  }
+]

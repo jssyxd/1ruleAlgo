@@ -1,0 +1,4526 @@
+{
+ "fetched_at": "2026-12-05T07:23:32Z",
+ "instrument": {
+  "alias": "",
+  "auctionEndTime": "",
+  "baseCcy": "",
+  "category": "1",
+  "contTdSwTime": "",
+  "ctMult": "1",
+  "ctType": "linear",
+  "ctVal": "1",
+  "ctValCcy": "QQQ",
+  "expTime": "",
+  "floatPxLmtPct": "0.02",
+  "freq": "",
+  "futureSettlement": false,
+  "groupId": "4",
+  "initPxLmtPct": "0.02",
+  "instCategory": "3",
+  "instFamily": "QQQ-USDT",
+  "instId": "QQQ-USDT-SWAP",
+  "instIdCode": 251762,
+  "instType": "SWAP",
+  "lever": "50",
+  "listTime": "1772613900000",
+  "longPosRemainingQuota": "",
+  "lotSz": "0.01",
+  "maxIcebergSz": "100000000.0000000000000000",
+  "maxLmtAmt": "20000000",
+  "maxLmtSz": "100000000",
+  "maxMktAmt": "",
+  "maxMktSz": "700",
+  "maxPlatOICoinLmt": "",
+  "maxPlatOILmt": "",
+  "maxPxLmtPct": "0.03",
+  "maxStopSz": "700",
+  "maxTriggerSz": "100000000.0000000000000000",
+  "maxTwapSz": "100000000.0000000000000000",
+  "method": "",
+  "minSz": "0.01",
+  "openType": "fix_price",
+  "optType": "",
+  "posLmtAmt": "350000",
+  "posLmtPct": "25",
+  "preMktSwTime": "",
+  "quoteCcy": "",
+  "rpiMinLevel": "2",
+  "rpiMinPxBand": "20",
+  "ruleType": "normal",
+  "seriesId": "",
+  "settleCcy": "USDT",
+  "shortPosRemainingQuota": "",
+  "state": "live",
+  "stk": "",
+  "tickSz": "0.01",
+  "tradeQuoteCcyList": [],
+  "uly": "QQQ-USDT",
+  "upcChg": []
+ },
+ "fees": {
+  "maker": 0.0002,
+  "taker": 0.0005,
+  "source": "OKX regular user (LV1) USDT-margined perpetual schedule"
+ },
+ "position_tiers": [
+  {
+   "baseMaxLoan": "",
+   "imr": "0.02",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "50",
+   "maxSz": "325",
+   "minSz": "0",
+   "mmr": "0.0065",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "1",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.025",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "40",
+   "maxSz": "650",
+   "minSz": "325.01",
+   "mmr": "0.01",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "2",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.05",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "20",
+   "maxSz": "1300",
+   "minSz": "650.01",
+   "mmr": "0.015",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "3",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.055",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "18.18",
+   "maxSz": "2600",
+   "minSz": "1300.01",
+   "mmr": "0.02",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "4",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.06",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "16.66",
+   "maxSz": "3900",
+   "minSz": "2600.01",
+   "mmr": "0.025",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "5",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.065",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "15.38",
+   "maxSz": "5200",
+   "minSz": "3900.01",
+   "mmr": "0.03",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "6",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.07",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "14.28",
+   "maxSz": "6500",
+   "minSz": "5200.01",
+   "mmr": "0.035",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "7",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.075",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "13.33",
+   "maxSz": "7800",
+   "minSz": "6500.01",
+   "mmr": "0.04",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "8",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.08",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "12.5",
+   "maxSz": "9100",
+   "minSz": "7800.01",
+   "mmr": "0.045",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "9",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.085",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "11.76",
+   "maxSz": "10400",
+   "minSz": "9100.01",
+   "mmr": "0.05",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "10",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.09",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "11.11",
+   "maxSz": "11700",
+   "minSz": "10400.01",
+   "mmr": "0.055",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "11",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.095",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "10.52",
+   "maxSz": "13000",
+   "minSz": "11700.01",
+   "mmr": "0.06",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "12",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.1",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "10",
+   "maxSz": "14300",
+   "minSz": "13000.01",
+   "mmr": "0.065",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "13",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.105",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "9.52",
+   "maxSz": "15600",
+   "minSz": "14300.01",
+   "mmr": "0.07",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "14",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.11",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "9.09",
+   "maxSz": "16900",
+   "minSz": "15600.01",
+   "mmr": "0.075",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "15",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.115",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "8.69",
+   "maxSz": "18200",
+   "minSz": "16900.01",
+   "mmr": "0.08",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "16",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.12",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "8.33",
+   "maxSz": "19500",
+   "minSz": "18200.01",
+   "mmr": "0.085",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "17",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.125",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "8",
+   "maxSz": "20800",
+   "minSz": "19500.01",
+   "mmr": "0.09",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "18",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.13",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "7.69",
+   "maxSz": "22100",
+   "minSz": "20800.01",
+   "mmr": "0.095",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "19",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.135",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "7.4",
+   "maxSz": "23400",
+   "minSz": "22100.01",
+   "mmr": "0.1",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "20",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.14",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "7.14",
+   "maxSz": "24700",
+   "minSz": "23400.01",
+   "mmr": "0.105",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "21",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.145",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "6.89",
+   "maxSz": "26000",
+   "minSz": "24700.01",
+   "mmr": "0.11",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "22",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.15",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "6.66",
+   "maxSz": "27300",
+   "minSz": "26000.01",
+   "mmr": "0.115",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "23",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.155",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "6.45",
+   "maxSz": "28600",
+   "minSz": "27300.01",
+   "mmr": "0.12",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "24",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.16",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "6.25",
+   "maxSz": "29900",
+   "minSz": "28600.01",
+   "mmr": "0.125",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "25",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.165",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "6.06",
+   "maxSz": "31200",
+   "minSz": "29900.01",
+   "mmr": "0.13",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "26",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.17",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "5.88",
+   "maxSz": "32500",
+   "minSz": "31200.01",
+   "mmr": "0.135",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "27",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.175",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "5.71",
+   "maxSz": "33800",
+   "minSz": "32500.01",
+   "mmr": "0.14",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "28",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.18",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "5.55",
+   "maxSz": "35100",
+   "minSz": "33800.01",
+   "mmr": "0.145",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "29",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.185",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "5.4",
+   "maxSz": "36400",
+   "minSz": "35100.01",
+   "mmr": "0.15",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "30",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.19",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "5.26",
+   "maxSz": "37700",
+   "minSz": "36400.01",
+   "mmr": "0.155",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "31",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.195",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "5.12",
+   "maxSz": "39000",
+   "minSz": "37700.01",
+   "mmr": "0.16",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "32",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.2",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "5",
+   "maxSz": "40300",
+   "minSz": "39000.01",
+   "mmr": "0.165",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "33",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.205",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4.87",
+   "maxSz": "41600",
+   "minSz": "40300.01",
+   "mmr": "0.17",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "34",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.21",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4.76",
+   "maxSz": "42900",
+   "minSz": "41600.01",
+   "mmr": "0.175",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "35",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.215",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4.65",
+   "maxSz": "44200",
+   "minSz": "42900.01",
+   "mmr": "0.18",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "36",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.22",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4.54",
+   "maxSz": "45500",
+   "minSz": "44200.01",
+   "mmr": "0.185",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "37",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.225",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4.44",
+   "maxSz": "46800",
+   "minSz": "45500.01",
+   "mmr": "0.19",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "38",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.23",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4.34",
+   "maxSz": "48100",
+   "minSz": "46800.01",
+   "mmr": "0.195",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "39",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.235",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4.25",
+   "maxSz": "49400",
+   "minSz": "48100.01",
+   "mmr": "0.2",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "40",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.24",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4.16",
+   "maxSz": "50700",
+   "minSz": "49400.01",
+   "mmr": "0.205",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "41",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.245",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4.08",
+   "maxSz": "52000",
+   "minSz": "50700.01",
+   "mmr": "0.21",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "42",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.25",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "4",
+   "maxSz": "53300",
+   "minSz": "52000.01",
+   "mmr": "0.215",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "43",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.255",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.92",
+   "maxSz": "54600",
+   "minSz": "53300.01",
+   "mmr": "0.22",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "44",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.26",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.84",
+   "maxSz": "55900",
+   "minSz": "54600.01",
+   "mmr": "0.225",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "45",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.265",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.77",
+   "maxSz": "57200",
+   "minSz": "55900.01",
+   "mmr": "0.23",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "46",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.27",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.7",
+   "maxSz": "58500",
+   "minSz": "57200.01",
+   "mmr": "0.235",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "47",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.275",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.63",
+   "maxSz": "59800",
+   "minSz": "58500.01",
+   "mmr": "0.24",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "48",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.28",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.57",
+   "maxSz": "61100",
+   "minSz": "59800.01",
+   "mmr": "0.245",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "49",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.285",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.5",
+   "maxSz": "62400",
+   "minSz": "61100.01",
+   "mmr": "0.25",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "50",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.29",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.44",
+   "maxSz": "63700",
+   "minSz": "62400.01",
+   "mmr": "0.255",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "51",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.295",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.38",
+   "maxSz": "65000",
+   "minSz": "63700.01",
+   "mmr": "0.26",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "52",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.3",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.33",
+   "maxSz": "66300",
+   "minSz": "65000.01",
+   "mmr": "0.265",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "53",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.305",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.27",
+   "maxSz": "67600",
+   "minSz": "66300.01",
+   "mmr": "0.27",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "54",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.31",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.22",
+   "maxSz": "68900",
+   "minSz": "67600.01",
+   "mmr": "0.275",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "55",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.315",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.17",
+   "maxSz": "70200",
+   "minSz": "68900.01",
+   "mmr": "0.28",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "56",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.32",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.12",
+   "maxSz": "71500",
+   "minSz": "70200.01",
+   "mmr": "0.285",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "57",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.325",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.07",
+   "maxSz": "72800",
+   "minSz": "71500.01",
+   "mmr": "0.29",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "58",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.33",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "3.03",
+   "maxSz": "74100",
+   "minSz": "72800.01",
+   "mmr": "0.295",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "59",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.335",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.98",
+   "maxSz": "75400",
+   "minSz": "74100.01",
+   "mmr": "0.3",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "60",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.34",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.94",
+   "maxSz": "76700",
+   "minSz": "75400.01",
+   "mmr": "0.305",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "61",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.345",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.89",
+   "maxSz": "78000",
+   "minSz": "76700.01",
+   "mmr": "0.31",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "62",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.35",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.85",
+   "maxSz": "79300",
+   "minSz": "78000.01",
+   "mmr": "0.315",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "63",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.355",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.81",
+   "maxSz": "80600",
+   "minSz": "79300.01",
+   "mmr": "0.32",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "64",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.36",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.77",
+   "maxSz": "81900",
+   "minSz": "80600.01",
+   "mmr": "0.325",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "65",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.365",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.73",
+   "maxSz": "83200",
+   "minSz": "81900.01",
+   "mmr": "0.33",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "66",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.37",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.7",
+   "maxSz": "84500",
+   "minSz": "83200.01",
+   "mmr": "0.335",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "67",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.375",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.66",
+   "maxSz": "85800",
+   "minSz": "84500.01",
+   "mmr": "0.34",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "68",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.38",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.63",
+   "maxSz": "87100",
+   "minSz": "85800.01",
+   "mmr": "0.345",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "69",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.385",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.59",
+   "maxSz": "88400",
+   "minSz": "87100.01",
+   "mmr": "0.35",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "70",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.39",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.56",
+   "maxSz": "89700",
+   "minSz": "88400.01",
+   "mmr": "0.355",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "71",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.395",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.53",
+   "maxSz": "91000",
+   "minSz": "89700.01",
+   "mmr": "0.36",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "72",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.4",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.5",
+   "maxSz": "92300",
+   "minSz": "91000.01",
+   "mmr": "0.365",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "73",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.405",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.46",
+   "maxSz": "93600",
+   "minSz": "92300.01",
+   "mmr": "0.37",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "74",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.41",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.43",
+   "maxSz": "94900",
+   "minSz": "93600.01",
+   "mmr": "0.375",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "75",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.415",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.4",
+   "maxSz": "96200",
+   "minSz": "94900.01",
+   "mmr": "0.38",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "76",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.42",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.38",
+   "maxSz": "97500",
+   "minSz": "96200.01",
+   "mmr": "0.385",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "77",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.425",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.35",
+   "maxSz": "98800",
+   "minSz": "97500.01",
+   "mmr": "0.39",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "78",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.43",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.32",
+   "maxSz": "100100",
+   "minSz": "98800.01",
+   "mmr": "0.395",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "79",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.435",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.29",
+   "maxSz": "101400",
+   "minSz": "100100.01",
+   "mmr": "0.4",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "80",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.44",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.27",
+   "maxSz": "102700",
+   "minSz": "101400.01",
+   "mmr": "0.405",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "81",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.445",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.24",
+   "maxSz": "104000",
+   "minSz": "102700.01",
+   "mmr": "0.41",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "82",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.45",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.22",
+   "maxSz": "105300",
+   "minSz": "104000.01",
+   "mmr": "0.415",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "83",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.455",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.19",
+   "maxSz": "106600",
+   "minSz": "105300.01",
+   "mmr": "0.42",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "84",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.46",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.17",
+   "maxSz": "107900",
+   "minSz": "106600.01",
+   "mmr": "0.425",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "85",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.465",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.15",
+   "maxSz": "109200",
+   "minSz": "107900.01",
+   "mmr": "0.43",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "86",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.47",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.12",
+   "maxSz": "110500",
+   "minSz": "109200.01",
+   "mmr": "0.435",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "87",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.475",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.1",
+   "maxSz": "111800",
+   "minSz": "110500.01",
+   "mmr": "0.44",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "88",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.48",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.08",
+   "maxSz": "113100",
+   "minSz": "111800.01",
+   "mmr": "0.445",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "89",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.485",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.06",
+   "maxSz": "114400",
+   "minSz": "113100.01",
+   "mmr": "0.45",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "90",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.49",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.04",
+   "maxSz": "115700",
+   "minSz": "114400.01",
+   "mmr": "0.455",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "91",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.495",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2.02",
+   "maxSz": "117000",
+   "minSz": "115700.01",
+   "mmr": "0.46",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "92",
+   "uly": "QQQ-USDT"
+  },
+  {
+   "baseMaxLoan": "",
+   "imr": "0.5",
+   "instFamily": "QQQ-USDT",
+   "instId": "",
+   "maxLever": "2",
+   "maxSz": "118300",
+   "minSz": "117000.01",
+   "mmr": "0.465",
+   "optMgnFactor": "0",
+   "quoteMaxLoan": "",
+   "tier": "93",
+   "uly": "QQQ-USDT"
+  }
+ ],
+ "ticker": {
+  "instType": "SWAP",
+  "instId": "QQQ-USDT-SWAP",
+  "last": "652.96",
+  "lastSz": "0.02",
+  "askPx": "652.96",
+  "askSz": "18.83",
+  "bidPx": "652.95",
+  "bidSz": "5.62",
+  "open24h": "657.92",
+  "high24h": "665.6",
+  "low24h": "646.55",
+  "volCcy24h": "109411.9",
+  "vol24h": "109411.9",
+  "ts": "1796455401564",
+  "sodUtc0": "649.79",
+  "sodUtc8": "655.93"
+ },
+ "book": {
+  "asks": [
+   [
+    "652.96",
+    "18.81",
+    "0",
+    "9"
+   ],
+   [
+    "652.97",
+    "5.84",
+    "0",
+    "2"
+   ],
+   [
+    "652.98",
+    "4.58",
+    "0",
+    "3"
+   ],
+   [
+    "652.99",
+    "11.84",
+    "0",
+    "7"
+   ],
+   [
+    "653",
+    "2.23",
+    "0",
+    "1"
+   ],
+   [
+    "653.01",
+    "14.89",
+    "0",
+    "5"
+   ],
+   [
+    "653.02",
+    "3.63",
+    "0",
+    "1"
+   ],
+   [
+    "653.03",
+    "5.25",
+    "0",
+    "4"
+   ],
+   [
+    "653.04",
+    "0.26",
+    "0",
+    "2"
+   ],
+   [
+    "653.05",
+    "0.26",
+    "0",
+    "1"
+   ],
+   [
+    "653.06",
+    "4.12",
+    "0",
+    "1"
+   ],
+   [
+    "653.07",
+    "9.98",
+    "0",
+    "4"
+   ],
+   [
+    "653.08",
+    "7.88",
+    "0",
+    "3"
+   ],
+   [
+    "653.09",
+    "5.98",
+    "0",
+    "2"
+   ],
+   [
+    "653.1",
+    "1.23",
+    "0",
+    "2"
+   ],
+   [
+    "653.11",
+    "19.41",
+    "0",
+    "4"
+   ],
+   [
+    "653.12",
+    "27.81",
+    "0",
+    "2"
+   ],
+   [
+    "653.13",
+    "6.29",
+    "0",
+    "1"
+   ],
+   [
+    "653.14",
+    "0.54",
+    "0",
+    "1"
+   ],
+   [
+    "653.17",
+    "4.35",
+    "0",
+    "3"
+   ],
+   [
+    "653.18",
+    "0.03",
+    "0",
+    "2"
+   ],
+   [
+    "653.19",
+    "14.38",
+    "0",
+    "3"
+   ],
+   [
+    "653.2",
+    "1.86",
+    "0",
+    "8"
+   ],
+   [
+    "653.21",
+    "1.03",
+    "0",
+    "1"
+   ],
+   [
+    "653.22",
+    "4.4",
+    "0",
+    "1"
+   ],
+   [
+    "653.23",
+    "6.88",
+    "0",
+    "2"
+   ],
+   [
+    "653.24",
+    "0.01",
+    "0",
+    "1"
+   ],
+   [
+    "653.25",
+    "11.34",
+    "0",
+    "3"
+   ],
+   [
+    "653.26",
+    "6.93",
+    "0",
+    "2"
+   ],
+   [
+    "653.27",
+    "10.02",
+    "0",
+    "3"
+   ],
+   [
+    "653.28",
+    "60.71",
+    "0",
+    "2"
+   ],
+   [
+    "653.29",
+    "5.5",
+    "0",
+    "2"
+   ],
+   [
+    "653.3",
+    "192.81",
+    "0",
+    "4"
+   ],
+   [
+    "653.31",
+    "10.97",
+    "0",
+    "3"
+   ],
+   [
+    "653.32",
+    "2.33",
+    "0",
+    "2"
+   ],
+   [
+    "653.33",
+    "7.01",
+    "0",
+    "7"
+   ],
+   [
+    "653.34",
+    "21.04",
+    "0",
+    "7"
+   ],
+   [
+    "653.35",
+    "7.5",
+    "0",
+    "2"
+   ],
+   [
+    "653.36",
+    "6.89",
+    "0",
+    "3"
+   ],
+   [
+    "653.37",
+    "18.02",
+    "0",
+    "5"
+   ],
+   [
+    "653.38",
+    "13.16",
+    "0",
+    "3"
+   ],
+   [
+    "653.39",
+    "2.98",
+    "0",
+    "2"
+   ],
+   [
+    "653.4",
+    "15.36",
+    "0",
+    "8"
+   ],
+   [
+    "653.41",
+    "7.7",
+    "0",
+    "5"
+   ],
+   [
+    "653.42",
+    "13.51",
+    "0",
+    "4"
+   ],
+   [
+    "653.43",
+    "10.79",
+    "0",
+    "4"
+   ],
+   [
+    "653.45",
+    "4.38",
+    "0",
+    "3"
+   ],
+   [
+    "653.46",
+    "11.05",
+    "0",
+    "9"
+   ],
+   [
+    "653.47",
+    "0.01",
+    "0",
+    "1"
+   ],
+   [
+    "653.48",
+    "13.16",
+    "0",
+    "3"
+   ]
+  ],
+  "bids": [
+   [
+    "652.95",
+    "5.62",
+    "0",
+    "8"
+   ],
+   [
+    "652.94",
+    "2.29",
+    "0",
+    "1"
+   ],
+   [
+    "652.93",
+    "2.29",
+    "0",
+    "1"
+   ],
+   [
+    "652.92",
+    "8.09",
+    "0",
+    "2"
+   ],
+   [
+    "652.9",
+    "10.64",
+    "0",
+    "4"
+   ],
+   [
+    "652.89",
+    "12.65",
+    "0",
+    "3"
+   ],
+   [
+    "652.88",
+    "10.83",
+    "0",
+    "4"
+   ],
+   [
+    "652.87",
+    "0.02",
+    "0",
+    "1"
+   ],
+   [
+    "652.86",
+    "3.88",
+    "0",
+    "1"
+   ],
+   [
+    "652.84",
+    "0.15",
+    "0",
+    "1"
+   ],
+   [
+    "652.83",
+    "6.44",
+    "0",
+    "2"
+   ],
+   [
+    "652.82",
+    "0.04",
+    "0",
+    "1"
+   ],
+   [
+    "652.8",
+    "0.25",
+    "0",
+    "7"
+   ],
+   [
+    "652.77",
+    "6.38",
+    "0",
+    "1"
+   ],
+   [
+    "652.75",
+    "3.49",
+    "0",
+    "4"
+   ],
+   [
+    "652.74",
+    "0.04",
+    "0",
+    "1"
+   ],
+   [
+    "652.73",
+    "0.05",
+    "0",
+    "2"
+   ],
+   [
+    "652.72",
+    "1.91",
+    "0",
+    "2"
+   ],
+   [
+    "652.71",
+    "17",
+    "0",
+    "4"
+   ],
+   [
+    "652.7",
+    "2.83",
+    "0",
+    "1"
+   ],
+   [
+    "652.68",
+    "2.83",
+    "0",
+    "1"
+   ],
+   [
+    "652.67",
+    "13.54",
+    "0",
+    "4"
+   ],
+   [
+    "652.66",
+    "29.46",
+    "0",
+    "3"
+   ],
+   [
+    "652.65",
+    "6.38",
+    "0",
+    "1"
+   ],
+   [
+    "652.64",
+    "0.79",
+    "0",
+    "1"
+   ],
+   [
+    "652.63",
+    "2.56",
+    "0",
+    "3"
+   ],
+   [
+    "652.62",
+    "6.52",
+    "0",
+    "2"
+   ],
+   [
+    "652.61",
+    "9.19",
+    "0",
+    "1"
+   ],
+   [
+    "652.6",
+    "0.06",
+    "0",
+    "5"
+   ],
+   [
+    "652.59",
+    "14.57",
+    "0",
+    "5"
+   ],
+   [
+    "652.58",
+    "0.87",
+    "0",
+    "1"
+   ],
+   [
+    "652.57",
+    "0.78",
+    "0",
+    "3"
+   ],
+   [
+    "652.56",
+    "0.01",
+    "0",
+    "1"
+   ],
+   [
+    "652.54",
+    "2.68",
+    "0",
+    "2"
+   ],
+   [
+    "652.53",
+    "10.48",
+    "0",
+    "3"
+   ],
+   [
+    "652.52",
+    "2.77",
+    "0",
+    "2"
+   ],
+   [
+    "652.51",
+    "13.87",
+    "0",
+    "3"
+   ],
+   [
+    "652.5",
+    "7.38",
+    "0",
+    "4"
+   ],
+   [
+    "652.49",
+    "5.5",
+    "0",
+    "2"
+   ],
+   [
+    "652.48",
+    "0.03",
+    "0",
+    "1"
+   ],
+   [
+    "652.47",
+    "11.07",
+    "0",
+    "16"
+   ],
+   [
+    "652.46",
+    "13.52",
+    "0",
+    "4"
+   ],
+   [
+    "652.45",
+    "0.11",
+    "0",
+    "3"
+   ],
+   [
+    "652.44",
+    "4.68",
+    "0",
+    "2"
+   ],
+   [
+    "652.43",
+    "5.61",
+    "0",
+    "6"
+   ],
+   [
+    "652.42",
+    "0.02",
+    "0",
+    "1"
+   ],
+   [
+    "652.41",
+    "27.22",
+    "0",
+    "7"
+   ],
+   [
+    "652.4",
+    "18.35",
+    "0",
+    "9"
+   ],
+   [
+    "652.39",
+    "5.98",
+    "0",
+    "3"
+   ],
+   [
+    "652.38",
+    "0.02",
+    "0",
+    "1"
+   ]
+  ],
+  "ts": "1796455402551",
+  "seqId": 2343890118
+ },
+ "funding_history": [
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796428800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796400000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796371200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796342400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796313600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796284800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796256000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796227200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796198400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796169600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796140800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796112000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796083200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796054400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1796025600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795996800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795968000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795939200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795910400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795881600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795852800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795824000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001424729206005",
+   "fundingTime": "1795795200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001424729206005"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000428174807493",
+   "fundingTime": "1795766400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000428174807493"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795737600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795708800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795680000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002211271401683",
+   "fundingTime": "1795651200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002211271401683"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001034948200578",
+   "fundingTime": "1795622400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001034948200578"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000952535397449",
+   "fundingTime": "1795593600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000952535397449"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.000173822299012",
+   "fundingTime": "1795564800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.000173822299012"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795536000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795507200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795478400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795449600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0004395170570652",
+   "fundingTime": "1795420800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0004395170570652"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795392000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795363200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795334400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795305600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000408810531969",
+   "fundingTime": "1795276800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000408810531969"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1795248000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001392530942746",
+   "fundingTime": "1795219200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001392530942746"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000975709876039",
+   "fundingTime": "1795190400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000975709876039"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000081587161906",
+   "fundingTime": "1795161600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000081587161906"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001075860424125",
+   "fundingTime": "1795132800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001075860424125"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000037678297024",
+   "fundingTime": "1795104000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000037678297024"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000942918647105",
+   "fundingTime": "1795075200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000942918647105"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001160780436725",
+   "fundingTime": "1795046400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001160780436725"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000966881454865",
+   "fundingTime": "1795017600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000966881454865"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000291478126276",
+   "fundingTime": "1794988800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000291478126276"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001067785137777",
+   "fundingTime": "1794960000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001067785137777"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001212626192772",
+   "fundingTime": "1794931200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001212626192772"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001413529272094",
+   "fundingTime": "1794902400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001413529272094"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000284198053278",
+   "fundingTime": "1794873600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000284198053278"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794844800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794816000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002807161573798",
+   "fundingTime": "1794787200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002807161573798"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794758400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794729600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794700800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794672000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794643200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794614400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794585600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794556800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794528000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794499200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794470400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794441600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794412800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794384000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000312648118259",
+   "fundingTime": "1794355200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000312648118259"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794326400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794297600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794268800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000608324379724",
+   "fundingTime": "1794240000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000608324379724"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794211200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794182400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794153600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794124800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794096000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794067200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1794038400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001087818465082",
+   "fundingTime": "1794009600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001087818465082"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000795234190447",
+   "fundingTime": "1793980800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000795234190447"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002368828624374",
+   "fundingTime": "1793952000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002368828624374"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001593722002138",
+   "fundingTime": "1793923200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001593722002138"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001749026564051",
+   "fundingTime": "1793894400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001749026564051"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002956715973377",
+   "fundingTime": "1793865600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002956715973377"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793836800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001030463089949",
+   "fundingTime": "1793808000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001030463089949"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0004352755173703",
+   "fundingTime": "1793779200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0004352755173703"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002410873875074",
+   "fundingTime": "1793750400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002410873875074"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002636954500933",
+   "fundingTime": "1793721600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002636954500933"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001115280075669",
+   "fundingTime": "1793692800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001115280075669"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002996608639064",
+   "fundingTime": "1793664000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002996608639064"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002207092745369",
+   "fundingTime": "1793635200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002207092745369"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0003632615831456",
+   "fundingTime": "1793606400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0003632615831456"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793577600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793548800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793520000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793491200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793462400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793433600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0006068953923821",
+   "fundingTime": "1793404800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0006068953923821"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001911377751388",
+   "fundingTime": "1793376000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001911377751388"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001047544535212",
+   "fundingTime": "1793347200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001047544535212"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793318400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793289600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793260800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793232000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793203200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793174400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793145600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793116800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793088000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793059200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793030400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1793001600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792972800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792944000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792915200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792886400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792857600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792828800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001643989124209",
+   "fundingTime": "1792800000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001643989124209"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001973273214322",
+   "fundingTime": "1792771200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001973273214322"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0003394630614392",
+   "fundingTime": "1792742400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0003394630614392"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001514428004358",
+   "fundingTime": "1792713600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001514428004358"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792684800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792656000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792627200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792598400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792569600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001072348490508",
+   "fundingTime": "1792540800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001072348490508"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000016607105341",
+   "fundingTime": "1792512000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000016607105341"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000510752810326",
+   "fundingTime": "1792483200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000510752810326"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000300547842323",
+   "fundingTime": "1792454400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000300547842323"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792425600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792396800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0004442384193232",
+   "fundingTime": "1792368000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0004442384193232"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792339200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792310400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792281600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792252800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1792224000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0003446163354946",
+   "fundingTime": "1792195200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0003446163354946"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001596756014212",
+   "fundingTime": "1792166400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001596756014212"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001476029327949",
+   "fundingTime": "1792137600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001476029327949"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001975664059291",
+   "fundingTime": "1792108800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001975664059291"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002999117547277",
+   "fundingTime": "1792080000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002999117547277"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001643503741784",
+   "fundingTime": "1792051200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001643503741784"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0003887530601992",
+   "fundingTime": "1792022400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0003887530601992"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001576251927851",
+   "fundingTime": "1791993600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001576251927851"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001187379902614",
+   "fundingTime": "1791964800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001187379902614"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002327400312648",
+   "fundingTime": "1791936000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002327400312648"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002002162496448",
+   "fundingTime": "1791907200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002002162496448"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001931659373",
+   "fundingTime": "1791878400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001931659373"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000938189982066",
+   "fundingTime": "1791849600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000938189982066"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791820800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791792000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791763200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791734400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791705600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791676800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791648000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791619200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002273085897251",
+   "fundingTime": "1791590400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002273085897251"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791561600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791532800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000560185040625",
+   "fundingTime": "1791504000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000560185040625"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791475200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791446400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791417600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791388800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791360000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791331200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791302400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791273600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791244800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791216000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000621452771452",
+   "fundingTime": "1791187200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000621452771452"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791158400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791129600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791100800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791072000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791043200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1791014400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790985600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790956800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790928000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000446196127892",
+   "fundingTime": "1790899200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000446196127892"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790870400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790841600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790812800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790784000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790755200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790726400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790697600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000278093453885",
+   "fundingTime": "1790668800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000278093453885"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790640000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001146724510556",
+   "fundingTime": "1790611200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001146724510556"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790582400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790553600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790524800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790496000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790467200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790438400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790409600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790380800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790352000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790323200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790294400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790265600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790236800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790208000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790179200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790150400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790121600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790092800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790064000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790035200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1790006400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000338528711056",
+   "fundingTime": "1789977600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000338528711056"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789948800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789920000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789891200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789862400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789833600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789804800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789776000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000390884802213",
+   "fundingTime": "1789747200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000390884802213"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000094503645281",
+   "fundingTime": "1789718400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000094503645281"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789689600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000061374073512",
+   "fundingTime": "1789660800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000061374073512"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000059678642532",
+   "fundingTime": "1789632000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000059678642532"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.000235238775985",
+   "fundingTime": "1789603200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.000235238775985"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000316464374271",
+   "fundingTime": "1789574400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000316464374271"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789545600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789516800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789488000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789459200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789430400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.000027496165768",
+   "fundingTime": "1789401600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.000027496165768"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0001019429861814",
+   "fundingTime": "1789372800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0001019429861814"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789344000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789315200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789286400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789257600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789228800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789200000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789171200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789142400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789113600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.000202805711963",
+   "fundingTime": "1789084800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.000202805711963"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000153033962812",
+   "fundingTime": "1789056000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000153033962812"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1789027200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.000076392545978",
+   "fundingTime": "1788998400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.000076392545978"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000318494514956",
+   "fundingTime": "1788969600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000318494514956"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788940800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788912000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788883200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788854400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788825600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788796800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788768000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788739200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788710400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788681600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788652800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788624000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788595200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0002865594496773",
+   "fundingTime": "1788566400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0002865594496773"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788537600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788508800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0.0000014575532751",
+   "fundingTime": "1788480000000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0.0000014575532751"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788451200000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788422400000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788393600000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  },
+  {
+   "formulaType": "withRate",
+   "fundingRate": "0",
+   "fundingTime": "1788364800000",
+   "instId": "QQQ-USDT-SWAP",
+   "instType": "SWAP",
+   "method": "current_period",
+   "realizedRate": "0"
+  }
+ ]
+}

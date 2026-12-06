@@ -1,0 +1,47 @@
+[
+  {
+    "variant": "taker_stop",
+    "trades": 196,
+    "checked": 196
+  },
+  {
+    "variant": "taker_stop_far_first",
+    "trades": 197,
+    "checked": 197
+  },
+  {
+    "variant": "taker_stop_no_sl",
+    "trades": 196,
+    "checked": 196
+  },
+  {
+    "variant": "taker_stop_spread2",
+    "trades": 197,
+    "checked": 197
+  },
+  {
+    "variant": "taker_stop_fixed60",
+    "trades": 30,
+    "checked": 30
+  },
+  {
+    "variant": "stop_limit_2t",
+    "trades": 198,
+    "checked": 198
+  },
+  {
+    "variant": "maker_after_trigger",
+    "trades": 183,
+    "checked": 183
+  },
+  {
+    "variant": "maker_queue_tight",
+    "trades": 183,
+    "checked": 183
+  },
+  {
+    "variant": "maker_after_trigger_2q",
+    "trades": 181,
+    "checked": 181
+  }
+]

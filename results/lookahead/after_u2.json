@@ -1,0 +1,58 @@
+[
+  {
+    "variant": "maker_after_trigger",
+    "kind": "inputs",
+    "bar_ts": 0,
+    "verdict": "VERIFIED",
+    "detail": "0/32 sampled bars read their own volume; 32 later bars moved as expected"
+  },
+  {
+    "variant": "maker_after_trigger",
+    "kind": "levels",
+    "bar_ts": 0,
+    "verdict": "VERIFIED",
+    "detail": "44 submissions match the completed-bar window"
+  },
+  {
+    "variant": "maker_after_trigger",
+    "kind": "prefix",
+    "bar_ts": 1796274000000000000,
+    "verdict": "VERIFIED",
+    "detail": "identical"
+  },
+  {
+    "variant": "maker_after_trigger",
+    "kind": "volume",
+    "bar_ts": 1796274000000000000,
+    "verdict": "VERIFIED",
+    "detail": "identical"
+  },
+  {
+    "variant": "taker_stop",
+    "kind": "inputs",
+    "bar_ts": 0,
+    "verdict": "VERIFIED",
+    "detail": "0/32 sampled bars read their own volume; 32 later bars moved as expected"
+  },
+  {
+    "variant": "taker_stop",
+    "kind": "levels",
+    "bar_ts": 0,
+    "verdict": "VERIFIED",
+    "detail": "606 submissions match the completed-bar window"
+  },
+  {
+    "variant": "taker_stop",
+    "kind": "prefix",
+    "bar_ts": 1796364000000000000,
+    "verdict": "VERIFIED",
+    "detail": "identical"
+  },
+  {
+    "variant": "taker_stop",
+    "kind": "volume",
+    "bar_ts": 1796364000000000000,
+    "verdict": "VERIFIED",
+    "detail": "identical"
+  }
+]

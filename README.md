@@ -16,8 +16,11 @@ One Rule, One Bar 突破策略的规格、独立审计与可复跑的回测工�
 | `audit/stop_reachability.py` | 止损距离与 K 线振幅的关系 |
 | `audit/results/` | 指标、覆盖度、逐笔成交、假设清单 |
 | `nautilus/` | NautilusTrader 版的策略文件、回测运行器、语义校验与独立交叉核对 |
+| `nautilus/okx_*.py` | OKX QQQ-USDT-SWAP 仿真：报价流、深度成交模型、策略、运行器、独立校验、报告 |
+| `nautilus/okx_data/` | OKX 公开接口快照：合约规格、费率、保证金档、盘口深度、资金费、30m K 线 |
 | `operator/` | AlphaKiln 端到端操作员，驱动数据治理、因果门、回测与报告 |
 | `results/nautilus/` | 五个市场的回测指标与逐笔成交 |
+| `results/okx/` | OKX 仿真的变体指标、逐笔成交与 `REPORT.md` |
 | `results/operator/e2e.json` | 操作员一次完整运行的信封 |
 | `对话.html` | 本项目全部会话的汇总记录 |
 | `vendor/alphakiln/` | 上游 AlphaKiln v0.3.1 的源码快照，见"上游快照"一节 |
@@ -43,6 +46,15 @@ python3 -m nautilus.verify_semantics
 python3 -m nautilus.backtest --out results/nautilus --jobs 5
 python3 -m nautilus.crosscheck --series ES EMD YM QQQ SPY
 python3 operator/e2e.py --series ES EMD YM QQQ SPY
+```
+
+OKX 仿真用 datalake 的 30m QQQUSDT 作价格路径，用 OKX 公开数据校准合约、费率、保证金、盘口与资金费。
+
+```shell
+python3 -m nautilus.okx_fetch                     # 可选：刷新 nautilus/okx_data/
+python3 -m nautilus.okx_backtest --out results/okx
+python3 -m nautilus.okx_verify --out results/okx
+python3 -m nautilus.okx_report --out results/okx
 ```
 
 回测数据来自本机 `/home/da/桌面/datalake/03_governed_lake/v2_parquet_lake`，路径写在 `nautilus/series.py`。交叉核对用独立的 pandas 模型逐笔比对引擎成交，五个序列全部一致。
