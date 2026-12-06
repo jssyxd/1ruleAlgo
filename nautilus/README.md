@@ -10,6 +10,7 @@ Run from the project root with system `python3` (NautilusTrader 1.221.0, Python 
 python3 -m nautilus.verify_semantics
 python3 -m nautilus.backtest --out results/nautilus --jobs 5
 python3 -m nautilus.crosscheck --series ES EMD YM QQQ SPY
+python3 -m nautilus.prepare --series ES EMD YM QQQ SPY
 ```
 
 ## What the strategy does
@@ -40,6 +41,12 @@ the next open.
 `series.py` is the registry. The datalake has no CME futures, so ES, EMD and YM run on proxies and
 each carries a caveat string that is copied into the results. Equity series trade 100 shares,
 futures proxies trade one contract at $5 per point.
+
+`prepare.py` owns everything between the lake and the engine: it loads the series, puts the prices
+on the declared grid, applies the session filter, and builds the instrument and the bars. It
+refuses to round a bar onto a grid that cannot hold it, refuses an instrument whose increment
+disagrees with its precision, and refuses a frame that still holds bars outside the declared
+session. The equity series declare six decimals because the lake holds a few six-decimal prices.
 
 ## Costs
 
