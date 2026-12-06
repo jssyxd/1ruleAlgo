@@ -53,3 +53,19 @@ because the lake holds a few six-decimal prices.
 
 Each series carries a round-turn commission in `series.py`. Slippage is not modelled, so read the
 net numbers as commission-only.
+
+## Why `--slippage-ticks 1` cannot be run on this data
+
+`OneTickSlippageFillModel` is the engine's only built-in slippage model, and it cannot price a
+stop entry on this data. It answers `get_orderbook_for_fill_simulation` with a book that has no
+volume at the best quote and unlimited volume one tick beyond it, and the engine prices a market
+fill from that synthetic book instead of from its own `determine_market_price_and_volume`, which
+is the only path that prices a triggered stop at its trigger price. A buy stop at 100.00 that
+triggers inside a bar whose high is 101.00 therefore fills at 101.01, not at 100.00: measured 101
+ticks from the declared trigger on the synthetic check series, and 6401 ticks on EMD.
+
+That is not a rounding problem the one-tick tolerance in `fills.py` can absorb, so `backtest.py`
+refuses the option before it loads any data rather than after a full backtest. The committed
+`results/nautilus_slip1` tables were produced before the fill contract existed and record those
+same off-trigger entry fills — every ES row is more than one tick from its trigger — so they are
+kept as the evidence for this section and are not reproducible from the current code.

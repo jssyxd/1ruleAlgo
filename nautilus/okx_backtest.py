@@ -31,6 +31,7 @@ from nautilus_trader.model.identifiers import InstrumentId, Symbol, Venue
 from nautilus_trader.model.instruments import CryptoPerpetual
 from nautilus_trader.model.objects import Currency, Money, Price, Quantity
 
+from nautilus.fills import guard_repeat_prints
 from nautilus.okx_breakout import OkxBreakout, OkxBreakoutConfig
 from nautilus.okx_fill import OkxDepthFillModel
 from nautilus.okx_path import PathSpec, build_bars, build_paths, build_quotes, load_bars
@@ -235,6 +236,8 @@ def run_variant(
     engine.add_strategy(strategy)
     with engine_logs_silenced():
         engine.run()
+    # a print that arrived after its leg was recorded is a fill no trade in the table accounts for
+    guard_repeat_prints(strategy.diagnostics)
 
     orders = engine.trader.generate_order_fills_report()
     account = engine.trader.generate_account_report(venue)

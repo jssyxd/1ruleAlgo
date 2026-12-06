@@ -151,7 +151,28 @@ def trades_frame(records, spec: SeriesSpec) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def require_supported_slippage(slippage_ticks: int) -> None:
+    """Fail before any backtest work when the engine's one-tick slippage model was asked for.
+
+    `OneTickSlippageFillModel` replaces the venue book with unlimited volume one tick beyond the
+    current best quote, and that synthetic book is the only one the engine prices a market fill
+    from. A triggered stop therefore fills at the current best quote plus a tick instead of at its
+    trigger price, which is the reference the strategy declared for it: measured 101 ticks away on
+    the synthetic check series and 6401 ticks away on EMD. The fill contract has to reject that, so
+    the option is refused up front rather than after a full backtest.
+    """
+    if slippage_ticks:
+        raise ValueError(
+            f"--slippage-ticks {slippage_ticks} cannot be run on this data: "
+            "OneTickSlippageFillModel prices a triggered stop from its own synthetic book, one tick "
+            "beyond the current best quote, instead of from the stop trigger, so entry fills land far "
+            "outside the one tick the fill contract allows (measured 101 ticks on the synthetic check "
+            "series and 6401 ticks on EMD). Run with --slippage-ticks 0; see nautilus/README.md."
+        )
+
+
 def run_series(key: str, params: RuleParams | None = None, slippage_ticks: int = 0) -> tuple[dict, pd.DataFrame]:
+    require_supported_slippage(slippage_ticks)
     prepared = prepare(SERIES[key])
     spec = prepared.spec
     frame = prepared.frame
@@ -220,6 +241,7 @@ def main() -> None:
     parser.add_argument("--exit-mode", default=DEFAULT_EXIT_MODE, choices=list(EXIT_MODES))
     parser.add_argument("--slippage-ticks", type=int, default=0, choices=[0, 1])
     args = parser.parse_args()
+    require_supported_slippage(args.slippage_ticks)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 

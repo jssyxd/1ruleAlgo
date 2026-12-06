@@ -5,11 +5,16 @@ and a declaration is never removed. A resting stop that the strategy has already
 still fill, so the role of a fill has to come from what was declared at submission and never from
 a collection that cancelling is allowed to mutate.
 
+A bar whose simulated book cannot cover an order prints that order more than once, so a strategy
+has to recognise the second print as another piece of the leg the first print opened rather than
+as a fill of some other role.
+
 Run:  python3 -m nautilus.fills_check [--results results/nautilus]
 """
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -28,6 +33,10 @@ TRADE_LEGS = (
     ("entry", "entry_trigger_price", "entry_fill_price"),
     ("exit", "exit_reference_price", "exit_fill_price"),
 )
+
+# Diagnostics that count a print of an order whose leg was already recorded and finalised; such a
+# print is a fill no recorded leg accounts for.
+REPEAT_PRINT_COUNTERS = ("entry_prints_after_record", "exit_prints_after_record")
 
 
 class OrderRole(str, Enum):
@@ -49,6 +58,10 @@ class OffReferenceFillError(FillContractError):
 
 class UnexpectedFillRoleError(FillContractError):
     """A fill's declared role contradicts the position state the strategy holds."""
+
+
+class MissingFillPriceError(FillContractError):
+    """A recorded leg carries no fill price, so how far it landed from its reference is unknown."""
 
 
 @dataclass(frozen=True)
@@ -113,17 +126,36 @@ def guard_trade_frame(frame: pd.DataFrame, tick: float) -> int:
         missing = reference.isna()
         if missing.any():
             raise UndeclaredFillError(f"{int(missing.sum())} {leg} legs carry no declared reference price")
-        deviation = (frame[fill_column] - reference).abs()
+        fill = frame[fill_column]
+        unfilled = fill.isna()
+        if unfilled.any():
+            # `NaN > threshold` is False, so an absent fill price would otherwise count as a leg
+            # that filled within tolerance.
+            raise MissingFillPriceError(f"{int(unfilled.sum())} {leg} legs carry no fill price")
+        deviation = (fill - reference).abs()
         breaches = deviation[deviation > TOLERANCE_TICKS * tick + PRICE_EPSILON]
         if not breaches.empty:
             worst = breaches.idxmax()
             raise OffReferenceFillError(
                 f"{len(breaches)} of {len(frame)} {leg} legs filled more than {TOLERANCE_TICKS} tick from "
-                f"their declared reference; worst {frame[fill_column][worst]} against "
+                f"their declared reference; worst {fill[worst]} against "
                 f"{reference[worst]} ({breaches[worst] / tick:.1f} ticks)"
             )
         checked += len(frame)
     return checked
+
+
+def guard_repeat_prints(diagnostics: Mapping[str, int]) -> int:
+    """Fail unless every print of an order was accounted for by a recorded leg.
+
+    A strategy that counts a print arriving after its leg was already recorded has dropped a fill
+    the contract cannot account for, so the counters are read here rather than only written.
+    Returns the number of prints that were dropped, which is always zero when this returns.
+    """
+    dropped = {name: int(diagnostics[name]) for name in REPEAT_PRINT_COUNTERS if diagnostics.get(name)}
+    if dropped:
+        raise FillContractError(f"prints arrived after their leg was recorded and were not accounted for: {dropped}")
+    return 0
 
 
 def guard_results_dir(directory: Path) -> int:
