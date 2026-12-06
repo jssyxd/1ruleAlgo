@@ -8,14 +8,26 @@ Nautilus strategy reads at each bar close. The gate in `operator/calibrated_e2e.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
 
 from utils.factor_base import FactorBase
 
+# The vendored harness loads this file by path with only `vendor/alphakiln` on `sys.path`, so the
+# repo root is appended before the rule owner can be imported. Appending keeps every vendored
+# and standard-library module ahead of this repo.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.append(str(PROJECT_ROOT))
+
+from nautilus.rule import LOOKBACK as RULE_LOOKBACK  # noqa: E402
+
 
 class Breakout50High(FactorBase):
     CAUSAL_VECTORIZED = True
-    LOOKBACK = 50
+    LOOKBACK = RULE_LOOKBACK
 
     def calculate_factor(self, data):
         high = self.session_rolling(
@@ -34,7 +46,7 @@ class Breakout50High(FactorBase):
 
 class Breakout50Low(FactorBase):
     CAUSAL_VECTORIZED = True
-    LOOKBACK = 50
+    LOOKBACK = RULE_LOOKBACK
 
     def calculate_factor(self, data):
         low = self.session_rolling(
@@ -55,7 +67,7 @@ class Breakout50Width(FactorBase):
     """Channel width, kept so a zero-width channel is visible in the factor store."""
 
     CAUSAL_VECTORIZED = True
-    LOOKBACK = 50
+    LOOKBACK = RULE_LOOKBACK
 
     def calculate_factor(self, data):
         high = self.session_rolling(

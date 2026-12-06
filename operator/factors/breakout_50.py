@@ -11,15 +11,27 @@ causal by construction. The AlphaKiln causal gate is what proves it.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
 from utils.factor_base import FactorBase
 
+# The vendored harness loads this file by path with only `vendor/alphakiln` on `sys.path`, so the
+# repo root is appended before the rule owner can be imported. Appending keeps every vendored
+# and standard-library module ahead of this repo.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.append(str(PROJECT_ROOT))
+
+from nautilus.rule import LOOKBACK as RULE_LOOKBACK  # noqa: E402
+
 
 class Breakout50Channel(FactorBase):
     CAUSAL_VECTORIZED = True
-    LOOKBACK = 50
+    LOOKBACK = RULE_LOOKBACK
 
     def calculate_factor(self, data: pd.DataFrame) -> pd.DataFrame:
         high = self.session_rolling(

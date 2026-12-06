@@ -192,7 +192,7 @@ comparison.
 Keep in sync when editing rule semantics:
 
 - parameter table in `strategy/one_rule_one_bar.md` §3 ↔ `Params` defaults ↔
-  `OneBarBreakoutConfig` defaults ↔ `LOOKBACK`/`MAX_ENTRIES` in `crosscheck.py` ↔
+  `OneBarBreakoutConfig` defaults ↔ `nautilus/rule.py` (`RuleParams`) ↔
   `MARKETS[...].day_boundary_utc_hour` (the audit uses a UTC hour, the Nautilus side uses
   `day_boundary_tz` + `day_boundary_hour`);
 - `ASSUMPTIONS` in `audit/one_bar_audit.py` ↔ `audit/results/assumptions.json` ↔ spec §2;
