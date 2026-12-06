@@ -2,6 +2,7 @@
 githubToken.md
 *.token
 .env
+1ruleAlgoDeploy.md
 
 # vendor/alphakiln 是上游快照，不要在里面再放一个 git 仓库
 vendor/alphakiln/.git
