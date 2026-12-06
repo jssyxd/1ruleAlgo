@@ -64,6 +64,10 @@ class MissingFillPriceError(FillContractError):
     """A recorded leg carries no fill price, so how far it landed from its reference is unknown."""
 
 
+class OverfillError(FillContractError):
+    """The prints of an order add up to more than the quantity the order was submitted for."""
+
+
 @dataclass(frozen=True)
 class DeclaredFill:
     role: OrderRole
