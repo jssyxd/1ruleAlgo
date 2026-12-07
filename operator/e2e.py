@@ -34,7 +34,8 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import pandas as pd  # noqa: E402
 
-from nautilus.series import LAKE_ROOT, SERIES, SeriesSpec, load_series  # noqa: E402
+from nautilus.prepare import prepare  # noqa: E402
+from nautilus.series import LAKE_ROOT, SERIES, SeriesSpec  # noqa: E402
 
 OPERATOR_DIR = PROJECT_ROOT / "operator"
 RESULTS_DIR = PROJECT_ROOT / "results" / "operator"
@@ -176,7 +177,7 @@ class Context:
     def frame(self, key: str) -> pd.DataFrame:
         """The exact bar frame the Nautilus runner uses, loaded once per series."""
         if key not in self._frames:
-            self._frames[key] = load_series(SERIES[key])
+            self._frames[key] = prepare(SERIES[key]).frame
         return self._frames[key]
 
 

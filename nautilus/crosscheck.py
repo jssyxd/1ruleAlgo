@@ -17,7 +17,8 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from nautilus.series import SERIES, SeriesSpec, load_series
+from nautilus.prepare import prepare
+from nautilus.series import SERIES, SeriesSpec
 
 LOOKBACK = 50
 MAX_ENTRIES = 2
@@ -92,7 +93,7 @@ def simulate(frame: pd.DataFrame, spec: SeriesSpec, exit_mode: str = "entry_bar_
 
 def compare(key: str, results: Path, exit_mode: str = "entry_bar_close") -> dict:
     spec = SERIES[key]
-    model = simulate(load_series(spec), spec, exit_mode=exit_mode)
+    model = simulate(prepare(spec).frame, spec, exit_mode=exit_mode)
     path = results / f"trades_{key}.csv"
     if not path.exists():
         return {"series": key, "status": "no engine output"}

@@ -7,16 +7,17 @@ from __future__ import annotations
 
 import logging
 
+import pandas as pd
+
 from nautilus_trader.backtest.engine import BacktestEngine
 from nautilus_trader.backtest.models.fee import FixedFeeModel
 from nautilus_trader.model.currencies import USD
-from nautilus_trader.model.data import Bar, BarType
 from nautilus_trader.model.enums import AccountType, OmsType
 from nautilus_trader.model.identifiers import InstrumentId, Symbol, Venue
-from nautilus_trader.model.objects import Money, Price, Quantity
+from nautilus_trader.model.objects import Money
 
-from nautilus.backtest import instrument_for
 from nautilus.one_bar_breakout import OneBarBreakout, OneBarBreakoutConfig
+from nautilus.prepare import prepare
 from nautilus.series import SERIES
 
 logging.getLogger("nautilus_trader").setLevel(logging.WARNING)
@@ -25,26 +26,19 @@ logging.getLogger().setLevel(logging.WARNING)
 STEP_NS = 30 * 60 * 1_000_000_000
 VENUE = Venue("SIM")
 INSTRUMENT_ID = InstrumentId(Symbol("TEST"), VENUE)
-BAR_TYPE = BarType.from_str("TEST.SIM-30-MINUTE-LAST-EXTERNAL")
 
 
-def bars(rows):
-    out = []
-    for i, (o, h, l, c) in enumerate(rows):
-        ts = (i + 1) * STEP_NS
-        out.append(
-            Bar(
-                bar_type=BAR_TYPE,
-                open=Price.from_str(f"{o:.2f}"),
-                high=Price.from_str(f"{h:.2f}"),
-                low=Price.from_str(f"{l:.2f}"),
-                close=Price.from_str(f"{c:.2f}"),
-                volume=Quantity.from_int(100),
-                ts_event=ts,
-                ts_init=ts,
-            )
-        )
-    return out
+def synthetic_frame(rows):
+    return pd.DataFrame(
+        {
+            "ts_event": [(i + 1) * STEP_NS for i in range(len(rows))],
+            "open": [row[0] for row in rows],
+            "high": [row[1] for row in rows],
+            "low": [row[2] for row in rows],
+            "close": [row[3] for row in rows],
+            "volume": [100] * len(rows),
+        }
+    )
 
 
 def main() -> None:
@@ -70,9 +64,10 @@ def main() -> None:
         session_filter="all",
         caveat="",
     )
+    prepared = prepare(spec, frame=synthetic_frame(rows), instrument_id=INSTRUMENT_ID)
     engine = BacktestEngine()
     engine.add_venue(
-        venue=VENUE,
+        venue=prepared.venue,
         oms_type=OmsType.HEDGING,
         account_type=AccountType.MARGIN,
         starting_balances=[Money(1_000_000, USD)],
@@ -82,12 +77,12 @@ def main() -> None:
         bar_execution=True,
         bar_adaptive_high_low_ordering=False,
     )
-    engine.add_instrument(instrument_for(spec, INSTRUMENT_ID, VENUE))
-    engine.add_data(bars(rows))
+    engine.add_instrument(prepared.instrument)
+    engine.add_data(prepared.bars)
     strategy = OneBarBreakout(
         OneBarBreakoutConfig(
-            instrument_id=str(INSTRUMENT_ID),
-            bar_type=str(BAR_TYPE),
+            instrument_id=str(prepared.instrument_id),
+            bar_type=str(prepared.bar_type),
             lookback=50,
             max_entries_per_day=2,
             trade_quantity=1,

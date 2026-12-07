@@ -21,81 +21,17 @@ from nautilus_trader.backtest.engine import BacktestEngine
 from nautilus_trader.backtest.models.fee import FixedFeeModel
 from nautilus_trader.backtest.models.fill import OneTickSlippageFillModel
 from nautilus_trader.model.currencies import USD
-from nautilus_trader.model.data import Bar, BarType
-from nautilus_trader.model.enums import AccountType, AssetClass, OmsType
-from nautilus_trader.model.identifiers import InstrumentId, Symbol, Venue
-from nautilus_trader.model.instruments import Equity, FuturesContract
-from nautilus_trader.model.objects import Money, Price, Quantity
+from nautilus_trader.model.enums import AccountType, OmsType
+from nautilus_trader.model.objects import Money
 
 from nautilus.one_bar_breakout import OneBarBreakout, OneBarBreakoutConfig
-from nautilus.series import SERIES, SeriesSpec, load_series
+from nautilus.prepare import prepare
+from nautilus.series import SERIES, SeriesSpec
 
-BAR_STEP = "30-MINUTE-LAST-EXTERNAL"
 STARTING_BALANCE = 10_000_000
 
 logging.getLogger("nautilus_trader").setLevel(logging.WARNING)
 logging.getLogger().setLevel(logging.WARNING)
-
-
-def instrument_for(spec: SeriesSpec, instrument_id: InstrumentId, venue: Venue):
-    price_increment = Price.from_str(spec.price_increment)
-    if spec.instrument_kind == "futures":
-        return FuturesContract(
-            instrument_id=instrument_id,
-            raw_symbol=instrument_id.symbol,
-            asset_class=AssetClass.INDEX,
-            currency=USD,
-            price_precision=spec.price_precision,
-            price_increment=price_increment,
-            multiplier=Quantity.from_int(int(spec.dollars_per_point)),
-            lot_size=Quantity.from_int(1),
-            underlying=instrument_id.symbol.value,
-            activation_ns=0,
-            expiration_ns=4 * 10**18,
-            ts_event=0,
-            ts_init=0,
-            margin_init=0,
-            margin_maint=0,
-            maker_fee=0,
-            taker_fee=0,
-            exchange=venue.value,
-        )
-    return Equity(
-        instrument_id=instrument_id,
-        raw_symbol=instrument_id.symbol,
-        currency=USD,
-        price_precision=spec.price_precision,
-        price_increment=price_increment,
-        lot_size=Quantity.from_int(1),
-        ts_event=0,
-        ts_init=0,
-        margin_init=0,
-        margin_maint=0,
-        maker_fee=0,
-        taker_fee=0,
-    )
-
-
-def nautilus_bars(frame: pd.DataFrame, bar_type: BarType, spec: SeriesSpec) -> list[Bar]:
-    volume = frame["volume"].fillna(0.0)
-    bars = []
-    for ts, o, h, l, c, v in zip(
-        frame["ts_event"], frame["open"], frame["high"], frame["low"], frame["close"], volume
-    ):
-        ts = int(ts)
-        bars.append(
-            Bar(
-                bar_type=bar_type,
-                open=Price(float(o), spec.price_precision),
-                high=Price(float(h), spec.price_precision),
-                low=Price(float(l), spec.price_precision),
-                close=Price(float(c), spec.price_precision),
-                volume=Quantity.from_int(int(v)),
-                ts_event=ts,
-                ts_init=ts,
-            )
-        )
-    return bars
 
 
 def metrics(trades, frame: pd.DataFrame, spec: SeriesSpec, extra: dict) -> dict:
@@ -215,17 +151,14 @@ def trades_frame(records, spec: SeriesSpec) -> pd.DataFrame:
 
 
 def run_series(key: str, exit_mode: str = "entry_bar_close", slippage_ticks: int = 0) -> tuple[dict, pd.DataFrame]:
-    spec = SERIES[key]
-    frame = load_series(spec)
-    symbol = frame["symbol"].iloc[0]
-    venue = Venue(frame["bar_type"].iloc[0].split(".")[1].split("-")[0])
-    instrument_id = InstrumentId(Symbol(symbol), venue)
-    bar_type = BarType.from_str(f"{instrument_id}-{BAR_STEP}")
+    prepared = prepare(SERIES[key])
+    spec = prepared.spec
+    frame = prepared.frame
 
     engine = BacktestEngine()
     logging.getLogger("nautilus_trader").setLevel(logging.WARNING)
     engine.add_venue(
-        venue=venue,
+        venue=prepared.venue,
         oms_type=OmsType.HEDGING,
         account_type=AccountType.MARGIN,
         starting_balances=[Money(STARTING_BALANCE, USD)],
@@ -236,12 +169,12 @@ def run_series(key: str, exit_mode: str = "entry_bar_close", slippage_ticks: int
         bar_execution=True,
         bar_adaptive_high_low_ordering=False,
     )
-    engine.add_instrument(instrument_for(spec, instrument_id, venue))
-    engine.add_data(nautilus_bars(frame, bar_type, spec))
+    engine.add_instrument(prepared.instrument)
+    engine.add_data(prepared.bars)
     strategy = OneBarBreakout(
         OneBarBreakoutConfig(
-            instrument_id=str(instrument_id),
-            bar_type=str(bar_type),
+            instrument_id=str(prepared.instrument_id),
+            bar_type=str(prepared.bar_type),
             lookback=50,
             max_entries_per_day=2,
             trade_quantity=spec.trade_quantity,
@@ -264,7 +197,7 @@ def run_series(key: str, exit_mode: str = "entry_bar_close", slippage_ticks: int
         "entry_fills": strategy.entry_fills,
         "bars_skipped_by_cap": strategy.skipped_by_cap,
         "round_turn_cost": spec.round_turn_cost,
-        "bar_type": str(bar_type),
+        "bar_type": str(prepared.bar_type),
     }
     row = metrics(strategy.trades, frame, spec, extra)
     return row, trades_frame(strategy.trades, spec)
