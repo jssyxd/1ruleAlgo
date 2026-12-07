@@ -38,6 +38,7 @@ from nautilus.fills import (
     require_within_ticks,
 )
 from nautilus.one_bar_breakout import OneBarBreakout, OneBarBreakoutConfig
+from nautilus.rule import LOOKBACK, MAX_ENTRIES_PER_DAY
 from nautilus.series import SERIES
 
 STEP_NS = 30 * 60 * 1_000_000_000
@@ -179,7 +180,8 @@ def _run_partial_print(strategy_class: type[OneBarBreakout]):
     from nautilus_trader.model.identifiers import InstrumentId, Symbol, Venue
     from nautilus_trader.model.objects import Money, Price, Quantity
 
-    from nautilus.backtest import engine_logs_silenced, instrument_for
+    from nautilus.backtest import engine_logs_silenced
+    from nautilus.prepare import instrument_for
 
     venue = Venue("SIM")
     instrument_id = InstrumentId(Symbol("TEST"), venue)
@@ -192,10 +194,10 @@ def _run_partial_print(strategy_class: type[OneBarBreakout]):
     bars = [
         Bar(
             bar_type=bar_type,
-            open=Price.from_str(f"{o:.4f}"),
-            high=Price.from_str(f"{h:.4f}"),
-            low=Price.from_str(f"{l:.4f}"),
-            close=Price.from_str(f"{c:.4f}"),
+            open=Price.from_str(f"{o:.{spec.price_precision}f}"),
+            high=Price.from_str(f"{h:.{spec.price_precision}f}"),
+            low=Price.from_str(f"{l:.{spec.price_precision}f}"),
+            close=Price.from_str(f"{c:.{spec.price_precision}f}"),
             volume=Quantity.from_int(100),
             ts_event=(i + 1) * STEP_NS,
             ts_init=(i + 1) * STEP_NS,
@@ -223,8 +225,8 @@ def _run_partial_print(strategy_class: type[OneBarBreakout]):
             OneBarBreakoutConfig(
                 instrument_id=str(instrument_id),
                 bar_type=str(bar_type),
-                lookback=50,
-                max_entries_per_day=2,
+                lookback=LOOKBACK,
+                max_entries_per_day=MAX_ENTRIES_PER_DAY,
                 trade_quantity=spec.trade_quantity,
                 dollars_per_point=spec.dollars_per_point,
                 price_precision=spec.price_precision,
@@ -310,7 +312,8 @@ def _check_cancelled_entry_fill() -> None:
     )
     from nautilus_trader.model.objects import Money, Price, Quantity
 
-    from nautilus.backtest import engine_logs_silenced, instrument_for
+    from nautilus.backtest import engine_logs_silenced
+    from nautilus.prepare import instrument_for
 
     venue = Venue("SIM")
     instrument_id = InstrumentId(Symbol("TEST"), venue)
@@ -354,8 +357,8 @@ def _check_cancelled_entry_fill() -> None:
             OneBarBreakoutConfig(
                 instrument_id=str(instrument_id),
                 bar_type=str(bar_type),
-                lookback=50,
-                max_entries_per_day=2,
+                lookback=LOOKBACK,
+                max_entries_per_day=MAX_ENTRIES_PER_DAY,
                 trade_quantity=spec.trade_quantity,
                 dollars_per_point=spec.dollars_per_point,
                 price_precision=spec.price_precision,
