@@ -49,8 +49,9 @@ SYNTHETIC_SEED = 20261207
 SYNTHETIC_PRICE = 100.0
 SYNTHETIC_START_NS = 1_600_000_000_000_000_000  # 2020-09-13T12:26:40Z, in nanoseconds
 SYNTHETIC_DOLLARS_PER_POINT = 1.0
-# A fixture, not the rule's stop: tight enough that a 30-minute bar reaches it, which no
-# $1,000 stop on these five series ever does.
+# A fixture, not the rule's stop: tight enough that a 30-minute bar reaches it. The rule's own
+# $1,000 stop does bind on YM (measured in results/ablation/components.csv: 2.7% of in-sample
+# and 6.3% of out-of-sample trades), so this fixture is needed for the other four series.
 SYNTHETIC_STOP_DOLLARS = 2.0
 
 
@@ -170,7 +171,7 @@ def synthetic_bars(rows: int = SYNTHETIC_ROWS) -> tuple[np.ndarray, np.ndarray, 
 
 
 def check_synthetic(stop_modes: tuple[str, ...]) -> int:
-    """The lake never reaches a $1,000 stop on these five series, so prove that branch separately."""
+    """The lake reaches a $1,000 stop only on YM, so prove that branch separately."""
     ts_ns, open_, high, low, close = synthetic_bars()
     boundary = DayBoundary(tz="UTC", hour=0)
     market = Market(
