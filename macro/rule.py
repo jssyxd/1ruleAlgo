@@ -149,22 +149,34 @@ def simulate(
     low: np.ndarray,
     close: np.ndarray,
     config: RuleConfig,
+    *,
+    eligible: np.ndarray | None = None,
+    levels: tuple[np.ndarray, np.ndarray] | None = None,
 ) -> Trades:
     """Every trade the spec produces on these bars, in bar order.
 
     The levels for bar `t` come from bars `t - lookback .. t - 1` only, so no unclosed bar ever
     contributes to a signal. Bar `t` then triggers on its own high or low and exits at
     `open[t + 1]`, exactly as `strategy/one_rule_one_bar.md` section 2 specifies.
+
+    `eligible` is an optional per-bar mask that removes signal bars *before* the daily cap is
+    applied, so a filtered-out bar does not consume one of the day's `max_entries_per_day`
+    entries. `levels` replaces the completed-bar extremes with caller-supplied per-bar levels;
+    `macro.ablation` passes the factor library's own levels through it. Both default to `None`,
+    which is the behaviour `macro.verify_equivalence` proves against `audit/one_bar_audit.py`.
     """
     lookback = config.lookback
     empty = np.empty(0, dtype=np.int64)
     if len(open_) <= lookback + 1:
         return Trades(empty, empty, empty.astype(np.int8), np.empty(0), np.empty(0), np.empty(0, bool), empty)
-    highest, lowest = completed_extremes(high, low, lookback)
     # The last bar has no next open to exit at, so it can never enter.
     bar = np.arange(lookback, len(open_) - 1)
-    level_high = highest[bar - lookback]
-    level_low = lowest[bar - lookback]
+    if levels is None:
+        highest, lowest = completed_extremes(high, low, lookback)
+        level_high = highest[bar - lookback]
+        level_low = lowest[bar - lookback]
+    else:
+        level_high, level_low = levels[0][bar], levels[1][bar]
     bar_open, bar_high, bar_low, bar_close = open_[bar], high[bar], low[bar], close[bar]
 
     long_hit = bar_high >= level_high
@@ -185,6 +197,8 @@ def simulate(
 
     session = session_ids(ts_ns, config.day_boundary)[bar]
     assert np.all(np.diff(session) >= 0), "bars are not sorted by ts_event, so session ids are not monotonic"
+    if eligible is not None:
+        hit = hit & eligible[bar]
     # The cap is per trading day and entries do not depend on each other, so the trades are the
     # first `max_entries_per_day` hit bars of each session.
     candidate = np.flatnonzero(hit)
