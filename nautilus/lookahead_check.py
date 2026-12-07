@@ -33,7 +33,6 @@ from nautilus_trader.model.identifiers import InstrumentId, Symbol, Venue
 from nautilus_trader.model.objects import Currency, Money
 
 from nautilus.okx_backtest import (
-    LOOKBACK,
     STARTING_BALANCE,
     VARIANTS,
     Variant,
@@ -44,6 +43,7 @@ from nautilus.okx_breakout import OkxBreakout, OkxBreakoutConfig
 from nautilus.okx_fill import OkxDepthFillModel
 from nautilus.okx_path import PathSpec, bar_quotes, build_bars, build_paths, build_quotes
 from nautilus.okx_specs import BAR_NS, VENUE_NAME, load_specs
+from nautilus.rule import LOOKBACK, MAX_ENTRIES_PER_DAY
 
 logging.getLogger("nautilus_trader").setLevel(logging.WARNING)
 logging.getLogger().setLevel(logging.WARNING)
@@ -112,7 +112,7 @@ def run_log(frame, specs, variant: Variant) -> dict:
             instrument_id=str(instrument_id),
             bar_type=str(bar_type),
             lookback=LOOKBACK,
-            max_entries_per_day=2,
+            max_entries_per_day=MAX_ENTRIES_PER_DAY,
             leverage=3.0,
             sizing=variant.sizing,
             fixed_notional=60.0,

@@ -16,10 +16,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from nautilus.okx_backtest import LOOKBACK, STARTING_BALANCE, VARIANTS, levels_for
+from nautilus.okx_backtest import STARTING_BALANCE, VARIANTS, levels_for
 from nautilus.okx_path import PathSpec, bar_quotes, build_paths, load_bars, maker_send_index
 from nautilus.okx_specs import BAR_NS, load_okx_candles, load_specs
 from nautilus.okx_verify import verify_variant
+from nautilus.rule import LOOKBACK
 
 BASELINE = "taker_stop"
 

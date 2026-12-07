@@ -12,7 +12,7 @@ import math
 import os
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import pandas as pd
@@ -26,6 +26,7 @@ from nautilus_trader.model.objects import Money
 
 from nautilus.one_bar_breakout import OneBarBreakout, OneBarBreakoutConfig
 from nautilus.prepare import prepare
+from nautilus.rule import DAY_BOUNDARY_TZ, DEFAULT_EXIT_MODE, EXIT_MODES, RuleParams, day_boundary_hour_for
 from nautilus.series import SERIES, SeriesSpec
 
 STARTING_BALANCE = 10_000_000
@@ -150,10 +151,16 @@ def trades_frame(records, spec: SeriesSpec) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def run_series(key: str, exit_mode: str = "entry_bar_close", slippage_ticks: int = 0) -> tuple[dict, pd.DataFrame]:
+def run_series(key: str, params: RuleParams | None = None, slippage_ticks: int = 0) -> tuple[dict, pd.DataFrame]:
     prepared = prepare(SERIES[key])
     spec = prepared.spec
     frame = prepared.frame
+    # The day boundary follows the instrument kind, so it is not a caller choice.
+    params = replace(
+        params or RuleParams(),
+        day_boundary_tz=DAY_BOUNDARY_TZ,
+        day_boundary_hour=day_boundary_hour_for(spec.instrument_kind),
+    )
 
     engine = BacktestEngine()
     logging.getLogger("nautilus_trader").setLevel(logging.WARNING)
@@ -172,18 +179,13 @@ def run_series(key: str, exit_mode: str = "entry_bar_close", slippage_ticks: int
     engine.add_instrument(prepared.instrument)
     engine.add_data(prepared.bars)
     strategy = OneBarBreakout(
-        OneBarBreakoutConfig(
+        OneBarBreakoutConfig.from_params(
+            params,
             instrument_id=str(prepared.instrument_id),
             bar_type=str(prepared.bar_type),
-            lookback=50,
-            max_entries_per_day=2,
             trade_quantity=spec.trade_quantity,
             dollars_per_point=spec.dollars_per_point,
             price_precision=spec.price_precision,
-            stop_dollars=spec.stop_dollars,
-            day_boundary_tz=spec.day_boundary_tz,
-            day_boundary_hour=spec.day_boundary_hour,
-            exit_mode=exit_mode,
         )
     )
     engine.add_strategy(strategy)
@@ -191,7 +193,7 @@ def run_series(key: str, exit_mode: str = "entry_bar_close", slippage_ticks: int
         engine.run()
 
     extra = {
-        "exit_mode": exit_mode,
+        "exit_mode": params.exit_mode,
         "slippage_ticks": slippage_ticks,
         "bars": len(frame),
         "entry_fills": strategy.entry_fills,
@@ -203,8 +205,8 @@ def run_series(key: str, exit_mode: str = "entry_bar_close", slippage_ticks: int
     return row, trades_frame(strategy.trades, spec)
 
 
-def run_and_write(key: str, out: Path, exit_mode: str, slippage_ticks: int) -> dict:
-    row, table = run_series(key, exit_mode=exit_mode, slippage_ticks=slippage_ticks)
+def run_and_write(key: str, out: Path, params: RuleParams, slippage_ticks: int) -> dict:
+    row, table = run_series(key, params=params, slippage_ticks=slippage_ticks)
     table.to_csv(out / f"trades_{key}.csv", index=False)
     (out / f"{key}.json").write_text(json.dumps(row, indent=2, default=str))
     return row
@@ -215,7 +217,7 @@ def main() -> None:
     parser.add_argument("--series", nargs="+", default=list(SERIES))
     parser.add_argument("--out", default="results/nautilus")
     parser.add_argument("--jobs", type=int, default=min(len(SERIES), os.cpu_count() or 1))
-    parser.add_argument("--exit-mode", default="entry_bar_close", choices=["entry_bar_close", "next_bar_close"])
+    parser.add_argument("--exit-mode", default=DEFAULT_EXIT_MODE, choices=list(EXIT_MODES))
     parser.add_argument("--slippage-ticks", type=int, default=0, choices=[0, 1])
     args = parser.parse_args()
     out = Path(args.out)
@@ -227,7 +229,7 @@ def main() -> None:
                 run_and_write,
                 args.series,
                 [out] * len(args.series),
-                [args.exit_mode] * len(args.series),
+                [RuleParams(exit_mode=args.exit_mode)] * len(args.series),
                 [args.slippage_ticks] * len(args.series),
             )
         )
