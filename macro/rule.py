@@ -22,7 +22,6 @@ from nautilus.rule import (
     LOOKBACK,
     MAX_ENTRIES_PER_DAY,
     STOP_DOLLARS,
-    day_boundary_hour_for,
 )
 from nautilus.series import SeriesSpec
 
@@ -87,7 +86,7 @@ def config_for(spec: SeriesSpec, stop_mode: str = "close_confirmed") -> RuleConf
         stop_dollars=spec.stop_dollars,
         dollars_per_point=spec.dollars_per_point,
         stop_mode=stop_mode,
-        day_boundary=DayBoundary(tz=spec.day_boundary_tz, hour=day_boundary_hour_for(spec.instrument_kind)),
+        day_boundary=DayBoundary(tz=spec.day_boundary_tz, hour=spec.day_boundary_hour),
     )
 
 

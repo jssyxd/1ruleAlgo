@@ -37,7 +37,7 @@ from macro.rule import (
     session_ids,
     simulate,
 )
-from nautilus.rule import LOOKBACK, MAX_ENTRIES_PER_DAY, day_boundary_hour_for
+from nautilus.rule import LOOKBACK, MAX_ENTRIES_PER_DAY
 from nautilus.series import SERIES
 
 KIND = {"futures": "future", "equity": "etf"}
@@ -122,7 +122,7 @@ def assert_same_trades(
 def check_series(key: str, stop_modes: tuple[str, ...]) -> int:
     bars = load(key)
     spec = bars.spec
-    local_hour = day_boundary_hour_for(spec.instrument_kind)
+    local_hour = spec.day_boundary_hour
     checked = 0
     for boundary_name, boundary, reference_ts, macro_ts in (
         (
