@@ -1,0 +1,31 @@
+{
+  "question": "does holding 2 or 3 bars instead of 1 raise gross profit",
+  "layer": "zero-friction macro layer; gross dollars are net dollars",
+  "baseline_hold_bars": 1,
+  "variants_hold_bars": [
+    2,
+    3
+  ],
+  "exit_rule": "a position entered on bar t exits at open[t + hold]",
+  "max_concurrent_positions": 1,
+  "overlap_rule": "skip an entry bar that is strictly before the previous position's exit bar",
+  "daily_cap": 2,
+  "stop": "none (macro.rule stop mode none, the macro.ablation baseline)",
+  "split_date_utc": "2024-01-01",
+  "split_owner": "macro.ablation.SPLIT_DATE",
+  "decision_period": "out_of_sample",
+  "decision_metric": "total",
+  "decision_rule": [
+    "D1 the median out-of-sample gross-dollar delta across the series is above zero",
+    "D2 the 5th percentile of the bootstrapped median delta is above zero",
+    "D3 at least 60% of the series have a positive out-of-sample delta"
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261208,
+  "ci_low_quantile": 0.05,
+  "min_agreeing_share": 0.6,
+  "reported_always": [
+    2,
+    3
+  ]
+}
