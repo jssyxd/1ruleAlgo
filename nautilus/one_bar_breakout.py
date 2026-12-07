@@ -23,10 +23,17 @@ from zoneinfo import ZoneInfo
 from nautilus_trader.config import StrategyConfig
 from nautilus_trader.model.data import Bar, BarType
 from nautilus_trader.model.enums import OrderSide, TimeInForce
-from nautilus_trader.model.identifiers import InstrumentId
+from nautilus_trader.model.identifiers import ClientOrderId, InstrumentId
 from nautilus_trader.model.objects import Price, Quantity
 from nautilus_trader.trading.strategy import Strategy
 
+from nautilus.fills import (
+    FillContract,
+    OrderRole,
+    OverfillError,
+    UnexpectedFillRoleError,
+    require_within_ticks,
+)
 from nautilus.rule import (
     DAY_BOUNDARY_TZ,
     DEFAULT_EXIT_MODE,
@@ -101,13 +108,21 @@ class OneBarBreakout(Strategy):
         self._tz = ZoneInfo(config.day_boundary_tz)
         self._session = ""
         self._entries_today = 0
-        self._entry_order_ids: set[str] = set()
+        self._fills = FillContract()
+        # `instrument_for` builds the instrument with this increment, and the engine refuses an
+        # instrument whose increment does not match its precision.
+        self._tick = 10.0**-config.price_precision
+        self._last_close = 0.0
+        self._last_bar_ts = 0
         self._open: dict[str, TradeRecord] = {}
-        self._entry_triggers: dict[str, float] = {}
-        self._exit_references: dict[str, float] = {}
         self._pending_breach: list[TradeRecord] = []
+        # client order id to the leg its prints accumulate into; a bar whose simulated book cannot
+        # cover the order prints it more than once
+        self._prints: dict[str, dict] = {}
         self.trades: list[TradeRecord] = []
         self.entry_fills = 0
+        self.entry_repeat_prints = 0
+        self.exit_repeat_prints = 0
         self.skipped_by_cap = 0
 
     def on_start(self) -> None:
@@ -124,6 +139,8 @@ class OneBarBreakout(Strategy):
         if session != self._session:
             self._session = session
             self._entries_today = 0
+        self._last_close = float(bar.close)
+        self._last_bar_ts = bar.ts_event
 
         for record in list(self._pending_breach):
             self._record_breach(record, bar)
@@ -137,8 +154,7 @@ class OneBarBreakout(Strategy):
                 and record.entry_ts == bar.ts_event
             ):
                 continue
-            self._exit_references[str(position.id)] = float(bar.close)
-            self.close_position(position)
+            self._close_position(position, float(bar.close), bar.ts_event)
 
         self._highs.append(float(bar.high))
         self._lows.append(float(bar.low))
@@ -174,7 +190,8 @@ class OneBarBreakout(Strategy):
             if side in desired and order.trigger_price == desired[side]:
                 kept.add(side)
                 continue
-            self._entry_order_ids.discard(str(order.client_order_id))
+            # Cancelling says nothing about whether the venue will still fill the order, so it must
+            # not touch what was declared for it.
             self.cancel_order(order)
         quantity = Quantity.from_int(self.config.trade_quantity)
         for side, trigger in desired.items():
@@ -187,9 +204,20 @@ class OneBarBreakout(Strategy):
                 trigger_price=trigger,
                 time_in_force=TimeInForce.GTC,
             )
-            self._entry_order_ids.add(str(order.client_order_id))
-            self._entry_triggers[str(order.client_order_id)] = float(trigger)
+            self._fills.declare(str(order.client_order_id), OrderRole.ENTRY, float(trigger), bar.ts_event)
             self.submit_order(order)
+
+    def _close_position(self, position, reference_price: float, bar_ts: int) -> None:
+        """Submit the closing market order with its role and reference already declared."""
+        order = self.order_factory.market(
+            instrument_id=self.instrument_id,
+            order_side=OrderSide.SELL if position.is_long else OrderSide.BUY,
+            quantity=position.quantity,
+            time_in_force=TimeInForce.GTC,
+            reduce_only=True,
+        )
+        self._fills.declare(str(order.client_order_id), OrderRole.EXIT, reference_price, bar_ts)
+        self.submit_order(order, position_id=position.id)
 
     def _record_breach(self, record: TradeRecord, bar: Bar) -> None:
         stop_points = self.config.stop_dollars / self.config.dollars_per_point
@@ -198,51 +226,149 @@ class OneBarBreakout(Strategy):
         else:
             record.stop_breached = float(bar.high) >= record.entry_px + stop_points
 
-    def on_order_filled(self, event) -> None:
-        client_order_id = str(event.client_order_id)
-        price = float(event.last_px)
-        commission = float(event.commission) if event.commission is not None else 0.0
-        position_id = str(event.position_id)
-        if client_order_id in self._entry_order_ids:
-            self._entry_order_ids.discard(client_order_id)
-            self._entries_today += 1
-            self.entry_fills += 1
-            record = TradeRecord(
-                side="long" if event.order_side == OrderSide.BUY else "short",
-                session=self._session,
-                entry_ts=event.ts_event,
-                entry_px=price,
-                entry_reference_px=self._entry_triggers.pop(client_order_id, price),
-                entry_order_type=str(event.order_type),
-                entry_client_order_id=client_order_id,
-                entry_position_id=position_id,
-                entry_liquidity=str(event.liquidity_side),
-                entry_quantity=int(event.last_qty),
-                entry_commission=commission,
+    def _guard_order_quantity(self, client_order_id: str, leg: dict, accumulated: int) -> None:
+        """Fail unless the prints of an order still fit inside the quantity it was submitted for."""
+        if accumulated > leg["target"]:
+            raise OverfillError(
+                f"{leg['role'].value} {client_order_id} printed {accumulated} in total, "
+                f"more than the {leg['target']:g} it was submitted for"
             )
-            self._open[position_id] = record
-            self._pending_breach.append(record)
-            return
 
-        record = self._open.pop(position_id, None)
-        if record is None:
-            return
-        record.exit_ts = event.ts_event
-        record.exit_px = price
-        record.exit_reference_px = self._exit_references.pop(position_id, price)
-        record.exit_order_type = str(event.order_type)
-        record.exit_client_order_id = client_order_id
-        record.exit_liquidity = str(event.liquidity_side)
-        record.exit_quantity = int(event.last_qty)
-        record.exit_commission = commission
+    def _leg(self, client_order_id: str, role: OrderRole, record: TradeRecord, event, price: float) -> dict:
+        """Open an accumulator for an order that may still print, and seed it with its first print."""
+        quantity = int(event.last_qty)
+        order = self.cache.order(ClientOrderId(client_order_id))
+        leg = {
+            "role": role,
+            "record": record,
+            "quantity": quantity,
+            "notional": price * quantity,
+            "commission": float(event.commission) if event.commission is not None else 0.0,
+            # the first print's own price, so a leg that never prints again keeps the price the
+            # engine reported rather than a division of it
+            "average": price,
+            "ts": event.ts_event,
+            "order_type": str(event.order_type),
+            "liquidity": str(event.liquidity_side),
+            # the order cannot print more than it was submitted for, so the accumulator can be
+            # retired once the prints add up to it
+            "target": float(order.quantity),
+        }
+        self._guard_order_quantity(client_order_id, leg, quantity)
+        return leg
+
+    def _apply_exit(self, leg: dict) -> None:
+        record: TradeRecord = leg["record"]
+        record.exit_ts = leg["ts"]
+        record.exit_px = leg["average"]
+        record.exit_reference_px = leg["reference"]
+        record.exit_order_type = leg["order_type"]
+        record.exit_client_order_id = leg["client_order_id"]
+        record.exit_liquidity = leg["liquidity"]
+        record.exit_quantity = leg["quantity"]
+        record.exit_commission = leg["commission"]
         record.points = (
             record.exit_px - record.entry_px if record.side == "long" else record.entry_px - record.exit_px
         )
-        record.dollars = record.points * self.config.dollars_per_point * self.config.trade_quantity
+        # the leg's own accumulated quantity, which is what actually traded: the configured
+        # quantity is only what the order asked for
+        record.dollars = record.points * self.config.dollars_per_point * record.exit_quantity
         record.commission = record.entry_commission + record.exit_commission
-        self.trades.append(record)
+
+    def _retire(self, client_order_id: str, leg: dict) -> None:
+        """Drop the accumulator of an order whose prints have reached its quantity.
+
+        An exit leg that has printed the whole order has closed the position, so its round trip is
+        the one recorded; until then the record stays open and no trade is appended.
+        """
+        self._prints.pop(client_order_id, None)
+        if leg["role"] is OrderRole.EXIT:
+            self._open.pop(leg["position_id"])
+            self.trades.append(leg["record"])
+
+    def _accumulate(self, client_order_id: str, leg: dict, price: float, quantity: int, commission: float) -> None:
+        """Fold a later print of the same order into the leg its first print opened."""
+        self._guard_order_quantity(client_order_id, leg, leg["quantity"] + quantity)
+        leg["quantity"] += quantity
+        leg["notional"] += price * quantity
+        leg["commission"] += commission
+        leg["average"] = leg["notional"] / leg["quantity"]
+        record: TradeRecord = leg["record"]
+        if leg["role"] is OrderRole.ENTRY:
+            record.entry_px = leg["average"]
+            record.entry_quantity = leg["quantity"]
+            record.entry_commission = leg["commission"]
+        else:
+            self._apply_exit(leg)
+        if leg["quantity"] >= leg["target"]:
+            self._retire(client_order_id, leg)
+
+    def on_order_filled(self, event) -> None:
+        client_order_id = str(event.client_order_id)
+        declared = self._fills.declared(client_order_id)
+        price = float(event.last_px)
+        require_within_ticks(
+            price, declared.reference_price, self._tick, f"{declared.role.value} {client_order_id}"
+        )
+        commission = float(event.commission) if event.commission is not None else 0.0
+        quantity = int(event.last_qty)
+        position_id = str(event.position_id)
+
+        leg = self._prints.get(client_order_id)
+        if leg is not None:
+            # The engine prints an order once per level its simulated book can cover, so a later
+            # print belongs to the leg the first print opened and keeps that leg's declared role.
+            self._accumulate(client_order_id, leg, price, quantity, commission)
+            if declared.role is OrderRole.ENTRY:
+                self.entry_repeat_prints += 1
+            else:
+                self.exit_repeat_prints += 1
+            return
+
+        if declared.role is OrderRole.EXIT:
+            if position_id not in self._open:
+                raise UnexpectedFillRoleError(
+                    f"exit {client_order_id} filled with no open record for position {position_id}"
+                )
+            # The record stays open until this exit leg has printed the whole order: a partial
+            # exit is not a round trip, and a later print has to be able to complete it.
+            record = self._open[position_id]
+            leg = self._leg(client_order_id, OrderRole.EXIT, record, event, price)
+            leg["client_order_id"] = client_order_id
+            leg["reference"] = declared.reference_price
+            leg["position_id"] = position_id
+            self._apply_exit(leg)
+            self._prints[client_order_id] = leg
+            if leg["quantity"] >= leg["target"]:
+                self._retire(client_order_id, leg)
+            return
+
+        if position_id in self._open:
+            raise UnexpectedFillRoleError(
+                f"entry {client_order_id} filled into position {position_id}, which is already open"
+            )
+        self._entries_today += 1
+        self.entry_fills += 1
+        record = TradeRecord(
+            side="long" if event.order_side == OrderSide.BUY else "short",
+            session=self._session,
+            entry_ts=event.ts_event,
+            entry_px=price,
+            entry_reference_px=declared.reference_price,
+            entry_order_type=str(event.order_type),
+            entry_client_order_id=client_order_id,
+            entry_position_id=position_id,
+            entry_liquidity=str(event.liquidity_side),
+            entry_quantity=quantity,
+            entry_commission=commission,
+        )
+        self._open[position_id] = record
+        self._pending_breach.append(record)
+        leg = self._leg(client_order_id, OrderRole.ENTRY, record, event, price)
+        self._prints[client_order_id] = leg
+        if leg["quantity"] >= leg["target"]:
+            self._retire(client_order_id, leg)
 
     def on_stop(self) -> None:
         for position in self.cache.positions_open(instrument_id=self.instrument_id):
-            self._exit_references[str(position.id)] = float(position.avg_px_open)
-            self.close_position(position)
+            self._close_position(position, self._last_close, self._last_bar_ts)

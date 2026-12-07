@@ -28,6 +28,7 @@ from nautilus_trader.model.identifiers import ClientOrderId, InstrumentId
 from nautilus_trader.model.objects import Price, Quantity
 from nautilus_trader.trading.strategy import Strategy
 
+from nautilus.fills import FillContract, OrderRole, UnexpectedFillRoleError
 from nautilus.rule import LOOKBACK, MAX_ENTRIES_PER_DAY
 
 
@@ -91,6 +92,7 @@ class OkxBreakout(Strategy):
         self._session = ""
         self._entries_today = 0
         self._levels: dict[OrderSide, float] = {}
+        self._fills = FillContract()
         self._entry_orders: dict[str, dict] = {}
         self._exit_orders: dict[str, str] = {}
         self._stop_order_id: str | None = None
@@ -121,6 +123,10 @@ class OkxBreakout(Strategy):
             "liquidations": 0,
             "forced_exits": 0,
             "bars_without_level": 0,
+            # a later print of an order whose leg was already recorded; the role is known, the
+            # print is not part of the recorded leg
+            "entry_prints_after_record": 0,
+            "exit_prints_after_record": 0,
         }
 
     # -- wiring -----------------------------------------------------------------------
@@ -300,6 +306,7 @@ class OkxBreakout(Strategy):
                     expire_time=expire,
                 )
             client_order_id = str(order.client_order_id)
+            self._fills.declare(client_order_id, OrderRole.ENTRY, level, bar_ts)
             self._entry_orders[client_order_id] = {
                 "side": side,
                 "level": level,
@@ -337,13 +344,18 @@ class OkxBreakout(Strategy):
                     self.fill_model.release_order(self._stop_order_id)
             self._stop_order_id = None
         for position in self.cache.positions_open(instrument_id=self.instrument_id):
+            side = OrderSide.SELL if position.is_long else OrderSide.BUY
             order = self.order_factory.market(
                 instrument_id=self.instrument_id,
-                order_side=OrderSide.SELL if position.is_long else OrderSide.BUY,
+                order_side=side,
                 quantity=position.quantity,
                 reduce_only=True,
             )
-            self._exit_orders[str(order.client_order_id)] = reason
+            client_order_id = str(order.client_order_id)
+            # the quote this market order is expected to hit; the book walk moves the fill from here
+            reference = self._last_bid if side == OrderSide.SELL else self._last_ask
+            self._fills.declare(client_order_id, OrderRole.EXIT, reference, self._bar_ts)
+            self._exit_orders[client_order_id] = reason
             self._pending_exit = True
             if reason == "liquidation":
                 self.diagnostics["liquidations"] += 1
@@ -365,6 +377,7 @@ class OkxBreakout(Strategy):
     # -- order events -----------------------------------------------------------------
     def on_order_filled(self, event) -> None:
         client_order_id = str(event.client_order_id)
+        declared = self._fills.declared(client_order_id)
         self._release(event)
         price = float(event.last_px)
         quantity = float(event.last_qty)
@@ -374,20 +387,23 @@ class OkxBreakout(Strategy):
             LiquiditySide.TAKER: "TAKER",
         }.get(event.liquidity_side, "UNKNOWN")
 
-        partial = self._entry_fills.get(client_order_id)
-        if partial is not None:
-            # a large order walks the book, so the record has to accumulate every print
-            partial["quantity"] += quantity
-            partial["notional"] += price * quantity
-            partial["commission"] += commission
-            self._open.entry_qty = partial["quantity"]
-            self._open.entry_px = partial["notional"] / partial["quantity"]
-            self._open.entry_commission = partial["commission"]
-            self._finalise_entry(client_order_id)
-            return
+        if declared.role is OrderRole.ENTRY:
+            partial = self._entry_fills.get(client_order_id)
+            if partial is not None:
+                # a large order walks the book, so the record has to accumulate every print
+                partial["quantity"] += quantity
+                partial["notional"] += price * quantity
+                partial["commission"] += commission
+                self._open.entry_qty = partial["quantity"]
+                self._open.entry_px = partial["notional"] / partial["quantity"]
+                self._open.entry_commission = partial["commission"]
+                self._finalise_entry(client_order_id)
+                return
 
-        entry = self._entry_orders.get(client_order_id)
-        if entry is not None:
+            entry = self._entry_orders.get(client_order_id)
+            if entry is None:
+                self.diagnostics["entry_prints_after_record"] += 1
+                return
             self._cancel_entries()
             self._entries_today += 1
             self.diagnostics["entry_fills"] += 1
@@ -418,9 +434,13 @@ class OkxBreakout(Strategy):
             self._finalise_entry(client_order_id)
             return
 
-        reason = self._exit_orders.pop(client_order_id, None)
-        if reason is None or self._open is None:
+        reason = self._exit_orders.get(client_order_id)
+        if reason is None:
+            self.diagnostics["exit_prints_after_record"] += 1
             return
+        if self._open is None:
+            raise UnexpectedFillRoleError(f"exit {client_order_id} filled with no open trade to close")
+        self._exit_orders.pop(client_order_id)
         if reason == "stop_loss":
             self.diagnostics["stops_triggered"] += 1
         record = self._open
@@ -470,8 +490,10 @@ class OkxBreakout(Strategy):
             expire_time=self._expire(self._bar_of(self._open.entry_ts)),
             reduce_only=True,
         )
-        self._exit_orders[str(stop_order.client_order_id)] = "stop_loss"
-        self._stop_order_id = str(stop_order.client_order_id)
+        stop_id = str(stop_order.client_order_id)
+        self._fills.declare(stop_id, OrderRole.EXIT, self._open.stop_level, self._bar_of(self._open.entry_ts))
+        self._exit_orders[stop_id] = "stop_loss"
+        self._stop_order_id = stop_id
         self.submit_order(stop_order)
 
     def _release(self, event) -> None:
