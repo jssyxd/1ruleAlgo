@@ -18,7 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 from nautilus_trader.backtest.engine import BacktestEngine
-from nautilus_trader.backtest.models.fee import FixedFeeModel
+from nautilus_trader.backtest.models.fee import FeeModel, FixedFeeModel
 from nautilus_trader.backtest.models.fill import OneTickSlippageFillModel
 from nautilus_trader.model.currencies import USD
 from nautilus_trader.model.enums import AccountType, OmsType
@@ -26,13 +26,31 @@ from nautilus_trader.model.objects import Money
 
 from nautilus.one_bar_breakout import OneBarBreakout, OneBarBreakoutConfig
 from nautilus.prepare import prepare
-from nautilus.rule import DAY_BOUNDARY_TZ, DEFAULT_EXIT_MODE, EXIT_MODES, RuleParams, day_boundary_hour_for
+from nautilus.rule import DEFAULT_EXIT_MODE, EXIT_MODES, RuleParams
 from nautilus.series import SERIES, SeriesSpec
 
 STARTING_BALANCE = 10_000_000
 
 logging.getLogger("nautilus_trader").setLevel(logging.WARNING)
 logging.getLogger().setLevel(logging.WARNING)
+
+
+class ZeroFeeModel(FeeModel):
+    """Charge nothing, for a series whose declared `round_turn_cost` is zero.
+
+    `FixedFeeModel` refuses a commission that is not positive, so a free series cannot use it.
+    The engine calls this model exactly as it calls any other fee model.
+    """
+
+    def get_commission(self, order, fill_qty, fill_px, instrument):
+        return Money(0.0, instrument.quote_currency)
+
+
+def fee_model_for(spec: SeriesSpec) -> FeeModel:
+    """The venue fee model a series' declared round-turn cost asks for."""
+    if spec.round_turn_cost == 0.0:
+        return ZeroFeeModel()
+    return FixedFeeModel(commission=Money(spec.round_turn_cost / 2, USD))
 
 
 def metrics(trades, frame: pd.DataFrame, spec: SeriesSpec, extra: dict) -> dict:
@@ -178,11 +196,11 @@ def run_series(key: str, params: RuleParams | None = None, slippage_ticks: int =
     prepared = prepare(SERIES[key])
     spec = prepared.spec
     frame = prepared.frame
-    # The day boundary follows the instrument kind, so it is not a caller choice.
+    # The day boundary is declared per series, so it is not a caller choice.
     params = replace(
         params or RuleParams(),
-        day_boundary_tz=DAY_BOUNDARY_TZ,
-        day_boundary_hour=day_boundary_hour_for(spec.instrument_kind),
+        day_boundary_tz=spec.day_boundary_tz,
+        day_boundary_hour=spec.day_boundary_hour,
     )
 
     engine = BacktestEngine()
@@ -192,7 +210,7 @@ def run_series(key: str, params: RuleParams | None = None, slippage_ticks: int =
         oms_type=OmsType.HEDGING,
         account_type=AccountType.MARGIN,
         starting_balances=[Money(STARTING_BALANCE, USD)],
-        fee_model=FixedFeeModel(commission=Money(spec.round_turn_cost / 2, USD)),
+        fee_model=fee_model_for(spec),
         fill_model=OneTickSlippageFillModel() if slippage_ticks else None,
         reject_stop_orders=False,
         use_message_queue=True,

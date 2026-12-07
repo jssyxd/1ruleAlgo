@@ -143,6 +143,13 @@ DECLARATIONS: dict[str, GovernDeclaration] = {
     "YM": GovernDeclaration("index_cfd", "CME Globex Equity", "custom:operator_cfd"),
     "QQQ": GovernDeclaration("etf", "NASDAQ", "custom:operator_equity"),
     "SPY": GovernDeclaration("etf", "XNYS", "custom:operator_equity"),
+    # The four Binance perpetuals declare the same crypto class `operator/calibrated_e2e.py`
+    # declares for the lake's crypto_perp family. AlphaKiln has no 24/7 reference calendar, so
+    # the RTH reference is the same placeholder the calibrated operator uses.
+    "BTC": GovernDeclaration("crypto", "CME Globex Equity", "custom:operator_crypto"),
+    "ETH": GovernDeclaration("crypto", "CME Globex Equity", "custom:operator_crypto"),
+    "SOL": GovernDeclaration("crypto", "CME Globex Equity", "custom:operator_crypto"),
+    "BNB": GovernDeclaration("crypto", "CME Globex Equity", "custom:operator_crypto"),
 }
 
 

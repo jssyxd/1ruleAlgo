@@ -19,6 +19,10 @@ DAY_BOUNDARY_TZ = "America/New_York"
 # Futures roll the trading day at the Globex settlement hour; equities roll at local midnight.
 FUTURES_DAY_BOUNDARY_HOUR = 17
 EQUITY_DAY_BOUNDARY_HOUR = 0
+# A 24/7 market has no exchange session to roll on, so its trading day is the UTC calendar day,
+# which is also where the venue's own daily candle and funding settlement sit.
+UTC_DAY_BOUNDARY_TZ = "UTC"
+UTC_DAY_BOUNDARY_HOUR = 0
 DEFAULT_EXIT_MODE = "entry_bar_close"
 EXIT_MODES = ("entry_bar_close", "next_bar_close")
 
