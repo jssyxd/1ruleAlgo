@@ -1,0 +1,459 @@
+[
+  {
+    "component": "session_filter",
+    "config": "session_all",
+    "exit_mode": "next_bar_open",
+    "evaluable_series": 3,
+    "median_in_sample_delta": -1.1810215181637056,
+    "median_out_of_sample_delta": -1.289518220999097,
+    "ci_low": -1.893688527085382,
+    "agreeing": 1,
+    "agreeing_needed": 2,
+    "median_trades_ratio": 1.5602027883396705,
+    "per_series_out_of_sample_delta": {
+      "EMD": 1.3764985873954019,
+      "QQQ": -1.980413941177452,
+      "SPY": -1.289518220999097
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta -1.290 is not above zero",
+      "R2 bootstrapped 5th percentile -1.894 is not above zero",
+      "R3 only 1 of 3 series improve, 2 needed"
+    ],
+    "reason": "R1 median out-of-sample delta -1.290 is not above zero; R2 bootstrapped 5th percentile -1.894 is not above zero; R3 only 1 of 3 series improve, 2 needed"
+  },
+  {
+    "component": "stop_fixed_dollars",
+    "config": "stop_fixed",
+    "exit_mode": "next_bar_open",
+    "evaluable_series": 5,
+    "median_in_sample_delta": 0.0,
+    "median_out_of_sample_delta": 0.0,
+    "ci_low": 0.0,
+    "agreeing": 0,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 1.0,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.0,
+      "EMD": 0.0,
+      "YM": -2.975140636212978,
+      "QQQ": 0.0,
+      "SPY": 0.0
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta 0.000 is not above zero",
+      "R2 bootstrapped 5th percentile 0.000 is not above zero",
+      "R3 only 0 of 5 series improve, 3 needed",
+      "R4 the in-sample delta is exactly zero, so there is no increment to survive"
+    ],
+    "reason": "R1 median out-of-sample delta 0.000 is not above zero; R2 bootstrapped 5th percentile 0.000 is not above zero; R3 only 0 of 5 series improve, 3 needed; R4 the in-sample delta is exactly zero, so there is no increment to survive"
+  },
+  {
+    "component": "stop_atr",
+    "config": "stop_atr",
+    "exit_mode": "next_bar_open",
+    "evaluable_series": 5,
+    "median_in_sample_delta": -1.36617175221567,
+    "median_out_of_sample_delta": -1.5617470221769016,
+    "ci_low": -1.639785543336931,
+    "agreeing": 0,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 1.0,
+    "per_series_out_of_sample_delta": {
+      "ES": -4.770612267124864,
+      "EMD": -1.5617470221769016,
+      "YM": -4.909197726633979,
+      "QQQ": -0.5765490284206027,
+      "SPY": -1.175965670868341
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta -1.562 is not above zero",
+      "R2 bootstrapped 5th percentile -1.640 is not above zero",
+      "R3 only 0 of 5 series improve, 3 needed"
+    ],
+    "reason": "R1 median out-of-sample delta -1.562 is not above zero; R2 bootstrapped 5th percentile -1.640 is not above zero; R3 only 0 of 5 series improve, 3 needed"
+  },
+  {
+    "component": "timing",
+    "config": "timing",
+    "exit_mode": "next_bar_open",
+    "evaluable_series": 5,
+    "median_in_sample_delta": -1.419873108929906,
+    "median_out_of_sample_delta": -0.2632859258051715,
+    "ci_low": -0.5642789617261041,
+    "agreeing": 0,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.5386565272496832,
+    "per_series_out_of_sample_delta": {
+      "ES": -0.5183822065449685,
+      "EMD": -0.14185792608282932,
+      "YM": -0.18190241547961844,
+      "QQQ": -0.31115770710809804,
+      "SPY": -0.2632859258051715
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta -0.263 is not above zero",
+      "R2 bootstrapped 5th percentile -0.564 is not above zero",
+      "R3 only 0 of 5 series improve, 3 needed",
+      "R4 out-of-sample -0.263 is under half the in-sample -1.420"
+    ],
+    "reason": "R1 median out-of-sample delta -0.263 is not above zero; R2 bootstrapped 5th percentile -0.564 is not above zero; R3 only 0 of 5 series improve, 3 needed; R4 out-of-sample -0.263 is under half the in-sample -1.420"
+  },
+  {
+    "component": "vol_quantile_filter",
+    "config": "vol_filter",
+    "exit_mode": "next_bar_open",
+    "evaluable_series": 5,
+    "median_in_sample_delta": -0.18017070525698042,
+    "median_out_of_sample_delta": 0.3353291492933818,
+    "ci_low": -0.20182796379735368,
+    "agreeing": 4,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.6068027210884354,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.3353291492933818,
+      "EMD": 0.5806865225559446,
+      "YM": 0.5055240653870342,
+      "QQQ": 0.06431783064085839,
+      "SPY": -0.10712279040889466
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R2 bootstrapped 5th percentile -0.202 is not above zero",
+      "R4 in-sample -0.180 and out-of-sample 0.335 disagree in sign"
+    ],
+    "reason": "R2 bootstrapped 5th percentile -0.202 is not above zero; R4 in-sample -0.180 and out-of-sample 0.335 disagree in sign"
+  },
+  {
+    "component": "volume_quantile_filter",
+    "config": "volume_filter",
+    "exit_mode": "next_bar_open",
+    "evaluable_series": 3,
+    "median_in_sample_delta": -0.35482388045180674,
+    "median_out_of_sample_delta": 0.043535981315448447,
+    "ci_low": -0.199954240894524,
+    "agreeing": 2,
+    "agreeing_needed": 2,
+    "median_trades_ratio": 0.8454545454545455,
+    "per_series_out_of_sample_delta": {
+      "EMD": 0.5371762897987982,
+      "QQQ": -0.096743448079457,
+      "SPY": 0.043535981315448447
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R2 bootstrapped 5th percentile -0.200 is not above zero",
+      "R4 in-sample -0.355 and out-of-sample 0.044 disagree in sign"
+    ],
+    "reason": "R2 bootstrapped 5th percentile -0.200 is not above zero; R4 in-sample -0.355 and out-of-sample 0.044 disagree in sign"
+  },
+  {
+    "component": "trend_filter",
+    "config": "trend_filter",
+    "exit_mode": "next_bar_open",
+    "evaluable_series": 5,
+    "median_in_sample_delta": -0.10515397797487658,
+    "median_out_of_sample_delta": 0.2962935096219279,
+    "ci_low": -0.08842441639827378,
+    "agreeing": 3,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.8795944233206591,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.6495895726718997,
+      "EMD": 0.8890354654416567,
+      "YM": -0.0012488437878760694,
+      "QQQ": -0.016653364419335848,
+      "SPY": 0.2962935096219279
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R2 bootstrapped 5th percentile -0.088 is not above zero",
+      "R4 in-sample -0.105 and out-of-sample 0.296 disagree in sign"
+    ],
+    "reason": "R2 bootstrapped 5th percentile -0.088 is not above zero; R4 in-sample -0.105 and out-of-sample 0.296 disagree in sign"
+  },
+  {
+    "component": "factor_levels",
+    "config": "factor_levels",
+    "exit_mode": "next_bar_open",
+    "evaluable_series": 5,
+    "median_in_sample_delta": 0.0,
+    "median_out_of_sample_delta": 0.0,
+    "ci_low": 0.0,
+    "agreeing": 0,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 1.0,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.0,
+      "EMD": 0.0,
+      "YM": 0.0,
+      "QQQ": 0.0,
+      "SPY": 0.0
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta 0.000 is not above zero",
+      "R2 bootstrapped 5th percentile 0.000 is not above zero",
+      "R3 only 0 of 5 series improve, 3 needed",
+      "R4 the in-sample delta is exactly zero, so there is no increment to survive"
+    ],
+    "reason": "R1 median out-of-sample delta 0.000 is not above zero; R2 bootstrapped 5th percentile 0.000 is not above zero; R3 only 0 of 5 series improve, 3 needed; R4 the in-sample delta is exactly zero, so there is no increment to survive"
+  },
+  {
+    "component": "factor_channel",
+    "config": "factor_channel",
+    "exit_mode": "next_bar_open",
+    "evaluable_series": 5,
+    "median_in_sample_delta": 0.08866660923690528,
+    "median_out_of_sample_delta": 0.04562168683364841,
+    "ci_low": -0.073474273393638,
+    "agreeing": 3,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.9877551020408163,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.04562168683364841,
+      "EMD": -0.031223435191675364,
+      "YM": 0.22799796904971034,
+      "QQQ": -0.014515985362964057,
+      "SPY": 0.13755399893483422
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R2 bootstrapped 5th percentile -0.073 is not above zero"
+    ],
+    "reason": "R2 bootstrapped 5th percentile -0.073 is not above zero"
+  },
+  {
+    "component": "session_filter",
+    "config": "session_all",
+    "exit_mode": "entry_bar_close",
+    "evaluable_series": 3,
+    "median_in_sample_delta": 0.361369631166399,
+    "median_out_of_sample_delta": -0.4568572926623094,
+    "ci_low": -1.2117537217609073,
+    "agreeing": 1,
+    "agreeing_needed": 2,
+    "median_trades_ratio": 1.5602027883396705,
+    "per_series_out_of_sample_delta": {
+      "EMD": 0.9176265355417217,
+      "QQQ": -1.261562195538521,
+      "SPY": -0.4568572926623094
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta -0.457 is not above zero",
+      "R2 bootstrapped 5th percentile -1.212 is not above zero",
+      "R3 only 1 of 3 series improve, 2 needed",
+      "R4 in-sample 0.361 and out-of-sample -0.457 disagree in sign"
+    ],
+    "reason": "R1 median out-of-sample delta -0.457 is not above zero; R2 bootstrapped 5th percentile -1.212 is not above zero; R3 only 1 of 3 series improve, 2 needed; R4 in-sample 0.361 and out-of-sample -0.457 disagree in sign"
+  },
+  {
+    "component": "stop_fixed_dollars",
+    "config": "stop_fixed",
+    "exit_mode": "entry_bar_close",
+    "evaluable_series": 5,
+    "median_in_sample_delta": 0.0,
+    "median_out_of_sample_delta": 0.0,
+    "ci_low": 0.0,
+    "agreeing": 0,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 1.0,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.0,
+      "EMD": 0.0,
+      "YM": -2.9527211036010437,
+      "QQQ": 0.0,
+      "SPY": 0.0
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta 0.000 is not above zero",
+      "R2 bootstrapped 5th percentile 0.000 is not above zero",
+      "R3 only 0 of 5 series improve, 3 needed",
+      "R4 the in-sample delta is exactly zero, so there is no increment to survive"
+    ],
+    "reason": "R1 median out-of-sample delta 0.000 is not above zero; R2 bootstrapped 5th percentile 0.000 is not above zero; R3 only 0 of 5 series improve, 3 needed; R4 the in-sample delta is exactly zero, so there is no increment to survive"
+  },
+  {
+    "component": "stop_atr",
+    "config": "stop_atr",
+    "exit_mode": "entry_bar_close",
+    "evaluable_series": 5,
+    "median_in_sample_delta": -1.3519726858985515,
+    "median_out_of_sample_delta": -1.794053401233171,
+    "ci_low": -1.8019541738372231,
+    "agreeing": 0,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 1.0,
+    "per_series_out_of_sample_delta": {
+      "ES": -4.7686402284265395,
+      "EMD": -1.794053401233171,
+      "YM": -4.8846493077758195,
+      "QQQ": -0.5852712559929734,
+      "SPY": -1.381826786162387
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta -1.794 is not above zero",
+      "R2 bootstrapped 5th percentile -1.802 is not above zero",
+      "R3 only 0 of 5 series improve, 3 needed"
+    ],
+    "reason": "R1 median out-of-sample delta -1.794 is not above zero; R2 bootstrapped 5th percentile -1.802 is not above zero; R3 only 0 of 5 series improve, 3 needed"
+  },
+  {
+    "component": "timing",
+    "config": "timing",
+    "exit_mode": "entry_bar_close",
+    "evaluable_series": 5,
+    "median_in_sample_delta": -0.6204878715487806,
+    "median_out_of_sample_delta": -0.08712412435303572,
+    "ci_low": -0.47636062626456993,
+    "agreeing": 1,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.5386565272496832,
+    "per_series_out_of_sample_delta": {
+      "ES": -0.512147918753119,
+      "EMD": -0.6111752910066579,
+      "YM": -0.08712412435303572,
+      "QQQ": -0.023737276573767507,
+      "SPY": 0.15442537017919433
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta -0.087 is not above zero",
+      "R2 bootstrapped 5th percentile -0.476 is not above zero",
+      "R3 only 1 of 5 series improve, 3 needed",
+      "R4 out-of-sample -0.087 is under half the in-sample -0.620"
+    ],
+    "reason": "R1 median out-of-sample delta -0.087 is not above zero; R2 bootstrapped 5th percentile -0.476 is not above zero; R3 only 1 of 5 series improve, 3 needed; R4 out-of-sample -0.087 is under half the in-sample -0.620"
+  },
+  {
+    "component": "vol_quantile_filter",
+    "config": "vol_filter",
+    "exit_mode": "entry_bar_close",
+    "evaluable_series": 5,
+    "median_in_sample_delta": -0.07514234430647515,
+    "median_out_of_sample_delta": 0.314230851913301,
+    "ci_low": -0.05915102828785093,
+    "agreeing": 5,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.6068027210884354,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.3090720942854597,
+      "EMD": 0.5118583379986927,
+      "YM": 0.5519468688296316,
+      "QQQ": 0.29056367077227946,
+      "SPY": 0.314230851913301
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R2 bootstrapped 5th percentile -0.059 is not above zero",
+      "R4 in-sample -0.075 and out-of-sample 0.314 disagree in sign"
+    ],
+    "reason": "R2 bootstrapped 5th percentile -0.059 is not above zero; R4 in-sample -0.075 and out-of-sample 0.314 disagree in sign"
+  },
+  {
+    "component": "volume_quantile_filter",
+    "config": "volume_filter",
+    "exit_mode": "entry_bar_close",
+    "evaluable_series": 3,
+    "median_in_sample_delta": -0.287750658726205,
+    "median_out_of_sample_delta": 0.021743248103928692,
+    "ci_low": -0.15702561451239086,
+    "agreeing": 2,
+    "agreeing_needed": 2,
+    "median_trades_ratio": 0.8454545454545455,
+    "per_series_out_of_sample_delta": {
+      "EMD": -0.08046716134646431,
+      "QQQ": 0.13322095248007698,
+      "SPY": 0.021743248103928692
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R2 bootstrapped 5th percentile -0.157 is not above zero",
+      "R4 in-sample -0.288 and out-of-sample 0.022 disagree in sign"
+    ],
+    "reason": "R2 bootstrapped 5th percentile -0.157 is not above zero; R4 in-sample -0.288 and out-of-sample 0.022 disagree in sign"
+  },
+  {
+    "component": "trend_filter",
+    "config": "trend_filter",
+    "exit_mode": "entry_bar_close",
+    "evaluable_series": 5,
+    "median_in_sample_delta": -0.11289048354137399,
+    "median_out_of_sample_delta": 0.11596647287825917,
+    "ci_low": -0.10044816345884638,
+    "agreeing": 4,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.8795944233206591,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.6430302504109092,
+      "EMD": -0.036271004448566846,
+      "YM": 0.02663978213103873,
+      "QQQ": 0.11596647287825917,
+      "SPY": 0.6523571769984953
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R2 bootstrapped 5th percentile -0.100 is not above zero",
+      "R4 in-sample -0.113 and out-of-sample 0.116 disagree in sign"
+    ],
+    "reason": "R2 bootstrapped 5th percentile -0.100 is not above zero; R4 in-sample -0.113 and out-of-sample 0.116 disagree in sign"
+  },
+  {
+    "component": "factor_levels",
+    "config": "factor_levels",
+    "exit_mode": "entry_bar_close",
+    "evaluable_series": 5,
+    "median_in_sample_delta": 0.0,
+    "median_out_of_sample_delta": 0.0,
+    "ci_low": 0.0,
+    "agreeing": 0,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 1.0,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.0,
+      "EMD": 0.0,
+      "YM": 0.0,
+      "QQQ": 0.0,
+      "SPY": 0.0
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R1 median out-of-sample delta 0.000 is not above zero",
+      "R2 bootstrapped 5th percentile 0.000 is not above zero",
+      "R3 only 0 of 5 series improve, 3 needed",
+      "R4 the in-sample delta is exactly zero, so there is no increment to survive"
+    ],
+    "reason": "R1 median out-of-sample delta 0.000 is not above zero; R2 bootstrapped 5th percentile 0.000 is not above zero; R3 only 0 of 5 series improve, 3 needed; R4 the in-sample delta is exactly zero, so there is no increment to survive"
+  },
+  {
+    "component": "factor_channel",
+    "config": "factor_channel",
+    "exit_mode": "entry_bar_close",
+    "evaluable_series": 5,
+    "median_in_sample_delta": 0.06107837969242169,
+    "median_out_of_sample_delta": 0.036560683032920524,
+    "ci_low": -0.10662249813015659,
+    "agreeing": 3,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.9877551020408163,
+    "per_series_out_of_sample_delta": {
+      "ES": 0.04268755296552891,
+      "EMD": -0.03612104443284586,
+      "YM": 0.22307033446010097,
+      "QQQ": -0.04701373642388465,
+      "SPY": 0.036560683032920524
+    },
+    "verdict": "REJECT",
+    "failed": [
+      "R2 bootstrapped 5th percentile -0.107 is not above zero"
+    ],
+    "reason": "R2 bootstrapped 5th percentile -0.107 is not above zero"
+  }
+]
