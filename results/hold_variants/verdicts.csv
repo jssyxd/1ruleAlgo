@@ -1,0 +1,3 @@
+variant,hold_bars,decision_period,decision_metric,median_out_of_sample_delta,median_in_sample_delta,ci_low,agreeing,agreeing_needed,median_trades_ratio,verdict,reason
+hold_2,2,out_of_sample,total,0.03180000000105565,-4.349599999999782,-62.20505999999858,3,3,0.9252217997465145,DOES_NOT_RAISE_GROSS_PROFIT,D2 bootstrapped 5th percentile -62 is not above zero
+hold_3,3,out_of_sample,total,2.0568000000008624,61.44409999999982,-76.14749499999989,4,3,0.8795944233206591,DOES_NOT_RAISE_GROSS_PROFIT,D2 bootstrapped 5th percentile -76 is not above zero

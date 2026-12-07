@@ -1,0 +1,50 @@
+[
+  {
+    "variant": "hold_2",
+    "hold_bars": 2,
+    "decision_period": "out_of_sample",
+    "decision_metric": "total",
+    "median_out_of_sample_delta": 0.03180000000105565,
+    "median_in_sample_delta": -4.349599999999782,
+    "ci_low": -62.20505999999858,
+    "agreeing": 3,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.9252217997465145,
+    "per_series_out_of_sample_delta": {
+      "ES": -679.5999999999958,
+      "EMD": 9.320799999999792,
+      "YM": 2241.499999999869,
+      "QQQ": 0.03180000000105565,
+      "SPY": -1.2945999999993205
+    },
+    "verdict": "DOES_NOT_RAISE_GROSS_PROFIT",
+    "failed": [
+      "D2 bootstrapped 5th percentile -62 is not above zero"
+    ],
+    "reason": "D2 bootstrapped 5th percentile -62 is not above zero"
+  },
+  {
+    "variant": "hold_3",
+    "hold_bars": 3,
+    "decision_period": "out_of_sample",
+    "decision_metric": "total",
+    "median_out_of_sample_delta": 2.0568000000008624,
+    "median_in_sample_delta": 61.44409999999982,
+    "ci_low": -76.14749499999989,
+    "agreeing": 4,
+    "agreeing_needed": 3,
+    "median_trades_ratio": 0.8795944233206591,
+    "per_series_out_of_sample_delta": {
+      "ES": 921.4499999999771,
+      "EMD": 1.600499999998874,
+      "YM": 15621.700000000274,
+      "QQQ": 2.0568000000008624,
+      "SPY": -32.26659999999947
+    },
+    "verdict": "DOES_NOT_RAISE_GROSS_PROFIT",
+    "failed": [
+      "D2 bootstrapped 5th percentile -76 is not above zero"
+    ],
+    "reason": "D2 bootstrapped 5th percentile -76 is not above zero"
+  }
+]

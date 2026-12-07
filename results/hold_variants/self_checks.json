@@ -1,0 +1,97 @@
+{
+  "ES": {
+    "hold_1_matches_spec": true,
+    "bars": 90448,
+    "hold_1": {
+      "trades": 3633,
+      "entries_from_signal_bars": 13125,
+      "max_entries_per_session": 2
+    },
+    "hold_2": {
+      "trades": 3547,
+      "entries_from_signal_bars": 13125,
+      "max_entries_per_session": 2
+    },
+    "hold_3": {
+      "trades": 3483,
+      "entries_from_signal_bars": 13125,
+      "max_entries_per_session": 2
+    }
+  },
+  "EMD": {
+    "hold_1_matches_spec": true,
+    "bars": 19538,
+    "hold_1": {
+      "trades": 1570,
+      "entries_from_signal_bars": 3006,
+      "max_entries_per_session": 2
+    },
+    "hold_2": {
+      "trades": 1421,
+      "entries_from_signal_bars": 3006,
+      "max_entries_per_session": 2
+    },
+    "hold_3": {
+      "trades": 1336,
+      "entries_from_signal_bars": 3006,
+      "max_entries_per_session": 2
+    }
+  },
+  "YM": {
+    "hold_1_matches_spec": true,
+    "bars": 90530,
+    "hold_1": {
+      "trades": 3614,
+      "entries_from_signal_bars": 12146,
+      "max_entries_per_session": 2
+    },
+    "hold_2": {
+      "trades": 3519,
+      "entries_from_signal_bars": 12146,
+      "max_entries_per_session": 2
+    },
+    "hold_3": {
+      "trades": 3447,
+      "entries_from_signal_bars": 12146,
+      "max_entries_per_session": 2
+    }
+  },
+  "QQQ": {
+    "hold_1_matches_spec": true,
+    "bars": 19578,
+    "hold_1": {
+      "trades": 1646,
+      "entries_from_signal_bars": 3501,
+      "max_entries_per_session": 2
+    },
+    "hold_2": {
+      "trades": 1507,
+      "entries_from_signal_bars": 3501,
+      "max_entries_per_session": 2
+    },
+    "hold_3": {
+      "trades": 1414,
+      "entries_from_signal_bars": 3501,
+      "max_entries_per_session": 2
+    }
+  },
+  "SPY": {
+    "hold_1_matches_spec": true,
+    "bars": 19578,
+    "hold_1": {
+      "trades": 1653,
+      "entries_from_signal_bars": 3499,
+      "max_entries_per_session": 2
+    },
+    "hold_2": {
+      "trades": 1526,
+      "entries_from_signal_bars": 3499,
+      "max_entries_per_session": 2
+    },
+    "hold_3": {
+      "trades": 1435,
+      "entries_from_signal_bars": 3499,
+      "max_entries_per_session": 2
+    }
+  }
+}
