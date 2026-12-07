@@ -157,17 +157,19 @@ def require_supported_slippage(slippage_ticks: int) -> None:
     `OneTickSlippageFillModel` replaces the venue book with unlimited volume one tick beyond the
     current best quote, and that synthetic book is the only one the engine prices a market fill
     from. A triggered stop therefore fills at the current best quote plus a tick instead of at its
-    trigger price, which is the reference the strategy declared for it: measured 101 ticks away on
-    the synthetic check series and 6401 ticks away on EMD. The fill contract has to reject that, so
-    the option is refused up front rather than after a full backtest.
+    trigger price, which is the reference the strategy declared for it: measured 1,000,001 ticks
+    away on the synthetic check series at the EMD spec's `0.000001` increment, 101 ticks at a
+    `0.01` increment, and 640,100 ticks away on EMD's committed slippage table. The fill contract
+    has to reject that, so the option is refused up front rather than after a full backtest.
     """
     if slippage_ticks:
         raise ValueError(
             f"--slippage-ticks {slippage_ticks} cannot be run on this data: "
             "OneTickSlippageFillModel prices a triggered stop from its own synthetic book, one tick "
             "beyond the current best quote, instead of from the stop trigger, so entry fills land far "
-            "outside the one tick the fill contract allows (measured 101 ticks on the synthetic check "
-            "series and 6401 ticks on EMD). Run with --slippage-ticks 0; see nautilus/README.md."
+            "outside the one tick the fill contract allows (measured 1,000,001 ticks on the synthetic "
+            "check series at the EMD increment and 640,100 ticks on EMD). Run with --slippage-ticks 0; "
+            "see nautilus/README.md."
         )
 
 
