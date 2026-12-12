@@ -1,0 +1,36 @@
+{
+ "symbol": "YM=F",
+ "budget_dollars": 1000.0,
+ "params": {
+  "label": "sized_no_stop",
+  "lookback": 50,
+  "max_entries_per_day": 2,
+  "stop_mode": "none",
+  "cost_per_trade": 0.0,
+  "cost_bps": 0.0,
+  "budget_dollars": 1000.0,
+  "max_contracts": 8,
+  "atr_period": 14
+ },
+ "result": {
+  "trades": 94,
+  "flat_net": 470.0,
+  "sized_net": 790.0,
+  "flat_avg": 5.0,
+  "sized_avg": 8.4,
+  "sized_sharpe_per_trade": 0.0116,
+  "sized_max_drawdown": -7685.0,
+  "contracts_total": 206,
+  "above_one_contract": 63
+ },
+ "lookahead_changed": 0,
+ "lookahead_common": 43,
+ "assumptions": [
+  "The 50-bar window uses completed bars only, so bar t never sees its own high or low.",
+  "A stop order fills at the level, or at the bar open when the open is already beyond it.",
+  "When one bar reaches both the long and the short level, the level closer to the bar open fills first.",
+  "The fixed stop can only bind inside the entry bar, because the next bar exits at market open.",
+  "A trading day resets at day_boundary_utc_hour, which stands in for the undefined session boundary.",
+  "One contract per trade, no compounding, no position sizing."
+ ]
+}
