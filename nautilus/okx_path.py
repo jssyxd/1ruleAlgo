@@ -17,6 +17,7 @@ bar.
 from __future__ import annotations
 
 import math
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -27,7 +28,10 @@ from nautilus_trader.model.objects import Price, Quantity
 
 from nautilus.okx_specs import BAR_NS, OkxSpecs
 
-LAKE_ROOT = Path("/home/da/桌面/datalake/03_governed_lake/v2_parquet_lake")
+LAKE_ROOT = (
+    Path(os.environ.get("ONE_BAR_LAKE_ROOT", Path(__file__).resolve().parents[3] / "data" / "datalake"))
+    / "03_governed_lake/v2_parquet_lake"
+)
 QQQUSDT_LAKE = LAKE_ROOT / "crypto/perp_proxy/binance_futures_QQQUSDT/30m"
 
 

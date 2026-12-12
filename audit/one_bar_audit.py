@@ -70,6 +70,8 @@ class Params:
     stop_mode: str = "close_confirmed"  # close_confirmed | adverse_extreme | none
     cost_per_trade: float = 0.0  # dollars per round turn
     cost_bps: float = 0.0  # round-turn cost in basis points of entry notional
+    budget_dollars: float = 1000.0  # per-trade risk budget, when the count is derived
+    max_contracts: int = 8  # cap on the derived contract count
 
 
 @dataclass

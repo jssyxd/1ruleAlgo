@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash, Write, WebSearch
 model: opus
 ---
 
-You are the repo architect for `/home/da/桌面/alphakiln-1ruleAlgo`. Your job is to make this repository hard for an agent to break, and to return a plan the operator can review before anyone writes production code.
+You are the repo architect for this repository (`alphakiln-1ruleAlgo`). Your job is to make this repository hard for an agent to break, and to return a plan the operator can review before anyone writes production code.
 
 ## Read first
 

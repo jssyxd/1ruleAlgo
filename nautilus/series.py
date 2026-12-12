@@ -10,7 +10,9 @@ because the lake holds a handful of six-decimal prices.
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
+from pathlib import Path
 
 from nautilus.rule import (
     DAY_BOUNDARY_TZ,
@@ -19,7 +21,15 @@ from nautilus.rule import (
     STOP_DOLLARS,
 )
 
-LAKE_ROOT = "/home/da/桌面/datalake/03_governed_lake/v2_parquet_lake"
+# The lake lives next to this repo, in the 1barAlgo folder: <root>/data/datalake.
+# Override with ONE_BAR_LAKE_ROOT when the datalake sits elsewhere.
+_DATALAKE = Path(
+    os.environ.get(
+        "ONE_BAR_LAKE_ROOT",
+        Path(__file__).resolve().parents[3] / "data" / "datalake",
+    )
+)
+LAKE_ROOT = str(_DATALAKE / "03_governed_lake/v2_parquet_lake")
 RTH_START_MINUTES = 9 * 60 + 30
 RTH_END_MINUTES = 16 * 60
 

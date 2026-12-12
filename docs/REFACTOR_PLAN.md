@@ -220,8 +220,8 @@ AGENTS.md                            "Keep in sync when editing rule semantics"
 ```
 
 Two more copies of the same machine-local path: `nautilus/series.py:16` and
-`nautilus/okx_path.py:30` both hardcode
-`/home/da/桌面/datalake/03_governed_lake/v2_parquet_lake`.
+`nautilus/okx_path.py:30` both resolve
+`../data/datalake/03_governed_lake/v2_parquet_lake`, overridable by `ONE_BAR_LAKE_ROOT`.
 
 And `verify_semantics.py:57` builds a spec with `SERIES["ES"].__class__(...)`, a positional
 construction that breaks the moment `SeriesSpec` gains a field.

@@ -58,7 +58,7 @@
 | 参数 | 默认值 | 备注 |
 | --- | --- | --- |
 | `lookback` | 50 根 | 约 25 小时，接近一日突破 |
-| `max_entries_per_day` | 2 | 实测每活跃日 1.87 至 1.96 笔，上限几乎每天打满 |
+| `max_entries_per_day` | 2 | 实测每活跃日 1.87 至 1.96 笔（加密与期货六个序列：BTC 1.892、ETH 1.883、SOL 1.912、NQ=F 1.870、ES=F 1.913、YM=F 1.958），上限几乎每天打满。Yahoo 60 天窗口的 QQQ 1.656 与 SPY 1.688 低于该区间 |
 | `stop_dollars` | 1000 | 按市场换算点数，见第 4 节 |
 | `stop_mode` | `close_confirmed` | 见 2.3 |
 | `day_boundary_utc_hour` | 期货 22，加密 0 | 见 2.4 |

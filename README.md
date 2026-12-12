@@ -57,7 +57,9 @@ python3 -m nautilus.okx_verify --out results/okx
 python3 -m nautilus.okx_report --out results/okx
 ```
 
-回测数据来自本机 `/home/da/桌面/datalake/03_governed_lake/v2_parquet_lake`，路径写在 `nautilus/series.py`。交叉核对用独立的 pandas 模型逐笔比对引擎成交，五个序列全部一致。
+回测数据来自本仓库同级的 `../data/datalake/03_governed_lake/v2_parquet_lake`，路径写在 `nautilus/series.py`，也可用环境变量 `ONE_BAR_LAKE_ROOT` 覆盖。交叉核对用独立的 pandas 模型逐笔比对引擎成交，五个序列全部一致。注意 `nautilus/crosscheck.py` 只写 `status` 列，不做非零退出：它能报告不匹配，但不会让流水线失败，篡改一笔成交价后它打印 `MISMATCH` 而退出码仍是 0。这是 `AGENTS.md` 里已登记的已知缺口。
+
+已提交的 `results/nautilus_slip1/` 权益产物是过期的：提交 `801f5d1` 把权益 `price_increment` 从 `0.0001` 提到 `0.000001` 时，重新生成了 `results/nautilus/` 与 `results/nautilus_next_bar_close/`，漏掉了 `results/nautilus_slip1/`。该目录的权益 CSV 里 `commission_ticks=200`（旧网格），其余目录都是 `20000`。重跑 slip1 变体后，EMD +$28.59、QQQ +$30.35、SPY +$30.77（约 0.03%），ES 与 YM 逐字节相同。
 
 ## 结论摘要
 

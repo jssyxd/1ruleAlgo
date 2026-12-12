@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -19,7 +20,9 @@ import pandas as pd
 
 from nautilus import venue_specs
 
-LAKE_ROOT = Path("/home/da/桌面/datalake")
+LAKE_ROOT = Path(
+    os.environ.get("ONE_BAR_LAKE_ROOT", Path(__file__).resolve().parents[3] / "data" / "datalake")
+)
 GOVERNED = LAKE_ROOT / "03_governed_lake/v2_parquet_lake"
 RAW_FALLBACKS = {
     "calibration/us_etf/DIA": LAKE_ROOT / "calibration/us_etf/30m/DIA.parquet",

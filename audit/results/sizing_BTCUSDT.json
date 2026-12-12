@@ -1,0 +1,36 @@
+{
+ "symbol": "BTCUSDT",
+ "budget_dollars": 1000.0,
+ "params": {
+  "label": "sized_no_stop",
+  "lookback": 50,
+  "max_entries_per_day": 2,
+  "stop_mode": "none",
+  "cost_per_trade": 0.0,
+  "cost_bps": 0.0,
+  "budget_dollars": 1000.0,
+  "max_contracts": 8,
+  "atr_period": 14
+ },
+ "result": {
+  "trades": 3092,
+  "flat_net": 62401.28,
+  "sized_net": 258452.6,
+  "flat_avg": 20.18,
+  "sized_avg": 83.59,
+  "sized_sharpe_per_trade": 0.0915,
+  "sized_max_drawdown": -14146.88,
+  "contracts_total": 16323,
+  "above_one_contract": 2882
+ },
+ "lookahead_changed": 0,
+ "lookahead_common": 1568,
+ "assumptions": [
+  "The 50-bar window uses completed bars only, so bar t never sees its own high or low.",
+  "A stop order fills at the level, or at the bar open when the open is already beyond it.",
+  "When one bar reaches both the long and the short level, the level closer to the bar open fills first.",
+  "The fixed stop can only bind inside the entry bar, because the next bar exits at market open.",
+  "A trading day resets at day_boundary_utc_hour, which stands in for the undefined session boundary.",
+  "One contract per trade, no compounding, no position sizing."
+ ]
+}

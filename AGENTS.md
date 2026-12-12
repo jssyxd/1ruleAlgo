@@ -162,8 +162,9 @@ Smoke-test a change on a slice before a full run: `python3 -m nautilus.okx_backt
     runs the vendored AlphaKiln harness and `operator/inspect_db.py` (needs `duckdb`).
 - Nothing is pinned: no `pyproject.toml`, lockfile, `Makefile`, linter config or CI at the repo
   root. Dependencies are pandas, numpy, pyarrow and NautilusTrader.
-- The datalake path `/home/da/桌面/datalake/03_governed_lake/v2_parquet_lake` is machine-local
-  and hardcoded in `nautilus/series.py` and `nautilus/okx_path.py`.
+- The datalake path is `../data/datalake/03_governed_lake/v2_parquet_lake`, relative to this
+  repo, with the `ONE_BAR_LAKE_ROOT` environment variable as the override. It is resolved in
+  `nautilus/series.py`, `nautilus/okx_path.py` and `nautilus/calibration.py`.
 - Never commit tokens (`githubToken.md`, `*.token`, `.env`), `audit/cache/`,
   `results/operator/{marketdb,harness}/`, `__pycache__/` or `.pi/`; all are gitignored and must
   stay that way. Rotate any token that appears in a transcript or plaintext file.
