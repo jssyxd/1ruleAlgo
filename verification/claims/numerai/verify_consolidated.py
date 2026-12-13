@@ -3,18 +3,73 @@
 Everything printed here comes from a fresh run of the repo's runners plus the
 counterfactual scripts in this directory. Nothing is copied from a committed
 results file except the byte-identity check at the end.
+
+The results this reads are regenerable and are not committed, so the engine has
+to run first. From the engine root:
+
+    python3 run_backtest.py          # results/summary.json, results/matrix.json
+    python3 optimize_orders.py       # results/optimization.json
+    python3 macro_ablation.py        # results/macro_ablation.json
+    python3 macro_hold.py            # results/macro_hold.json
+    python3 macro_stress.py          # results/macro_stress.json
+    python3 <this script>
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 from pathlib import Path
 
 RESULTS = Path("results")
+REQUIRED = (
+    "summary.json",
+    "matrix.json",
+    "optimization.json",
+    "macro_ablation.json",
+    "macro_hold.json",
+    "macro_stress.json",
+)
+
+# The committed artifacts this compares against live in the archive commit, not
+# in the working tree: the cleanup moved them out of the tree and the archive
+# keeps them reachable.
+REPO_ROOT = Path(__file__).resolve().parents[3]
+ARCHIVE_COMMIT = "072d33c"
+ARCHIVE_PREFIX = "research/numerai-1ruleAlgo/results"
+
+
+def committed_digest(name: str) -> str | None:
+    """The md5 of the artifact as it was committed, or None if it is not there."""
+    out = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(REPO_ROOT),
+            "cat-file",
+            "blob",
+            f"{ARCHIVE_COMMIT}:{ARCHIVE_PREFIX}/{name}",
+        ],
+        capture_output=True,
+    )
+    if out.returncode != 0:
+        return None
+    return hashlib.md5(out.stdout).hexdigest()
+
+
+def file_digest(path: Path) -> str:
+    return hashlib.md5(path.read_bytes()).hexdigest()
 
 
 def main() -> None:
+    missing = [name for name in REQUIRED if not (RESULTS / name).exists()]
+    if missing:
+        raise SystemExit(
+            "missing results: "
+            + ", ".join(missing)
+            + "\nrun the five engine scripts listed in this file's docstring first"
+        )
     summary = json.loads((RESULTS / "summary.json").read_text())
     matrix = json.loads((RESULTS / "matrix.json").read_text())
     optimization = json.loads((RESULTS / "optimization.json").read_text())
@@ -118,7 +173,6 @@ def main() -> None:
 
     print()
     print("== committed artifacts vs the fresh run")
-    committed = Path("/home/da/verify_numerai/committed_results")
     for name in (
         "summary.json",
         "matrix.json",
@@ -129,9 +183,15 @@ def main() -> None:
         "qa_bars.json",
         "roll_ledger.json",
     ):
-        a = subprocess.run(["md5sum", str(committed / name)], capture_output=True, text=True).stdout.split()[0]
-        b = subprocess.run(["md5sum", str(RESULTS / name)], capture_output=True, text=True).stdout.split()[0]
-        print(f"   {name:24s} {'IDENTICAL' if a == b else 'DIFFERS'}")
+        a = committed_digest(name)
+        b = file_digest(RESULTS / name) if (RESULTS / name).exists() else None
+        if a is None:
+            verdict = "NOT IN THE ARCHIVE"
+        elif b is None:
+            verdict = "NOT REGENERATED"
+        else:
+            verdict = "IDENTICAL" if a == b else "DIFFERS"
+        print(f"   {name:24s} {verdict}")
 
 
 if __name__ == "__main__":

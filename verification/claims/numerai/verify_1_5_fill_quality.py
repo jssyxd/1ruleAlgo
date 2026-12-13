@@ -69,12 +69,12 @@ def main() -> None:
         )
         if limit is None:
             continue
-        raw = event.fill.raw_price
+        raw = event.raw_price
         improvement = (limit - raw) if event.side.name == "LONG" else (raw - limit)
         per_rung.setdefault(event.rung, []).append(improvement * NQ.multiplier)
         bar = by_start[event.bar_start]
         if bar.path is not None:
-            open_ = float(bar.path[event.fill.minute][0])
+            open_ = float(bar.path[event.minute][0])
             if abs(raw - open_) <= 1e-9:
                 at_open[event.rung] = at_open.get(event.rung, 0) + 1
 
