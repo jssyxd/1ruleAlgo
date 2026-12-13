@@ -1,0 +1,5 @@
+ES: max_entry_dev_ticks=6258.00 mean_entry_dev_ticks=465.6297 median=274.000 mean_slippage_dollars=23.3315 p95_slip_dollars=75.6625
+EMD: max_entry_dev_ticks=21240001.00 mean_entry_dev_ticks=970361.7341 median=550001.000 mean_slippage_dollars=97.0363 p95_slip_dollars=316.7002
+YM: max_entry_dev_ticks=49201.00 mean_entry_dev_ticks=3604.3882 median=2048.500 mean_slippage_dollars=180.2694 p95_slip_dollars=627.5375
+QQQ: max_entry_dev_ticks=19760001.00 mean_entry_dev_ticks=904203.3483 median=520001.000 mean_slippage_dollars=90.4204 p95_slip_dollars=276.0002
+SPY: max_entry_dev_ticks=16960001.00 mean_entry_dev_ticks=737114.6422 median=420001.000 mean_slippage_dollars=73.7116 p95_slip_dollars=246.0002

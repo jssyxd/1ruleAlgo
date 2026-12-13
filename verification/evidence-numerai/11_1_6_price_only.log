@@ -1,0 +1,4 @@
+shipped                                              trades= 1301 net=$ -412,948.88 avg=$  -317.41 pf=0.24224666275361878 rungs={0: 899, 1: 394, 2: 8} maker=876 taker=1726 violations=0
+1. session patch: every limit fill at its own limit  trades= 1301 net=$ -334,903.36 avg=$  -257.42 pf=0.30150224096281636 rungs={0: 900, 1: 393, 2: 8} maker=2102 taker=500 violations=3411
+2. price only: entry rungs charged at their own limit trades= 1301 net=$ -479,252.61 avg=$  -368.37 pf=0.1923881452547257 rungs={0: 900, 1: 393, 2: 8} maker=870 taker=1732 violations=762
+3. price only: entry rungs 1+ charged at their own limit trades= 1301 net=$ -415,628.30 avg=$  -319.47 pf=0.24022139435351797 rungs={0: 899, 1: 394, 2: 8} maker=876 taker=1726 violations=235

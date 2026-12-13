@@ -1,0 +1,13 @@
+# Secrets
+env-numerai.md
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Backtest data (downloaded vendor files and derived frames)
+data/

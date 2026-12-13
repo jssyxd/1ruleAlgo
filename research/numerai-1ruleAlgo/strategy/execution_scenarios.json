@@ -1,0 +1,311 @@
+{
+  "frozen_on": "2026-12-04",
+  "contract": {
+    "symbol": "NQ",
+    "multiplier": 20.0,
+    "tick": 0.25
+  },
+  "fee_models": {
+    "none": {
+      "maker_rate": 0.0,
+      "taker_rate": 0.0,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "note": "reference only, so the fee effect can be isolated"
+    },
+    "percent_of_notional": {
+      "maker_rate": 0.0002,
+      "taker_rate": 0.0005,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "note": "the requested schedule. On NQ notional of about $400,000 this is about $80 maker and $200 taker per side."
+    },
+    "per_contract_placeholder": {
+      "maker_rate": 0.0,
+      "taker_rate": 0.0,
+      "maker_per_contract": 2.1,
+      "taker_per_contract": 2.1,
+      "note": "an unverified placeholder for a futures commission. Replace it with the operator's real per-side cost before trusting any row that uses it."
+    }
+  },
+  "scenarios": [
+    {
+      "name": "reference_no_fees",
+      "fees": "none",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 0,
+      "maker_slippage_ticks": 0,
+      "note": "the published baseline. A refactor must reproduce it exactly."
+    },
+    {
+      "name": "taker_1tick_pct",
+      "fees": "percent_of_notional",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "all taker, one tick adverse per fill"
+    },
+    {
+      "name": "taker_2tick_pct",
+      "fees": "percent_of_notional",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 2,
+      "maker_slippage_ticks": 0,
+      "note": "all taker, two ticks adverse per fill"
+    },
+    {
+      "name": "taker_1tick_per_contract",
+      "fees": "per_contract_placeholder",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "the same fills with a futures-shaped commission"
+    },
+    {
+      "name": "maker_entry_limit_pct",
+      "fees": "percent_of_notional",
+      "entry": "limit_after_touch",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "limit entry after the level is touched, cancelled at the end of the bar if unfilled"
+    },
+    {
+      "name": "maker_entry_limit_per_contract",
+      "fees": "per_contract_placeholder",
+      "entry": "limit_after_touch",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "the limit entry with a futures-shaped commission"
+    },
+    {
+      "name": "ladder_entry_price_pct",
+      "fees": "percent_of_notional",
+      "entry": "stop_at_level",
+      "exit": "limit_ladder",
+      "exit_reference": "entry_price",
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "exit ladder with the first rung at the entry price"
+    },
+    {
+      "name": "ladder_bar_close_pct",
+      "fees": "percent_of_notional",
+      "entry": "stop_at_level",
+      "exit": "limit_ladder",
+      "exit_reference": "fill_bar_close",
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "exit ladder with the first rung at the fill bar's close"
+    },
+    {
+      "name": "ladder_next_open_pct",
+      "fees": "percent_of_notional",
+      "entry": "stop_at_level",
+      "exit": "limit_ladder",
+      "exit_reference": "successor_open",
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "exit ladder with the first rung at the successor bar's open"
+    },
+    {
+      "name": "ladder_bar_close_per_contract",
+      "fees": "per_contract_placeholder",
+      "entry": "stop_at_level",
+      "exit": "limit_ladder",
+      "exit_reference": "fill_bar_close",
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "the ladder with a futures-shaped commission"
+    },
+    {
+      "name": "hold_full_bar_pct",
+      "fees": "percent_of_notional",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_close",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "hold the whole successor bar and exit at its close, stop live throughout"
+    },
+    {
+      "name": "hold_full_bar_per_contract",
+      "fees": "per_contract_placeholder",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_close",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "the full-bar hold with a futures-shaped commission"
+    },
+    {
+      "name": "taker_2tick_per_contract",
+      "fees": "per_contract_placeholder",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 2,
+      "maker_slippage_ticks": 0,
+      "note": "two ticks adverse per fill with a futures-shaped commission"
+    },
+    {
+      "name": "ladder_entry_price_per_contract",
+      "fees": "per_contract_placeholder",
+      "entry": "stop_at_level",
+      "exit": "limit_ladder",
+      "exit_reference": "entry_price",
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "the ladder at the entry price with a futures-shaped commission"
+    },
+    {
+      "name": "all_limit_per_contract",
+      "fees": "per_contract_placeholder",
+      "entry": "limit_after_touch",
+      "exit": "limit_ladder",
+      "exit_reference": "fill_bar_close",
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "limit on both sides with a futures-shaped commission"
+    },
+    {
+      "name": "all_limit_pct",
+      "fees": "percent_of_notional",
+      "entry": "limit_after_touch",
+      "exit": "limit_ladder",
+      "exit_reference": "fill_bar_close",
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "note": "limit on both sides, so the maker share is as high as this design allows"
+    },
+    {
+      "name": "one_long_one_short_per_date",
+      "fees": "percent_of_notional",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "filters": [
+        {
+          "name": "daily_entry_cap",
+          "params": {
+            "max_entries": 2
+          }
+        },
+        {
+          "name": "one_entry_per_side",
+          "params": {
+            "max_per_side": 1
+          }
+        }
+      ],
+      "note": "one long and one short per trade date, which is how the source words its cap"
+    },
+    {
+      "name": "entry_limit_one_tick_better",
+      "fees": "percent_of_notional",
+      "entry": "limit_after_touch",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "filters": [
+        {
+          "name": "daily_entry_cap",
+          "params": {
+            "max_entries": 2
+          }
+        },
+        {
+          "name": "entry_limit_offset_ticks",
+          "params": {
+            "ticks": 1
+          }
+        }
+      ],
+      "note": "the resting entry limit one tick better than the level"
+    },
+    {
+      "name": "regular_session_only",
+      "fees": "percent_of_notional",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "filters": [
+        {
+          "name": "daily_entry_cap",
+          "params": {
+            "max_entries": 2
+          }
+        },
+        {
+          "name": "regular_session_only",
+          "params": {
+            "open": "09:30",
+            "close": "16:00",
+            "tz": "America/New_York"
+          }
+        }
+      ],
+      "note": "entries only when the whole bar sits inside the regular session"
+    },
+    {
+      "name": "range_above_median_200",
+      "fees": "percent_of_notional",
+      "entry": "stop_at_level",
+      "exit": "market_at_next_open",
+      "exit_reference": null,
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "filters": [
+        {
+          "name": "daily_entry_cap",
+          "params": {
+            "max_entries": 2
+          }
+        },
+        {
+          "name": "range_above_median",
+          "params": {
+            "history": 200
+          }
+        }
+      ],
+      "note": "entries only when the 50-bar range is above the median of the previous 200"
+    },
+    {
+      "name": "entry_ladder_4_rungs",
+      "fees": "percent_of_notional",
+      "entry": "entry_ladder",
+      "exit": "limit_ladder",
+      "exit_reference": "fill_bar_close",
+      "taker_slippage_ticks": 1,
+      "maker_slippage_ticks": 0,
+      "entry_rungs": 4,
+      "exit_rungs": 3,
+      "filters": [
+        {
+          "name": "daily_entry_cap",
+          "params": {
+            "max_entries": 2
+          }
+        }
+      ],
+      "note": "the entry ladder the request specifies: maker at the level, one tick worse per minute, market at the fourth"
+    }
+  ]
+}

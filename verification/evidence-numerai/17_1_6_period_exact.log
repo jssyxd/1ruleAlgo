@@ -1,0 +1,3 @@
+shipped                                                        trades= 1301 net=$  -412,948.88 avg=$   -317.41 pf=0.242 rungs={0: 899, 1: 394, 2: 8} maker=876 taker=1726
+the session's rules: price at the limit, marketable liquidity  trades= 1301 net=$  -488,537.43 avg=$   -375.51 pf=0.188 rungs={0: 900, 1: 393, 2: 8} maker=870 taker=1732
+price at the limit, today's at-open liquidity                  trades= 1301 net=$  -334,903.36 avg=$   -257.42 pf=0.302 rungs={0: 900, 1: 393, 2: 8} maker=2102 taker=500

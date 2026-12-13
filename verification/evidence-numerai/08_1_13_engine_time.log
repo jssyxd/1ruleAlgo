@@ -1,0 +1,14 @@
+macro layer             ms   18.527  [13.517, 18.527, 19.026]
+engine fold (paths)      s   2.3792  [1.9988, 2.3792, 3.242]
+engine audit_log         s   0.0687  [0.0687, 0.0854, 0.0647]
+engine trade projection  s   0.0106  [0.0062, 0.0197, 0.0106]
+engine summary           s   0.0458  [0.0458, 0.0503, 0.0302]
+engine fold (no path)    s   1.0906  [1.0906, 1.6181, 0.9962]
+
+engine full run (fold+audit) s 2.4479 -> speedup vs macro 132.1x
+engine fold only              s 2.3792 -> speedup vs macro 128.4x
+quoted 8 s / 12.7 ms ratio = 630x
+
+real	0m44.595s
+user	0m45.235s
+sys	0m1.751s

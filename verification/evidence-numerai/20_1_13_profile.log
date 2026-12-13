@@ -1,0 +1,28 @@
+=== macro layer, one run
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.030    0.030 /home/da/verify_numerai/repo/verify_1_13_profile.py:83(<lambda>)
+        1    0.016    0.016    0.030    0.030 /home/da/verify_numerai/repo/onerule/macro.py:142(run_macro)
+        1    0.000    0.000    0.007    0.007 /home/da/verify_numerai/repo/onerule/macro.py:130(levels)
+       29    0.006    0.000    0.006    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+        1    0.000    0.000    0.003    0.003 /home/da/verify_numerai/repo/onerule/macro.py:107(_rolling_max)
+        1    0.000    0.000    0.003    0.003 /home/da/verify_numerai/repo/onerule/macro.py:116(_rolling_min)
+        4    0.000    0.000    0.003    0.001 {method 'min' of 'numpy.ndarray' objects}
+        4    0.000    0.000    0.003    0.001 /home/da/.venv/lib/python3.11/site-packages/numpy/_core/_methods.py:43(_amin)
+
+
+
+=== engine fold, 30-minute bars only
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    2.442    2.442 /home/da/verify_numerai/repo/verify_1_13_profile.py:84(<lambda>)
+        1    0.074    0.074    2.442    2.442 /home/da/verify_numerai/repo/onerule/engine.py:380(fold)
+    34959    0.412    0.000    2.363    0.000 /home/da/verify_numerai/repo/onerule/engine.py:163(step)
+    32692    0.126    0.000    0.385    0.000 /home/da/verify_numerai/repo/onerule/filters.py:165(evaluate)
+    34959    0.060    0.000    0.349    0.000 /home/da/verify_numerai/repo/onerule/execute.py:955(execute_bar)
+    34959    0.177    0.000    0.313    0.000 /home/da/verify_numerai/repo/onerule/engine.py:68(push)
+    34959    0.040    0.000    0.280    0.000 /home/da/verify_numerai/repo/onerule/engine.py:127(_suppressions)
+    34959    0.093    0.000    0.239    0.000 /home/da/verify_numerai/repo/onerule/calendar.py:36(is_final_bar_of_session)
+
+
+

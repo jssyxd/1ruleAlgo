@@ -1,0 +1,428 @@
+{
+ "with $1,000 stop|96": [
+  {
+   "block": 1,
+   "start": "2022-12-28",
+   "end": "2023-05-23",
+   "trade_dates": 96,
+   "trades": 180,
+   "net_dollars": -3300.0,
+   "avg_dollars": -18.33,
+   "win_rate": 0.48333333333333334,
+   "max_drawdown_dollars": -8575.0
+  },
+  {
+   "block": 2,
+   "start": "2023-05-24",
+   "end": "2023-10-13",
+   "trade_dates": 96,
+   "trades": 181,
+   "net_dollars": -2815.0,
+   "avg_dollars": -15.55,
+   "win_rate": 0.49171270718232046,
+   "max_drawdown_dollars": -5500.0
+  },
+  {
+   "block": 3,
+   "start": "2023-10-16",
+   "end": "2024-03-13",
+   "trade_dates": 96,
+   "trades": 178,
+   "net_dollars": 15405.0,
+   "avg_dollars": 86.54,
+   "win_rate": 0.5617977528089888,
+   "max_drawdown_dollars": -3895.0
+  },
+  {
+   "block": 4,
+   "start": "2024-03-14",
+   "end": "2024-08-09",
+   "trade_dates": 96,
+   "trades": 186,
+   "net_dollars": 3430.0,
+   "avg_dollars": 18.44,
+   "win_rate": 0.5053763440860215,
+   "max_drawdown_dollars": -6855.0
+  },
+  {
+   "block": 5,
+   "start": "2024-08-12",
+   "end": "2025-01-15",
+   "trade_dates": 96,
+   "trades": 173,
+   "net_dollars": 7680.0,
+   "avg_dollars": 44.39,
+   "win_rate": 0.5433526011560693,
+   "max_drawdown_dollars": -9065.0
+  },
+  {
+   "block": 6,
+   "start": "2025-01-16",
+   "end": "2025-06-12",
+   "trade_dates": 96,
+   "trades": 180,
+   "net_dollars": 8240.0,
+   "avg_dollars": 45.78,
+   "win_rate": 0.4888888888888889,
+   "max_drawdown_dollars": -9260.0
+  },
+  {
+   "block": 7,
+   "start": "2025-06-13",
+   "end": "2025-11-06",
+   "trade_dates": 96,
+   "trades": 182,
+   "net_dollars": -7910.0,
+   "avg_dollars": -43.46,
+   "win_rate": 0.4010989010989011,
+   "max_drawdown_dollars": -10955.0
+  },
+  {
+   "block": 8,
+   "start": "2025-11-07",
+   "end": "2025-12-11",
+   "trade_dates": 24,
+   "trades": 45,
+   "net_dollars": 3620.0,
+   "avg_dollars": 80.44,
+   "win_rate": 0.4666666666666667,
+   "max_drawdown_dollars": -3635.0
+  }
+ ],
+ "with $1,000 stop|64": [
+  {
+   "block": 1,
+   "start": "2022-12-28",
+   "end": "2023-04-06",
+   "trade_dates": 64,
+   "trades": 123,
+   "net_dollars": -2135.0,
+   "avg_dollars": -17.36,
+   "win_rate": 0.4878048780487805,
+   "max_drawdown_dollars": -8575.0
+  },
+  {
+   "block": 2,
+   "start": "2023-04-07",
+   "end": "2023-07-12",
+   "trade_dates": 64,
+   "trades": 118,
+   "net_dollars": -850.0,
+   "avg_dollars": -7.2,
+   "win_rate": 0.4745762711864407,
+   "max_drawdown_dollars": -3525.0
+  },
+  {
+   "block": 3,
+   "start": "2023-07-13",
+   "end": "2023-10-13",
+   "trade_dates": 64,
+   "trades": 120,
+   "net_dollars": -3130.0,
+   "avg_dollars": -26.08,
+   "win_rate": 0.5,
+   "max_drawdown_dollars": -5500.0
+  },
+  {
+   "block": 4,
+   "start": "2023-10-16",
+   "end": "2024-01-24",
+   "trade_dates": 64,
+   "trades": 119,
+   "net_dollars": 10960.0,
+   "avg_dollars": 92.1,
+   "win_rate": 0.5546218487394958,
+   "max_drawdown_dollars": -2725.0
+  },
+  {
+   "block": 5,
+   "start": "2024-01-25",
+   "end": "2024-05-01",
+   "trade_dates": 64,
+   "trades": 121,
+   "net_dollars": 7175.0,
+   "avg_dollars": 59.3,
+   "win_rate": 0.5619834710743802,
+   "max_drawdown_dollars": -4025.0
+  },
+  {
+   "block": 6,
+   "start": "2024-05-02",
+   "end": "2024-08-09",
+   "trade_dates": 64,
+   "trades": 124,
+   "net_dollars": 700.0,
+   "avg_dollars": 5.65,
+   "win_rate": 0.4838709677419355,
+   "max_drawdown_dollars": -5270.0
+  },
+  {
+   "block": 7,
+   "start": "2024-08-12",
+   "end": "2024-11-20",
+   "trade_dates": 64,
+   "trades": 112,
+   "net_dollars": 3465.0,
+   "avg_dollars": 30.94,
+   "win_rate": 0.5357142857142857,
+   "max_drawdown_dollars": -9065.0
+  },
+  {
+   "block": 8,
+   "start": "2024-11-21",
+   "end": "2025-02-28",
+   "trade_dates": 64,
+   "trades": 118,
+   "net_dollars": 6075.0,
+   "avg_dollars": 51.48,
+   "win_rate": 0.5254237288135594,
+   "max_drawdown_dollars": -4485.0
+  },
+  {
+   "block": 9,
+   "start": "2025-03-03",
+   "end": "2025-06-12",
+   "trade_dates": 64,
+   "trades": 123,
+   "net_dollars": 6380.0,
+   "avg_dollars": 51.87,
+   "win_rate": 0.4878048780487805,
+   "max_drawdown_dollars": -9260.0
+  },
+  {
+   "block": 10,
+   "start": "2025-06-13",
+   "end": "2025-09-19",
+   "trade_dates": 64,
+   "trades": 121,
+   "net_dollars": -8495.0,
+   "avg_dollars": -70.21,
+   "win_rate": 0.35537190082644626,
+   "max_drawdown_dollars": -8530.0
+  },
+  {
+   "block": 11,
+   "start": "2025-09-22",
+   "end": "2025-12-11",
+   "trade_dates": 56,
+   "trades": 106,
+   "net_dollars": 4205.0,
+   "avg_dollars": 39.67,
+   "win_rate": 0.4811320754716981,
+   "max_drawdown_dollars": -3635.0
+  }
+ ],
+ "without stop|96": [
+  {
+   "block": 1,
+   "start": "2022-12-28",
+   "end": "2023-05-23",
+   "trade_dates": 96,
+   "trades": 179,
+   "net_dollars": 8205.0,
+   "avg_dollars": 45.84,
+   "win_rate": 0.5139664804469274,
+   "max_drawdown_dollars": -4070.0
+  },
+  {
+   "block": 2,
+   "start": "2023-05-24",
+   "end": "2023-10-13",
+   "trade_dates": 96,
+   "trades": 181,
+   "net_dollars": -2915.0,
+   "avg_dollars": -16.1,
+   "win_rate": 0.5082872928176796,
+   "max_drawdown_dollars": -9130.0
+  },
+  {
+   "block": 3,
+   "start": "2023-10-16",
+   "end": "2024-03-13",
+   "trade_dates": 96,
+   "trades": 178,
+   "net_dollars": 19570.0,
+   "avg_dollars": 109.94,
+   "win_rate": 0.5842696629213483,
+   "max_drawdown_dollars": -3455.0
+  },
+  {
+   "block": 4,
+   "start": "2024-03-14",
+   "end": "2024-08-09",
+   "trade_dates": 96,
+   "trades": 186,
+   "net_dollars": 5765.0,
+   "avg_dollars": 30.99,
+   "win_rate": 0.5161290322580645,
+   "max_drawdown_dollars": -6940.0
+  },
+  {
+   "block": 5,
+   "start": "2024-08-12",
+   "end": "2025-01-15",
+   "trade_dates": 96,
+   "trades": 173,
+   "net_dollars": 15660.0,
+   "avg_dollars": 90.52,
+   "win_rate": 0.5664739884393064,
+   "max_drawdown_dollars": -8305.0
+  },
+  {
+   "block": 6,
+   "start": "2025-01-16",
+   "end": "2025-06-12",
+   "trade_dates": 96,
+   "trades": 177,
+   "net_dollars": 30190.0,
+   "avg_dollars": 170.56,
+   "win_rate": 0.559322033898305,
+   "max_drawdown_dollars": -8240.0
+  },
+  {
+   "block": 7,
+   "start": "2025-06-13",
+   "end": "2025-11-06",
+   "trade_dates": 96,
+   "trades": 182,
+   "net_dollars": -4740.0,
+   "avg_dollars": -26.04,
+   "win_rate": 0.4010989010989011,
+   "max_drawdown_dollars": -7500.0
+  },
+  {
+   "block": 8,
+   "start": "2025-11-07",
+   "end": "2025-12-11",
+   "trade_dates": 24,
+   "trades": 45,
+   "net_dollars": 4370.0,
+   "avg_dollars": 97.11,
+   "win_rate": 0.4888888888888889,
+   "max_drawdown_dollars": -2240.0
+  }
+ ],
+ "without stop|64": [
+  {
+   "block": 1,
+   "start": "2022-12-28",
+   "end": "2023-04-06",
+   "trade_dates": 64,
+   "trades": 122,
+   "net_dollars": 3920.0,
+   "avg_dollars": 32.13,
+   "win_rate": 0.5081967213114754,
+   "max_drawdown_dollars": -4070.0
+  },
+  {
+   "block": 2,
+   "start": "2023-04-07",
+   "end": "2023-07-12",
+   "trade_dates": 64,
+   "trades": 118,
+   "net_dollars": 2345.0,
+   "avg_dollars": 19.87,
+   "win_rate": 0.5,
+   "max_drawdown_dollars": -3480.0
+  },
+  {
+   "block": 3,
+   "start": "2023-07-13",
+   "end": "2023-10-13",
+   "trade_dates": 64,
+   "trades": 120,
+   "net_dollars": -975.0,
+   "avg_dollars": -8.12,
+   "win_rate": 0.525,
+   "max_drawdown_dollars": -8010.0
+  },
+  {
+   "block": 4,
+   "start": "2023-10-16",
+   "end": "2024-01-24",
+   "trade_dates": 64,
+   "trades": 119,
+   "net_dollars": 13050.0,
+   "avg_dollars": 109.66,
+   "win_rate": 0.5798319327731093,
+   "max_drawdown_dollars": -3455.0
+  },
+  {
+   "block": 5,
+   "start": "2024-01-25",
+   "end": "2024-05-01",
+   "trade_dates": 64,
+   "trades": 121,
+   "net_dollars": 9740.0,
+   "avg_dollars": 80.5,
+   "win_rate": 0.5702479338842975,
+   "max_drawdown_dollars": -2655.0
+  },
+  {
+   "block": 6,
+   "start": "2024-05-02",
+   "end": "2024-08-09",
+   "trade_dates": 64,
+   "trades": 124,
+   "net_dollars": 2545.0,
+   "avg_dollars": 20.52,
+   "win_rate": 0.5,
+   "max_drawdown_dollars": -6940.0
+  },
+  {
+   "block": 7,
+   "start": "2024-08-12",
+   "end": "2024-11-20",
+   "trade_dates": 64,
+   "trades": 112,
+   "net_dollars": 4500.0,
+   "avg_dollars": 40.18,
+   "win_rate": 0.5446428571428571,
+   "max_drawdown_dollars": -8305.0
+  },
+  {
+   "block": 8,
+   "start": "2024-11-21",
+   "end": "2025-02-28",
+   "trade_dates": 64,
+   "trades": 117,
+   "net_dollars": 20700.0,
+   "avg_dollars": 176.92,
+   "win_rate": 0.5726495726495726,
+   "max_drawdown_dollars": -5755.0
+  },
+  {
+   "block": 9,
+   "start": "2025-03-03",
+   "end": "2025-06-12",
+   "trade_dates": 64,
+   "trades": 121,
+   "net_dollars": 20650.0,
+   "avg_dollars": 170.66,
+   "win_rate": 0.5702479338842975,
+   "max_drawdown_dollars": -8240.0
+  },
+  {
+   "block": 10,
+   "start": "2025-06-13",
+   "end": "2025-09-19",
+   "trade_dates": 64,
+   "trades": 121,
+   "net_dollars": -895.0,
+   "avg_dollars": -7.4,
+   "win_rate": 0.371900826446281,
+   "max_drawdown_dollars": -6545.0
+  },
+  {
+   "block": 11,
+   "start": "2025-09-22",
+   "end": "2025-12-11",
+   "trade_dates": 56,
+   "trades": 106,
+   "net_dollars": 525.0,
+   "avg_dollars": 4.95,
+   "win_rate": 0.4716981132075472,
+   "max_drawdown_dollars": -5980.0
+  }
+ ]
+}

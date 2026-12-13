@@ -1,0 +1,36 @@
+== 1. shipped entry ladder, four rungs ==
+shipped (rung r rests at touch+1+r)                      trades= 1301 net=$ -412,948.88 avg=$  -317.41 win=0.1983 maker=  876 taker= 1726 rungs={0: 899, 1: 394, 2: 8} violations=0
+   entry rung histogram: {0: 899, 1: 394, 2: 8}
+   fills at their own minute's open, by rung: {0: 542, 1: 306, 2: 3}
+   rung 1: 306 of 394 filled at the open (77.7%)
+
+== 2. limit fills charged at their own limit price instead of the open ==
+(a) every limit fill charged at its own limit            trades= 1301 net=$ -334,903.36 avg=$  -257.42 win=0.2367 maker= 2102 taker=  500 rungs={0: 900, 1: 393, 2: 8} violations=3411
+(b) entry ladder rungs 1+ charged at their limit         trades= 1301 net=$ -386,616.70 avg=$  -297.17 win=0.2060 maker= 1111 taker= 1491 rungs={0: 899, 1: 394, 2: 8} violations=470
+
+== 3. where rung 0 rests ==
+variant A: rung 0 rests in the touch minute, naive fill  trades= 1302 net=$ -167,042.31 avg=$  -128.30 win=0.2972 maker=  470 taker= 2134 rungs={0: 1277, 1: 24, 2: 1} violations=2711
+variant B: rung 0 in the touch minute, only at the level trades= 1305 net=$ -313,195.30 avg=$  -240.00 win=0.2628 maker= 1715 taker=  895 rungs={0: 1280, 1: 24, 2: 1} violations=5253
+
+== 4. the winning placement, gross of costs and then with fees ==
+winner placement, no slippage, no fees                   trades= 1279 net=$   -4,160.00 avg=$    -3.25 win=0.4738 maker= 1097 taker= 1461 rungs={} violations=0
+winner placement, 1 tick, no fees                        trades= 1279 net=$  -11,215.00 avg=$    -8.77 win=0.4652 maker= 1097 taker= 1461 rungs={} violations=0
+winner placement, 2 ticks, no fees                       trades= 1279 net=$  -18,630.00 avg=$   -14.57 win=0.4582 maker= 1097 taker= 1461 rungs={} violations=0
+winner placement, 1 tick, pct fees                       trades= 1279 net=$ -391,632.51 avg=$  -306.20 win=0.2134 maker= 1097 taker= 1461 rungs={} violations=0
+
+   fee total at 1 tick: $-380,417.51
+   share of the final loss: -97.1%
+   win rate without fees 0.4652, with fees 0.2134
+   avg per trade without fees $-8.77, with fees $-306.20
+
+   fresh baseline, no costs: trades=1305 net=$24,350.00 avg=$18.66
+   mean fill notional: $401,528.45
+   baseline gross average trade: $18.66
+   all-in cost that eats the edge, per side: $9.33
+   that as a share of the mean notional: 0.002323%
+   winner break-even taker rate: -0.00017123 (-0.0171% of notional)
+   winner taker notional $583,450,790, maker notional $443,460,555
+
+real	0m35.969s
+user	0m36.917s
+sys	0m0.560s

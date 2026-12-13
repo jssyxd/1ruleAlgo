@@ -1,0 +1,181 @@
+{
+ "rules": [
+  {
+   "rule": "B   no stop, 1 contract",
+   "trades": 1301,
+   "net_dollars": 76105.0,
+   "avg_dollars": 58.5,
+   "sharpe": 0.0817,
+   "max_drawdown_dollars": -14045.0,
+   "win_rate": 0.5196
+  },
+  {
+   "rule": "B2  no stop, 2 contracts",
+   "trades": 1301,
+   "net_dollars": 152210.0,
+   "avg_dollars": 116.99,
+   "sharpe": 0.0817,
+   "max_drawdown_dollars": -28090.0,
+   "win_rate": 0.5196
+  },
+  {
+   "rule": "B3  no stop, 3 contracts",
+   "trades": 1301,
+   "net_dollars": 228315.0,
+   "avg_dollars": 175.49,
+   "sharpe": 0.0817,
+   "max_drawdown_dollars": -42135.0,
+   "win_rate": 0.5196
+  },
+  {
+   "rule": "C   sized: $1,000 budget, 1x ATR(14)",
+   "trades": 1301,
+   "net_dollars": 109315.0,
+   "avg_dollars": 84.02,
+   "sharpe": 0.0927,
+   "max_drawdown_dollars": -14225.0,
+   "win_rate": 0.5196
+  },
+  {
+   "rule": "C2  sized: $2,000 budget, 1x ATR(14)",
+   "trades": 1301,
+   "net_dollars": 223220.0,
+   "avg_dollars": 171.58,
+   "sharpe": 0.0961,
+   "max_drawdown_dollars": -36595.0,
+   "win_rate": 0.5196
+  }
+ ],
+ "regimes": [
+  {
+   "quintile": 1,
+   "atr_low": 7.57,
+   "atr_high": 19.77,
+   "is_n": 232,
+   "is_edge_points": 1.944,
+   "is_loss_points": 10.359,
+   "is_ratio": 0.1877,
+   "oos_n": 28,
+   "oos_edge_points": 2.839,
+   "oos_loss_points": 9.719,
+   "oos_ratio": 0.2921
+  },
+  {
+   "quintile": 2,
+   "atr_low": 19.77,
+   "atr_high": 27.93,
+   "is_n": 200,
+   "is_edge_points": 5.824,
+   "is_loss_points": 16.343,
+   "is_ratio": 0.3563,
+   "oos_n": 60,
+   "oos_edge_points": 7.596,
+   "oos_loss_points": 14.87,
+   "oos_ratio": 0.5108
+  },
+  {
+   "quintile": 3,
+   "atr_low": 27.93,
+   "atr_high": 38.98,
+   "is_n": 173,
+   "is_edge_points": 2.088,
+   "is_loss_points": 19.128,
+   "is_ratio": 0.1092,
+   "oos_n": 87,
+   "oos_edge_points": -0.52,
+   "oos_loss_points": 24.266,
+   "oos_ratio": -0.0214
+  },
+  {
+   "quintile": 4,
+   "atr_low": 38.98,
+   "atr_high": 51.96,
+   "is_n": 165,
+   "is_edge_points": 0.98,
+   "is_loss_points": 23.32,
+   "is_ratio": 0.042,
+   "oos_n": 95,
+   "oos_edge_points": 4.684,
+   "oos_loss_points": 23.608,
+   "oos_ratio": 0.1984
+  },
+  {
+   "quintile": 5,
+   "atr_low": 51.96,
+   "atr_high": 259.12,
+   "is_n": 109,
+   "is_edge_points": -2.333,
+   "is_loss_points": 26.718,
+   "is_ratio": -0.0873,
+   "oos_n": 152,
+   "oos_edge_points": 6.485,
+   "oos_loss_points": 29.359,
+   "oos_ratio": 0.2209
+  }
+ ],
+ "sensitivity": [
+  {
+   "atr_period": 10,
+   "atr_multiple": 0.5,
+   "net_dollars": 220460.0,
+   "sharpe": 0.0964,
+   "max_drawdown_dollars": -32840.0
+  },
+  {
+   "atr_period": 10,
+   "atr_multiple": 1.0,
+   "net_dollars": 108955.0,
+   "sharpe": 0.0938,
+   "max_drawdown_dollars": -11760.0
+  },
+  {
+   "atr_period": 10,
+   "atr_multiple": 2.0,
+   "net_dollars": 77110.0,
+   "sharpe": 0.0821,
+   "max_drawdown_dollars": -14180.0
+  },
+  {
+   "atr_period": 14,
+   "atr_multiple": 0.5,
+   "net_dollars": 223220.0,
+   "sharpe": 0.0961,
+   "max_drawdown_dollars": -36595.0
+  },
+  {
+   "atr_period": 14,
+   "atr_multiple": 1.0,
+   "net_dollars": 109315.0,
+   "sharpe": 0.0927,
+   "max_drawdown_dollars": -14225.0
+  },
+  {
+   "atr_period": 14,
+   "atr_multiple": 2.0,
+   "net_dollars": 77115.0,
+   "sharpe": 0.0816,
+   "max_drawdown_dollars": -14220.0
+  },
+  {
+   "atr_period": 20,
+   "atr_multiple": 0.5,
+   "net_dollars": 249525.0,
+   "sharpe": 0.0971,
+   "max_drawdown_dollars": -40095.0
+  },
+  {
+   "atr_period": 20,
+   "atr_multiple": 1.0,
+   "net_dollars": 121950.0,
+   "sharpe": 0.0957,
+   "max_drawdown_dollars": -15110.0
+  },
+  {
+   "atr_period": 20,
+   "atr_multiple": 2.0,
+   "net_dollars": 77220.0,
+   "sharpe": 0.0818,
+   "max_drawdown_dollars": -14045.0
+  }
+ ]
+}

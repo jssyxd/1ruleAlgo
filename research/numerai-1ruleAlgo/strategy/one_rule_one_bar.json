@@ -1,0 +1,102 @@
+{
+  "name": "one_rule_one_bar",
+  "frozen_on": "2026-12-04",
+  "source": {
+    "url": "https://breakouttradingacademy.com/one-rule-one-bar-algo-strategy/",
+    "author": "Tomas Nesnidal",
+    "published": "2024-04-24",
+    "read_on": "2026-12-04",
+    "video": "the embedded video is not text-accessible, so nothing from it is used"
+  },
+  "parameters": {
+    "lookback_bars": 50,
+    "bar_seconds": 1800,
+    "risk_dollars": 1000.0,
+    "max_entries_per_trade_date": 2,
+    "both_sides": "skip",
+    "allow_entry_in_exit_bar": false
+  },
+  "stated_rules": {
+    "timeframe": "30-minute bars",
+    "session": "full 24-hour session, not restricted to regular trading hours",
+    "long_entry": "buy when price reaches the highest high of the last 50 bars",
+    "short_entry": "sell short when price reaches the lowest low of the last 50 bars",
+    "order_type": "stop orders for entry",
+    "exit": "close the position on the next bar at market, which the parameter list states as next bar at market open",
+    "stop_loss": "$1,000 per trade, adjustable per market",
+    "max_entries_per_day": "2, one long and one short or two of the same direction",
+    "safety_exit": "exit on session close if the next-bar exit does not trigger",
+    "markets_claimed": ["NQ", "ES", "EMD", "YM"]
+  },
+  "resolved_decisions": [
+    {
+      "id": 1,
+      "question": "does the 50-bar window include the bar being traded",
+      "answer": "no. Levels are max(High[t-50..t-1]) and min(Low[t-50..t-1]), computed at the open of bar t and frozen for that bar.",
+      "why": "including bar t needs its own high, which is the most likely look-ahead bug in this strategy"
+    },
+    {
+      "id": 2,
+      "question": "fill price when a bar opens beyond the level",
+      "answer": "the bar's open plus modelled slippage, never the level",
+      "why": "a stop order that opens beyond the level is a market order at the open"
+    },
+    {
+      "id": 3,
+      "question": "order of events inside one bar",
+      "answer": "walk the finer frame in time order when one is available. With open, high and low only, assume the adverse event comes first. Never order events with the bar's close.",
+      "why": "the source data is 1-minute, so the order inside a 30-minute bar is observable rather than assumed"
+    },
+    {
+      "id": 4,
+      "question": "what next bar means for an intrabar fill",
+      "answer": "the open of the bar that follows the bar containing the fill",
+      "why": "the fill bar's own open has already passed"
+    },
+    {
+      "id": 5,
+      "question": "when the daily entry count is evaluated",
+      "answer": "count fills already executed in the current trade date and reject a fill that would be the third",
+      "why": "the count is known at the moment of the fill and never resets on later information"
+    },
+    {
+      "id": 6,
+      "question": "what a day is for a 24-hour market",
+      "answer": "the CME trade date. A session that opens at 17:00 CT belongs to the next calendar date and the daily break runs 16:00 to 17:00 CT.",
+      "why": "a local-midnight boundary splits a real session"
+    },
+    {
+      "id": 7,
+      "question": "what happens to the working order on the other side after a fill",
+      "answer": "a fill cancels it. Two of the same direction then requires re-placing an order after the position is flat, which the source never describes, so an entry is not allowed in a bar that closed a position.",
+      "why": "the source states the cap but not the re-placement step"
+    },
+    {
+      "id": 8,
+      "question": "what happens at the session close",
+      "answer": "no entry in a bar that ends at or after the regular 16:00 CT close. A holiday session that closes early is not modelled: an entry in its last bar exits at that bar's close when the next bar belongs to a later trade date.",
+      "why": "the source's safety net exists precisely because an entry can land in the last bar"
+    },
+    {
+      "id": 9,
+      "question": "how the $1,000 stop is applied",
+      "answer": "a resting stop order at $1,000 converted to points at the fill with the contract multiplier, live for as long as the position is open",
+      "why": "the source gives a money amount and no point value"
+    }
+  ],
+  "hard_limits": {
+    "entries_per_trade_date": 2,
+    "bars_in_the_market_per_trade": 1,
+    "loss_per_trade_dollars": 1000.0,
+    "lookback_bars": 50,
+    "bar_seconds": 1800,
+    "positions_open_at_once": 1
+  },
+  "unproven_claims": [
+    "no commission, slippage, spread, trade count, sample dates, equity curve or drawdown appears on the source page",
+    "the ES, EMD and YM rows say only Positive",
+    "the page sets a full 24-hour session and also promises you are never stuck holding a position overnight",
+    "the author's framework page reports that removing pre-market trades raised the average trade by about 8%, which argues against the 24-hour session",
+    "the strategy holds one 30-minute bar, which does not match a Numerai weekly tournament target"
+  ]
+}

@@ -1,0 +1,1634 @@
+{
+ "sliced": {
+  "A source: $1,000 stop, 1 contract": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 123,
+    "net": -2135.0,
+    "gross": 19350.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 118,
+    "net": -850.0,
+    "gross": 15910.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 120,
+    "net": -3130.0,
+    "gross": 17730.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 119,
+    "net": 10960.0,
+    "gross": 25435.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 121,
+    "net": 7175.0,
+    "gross": 27875.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 124,
+    "net": 700.0,
+    "gross": 22830.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 112,
+    "net": 3465.0,
+    "gross": 27830.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 118,
+    "net": 6075.0,
+    "gross": 36260.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 123,
+    "net": 6380.0,
+    "gross": 45915.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 121,
+    "net": -8495.0,
+    "gross": 20080.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 106,
+    "net": 4205.0,
+    "gross": 25025.0
+   }
+  ],
+  "B no stop, 1 contract": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 122,
+    "net": 3920.0,
+    "gross": 21755.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 118,
+    "net": 2345.0,
+    "gross": 18360.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 120,
+    "net": -975.0,
+    "gross": 19395.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 119,
+    "net": 13050.0,
+    "gross": 26310.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 121,
+    "net": 9740.0,
+    "gross": 28120.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 124,
+    "net": 2545.0,
+    "gross": 24290.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 112,
+    "net": 4500.0,
+    "gross": 28365.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 117,
+    "net": 20700.0,
+    "gross": 46620.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 121,
+    "net": 20650.0,
+    "gross": 56660.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 121,
+    "net": -895.0,
+    "gross": 27745.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 106,
+    "net": 525.0,
+    "gross": 22760.0
+   }
+  ],
+  "C sized: $1,000 budget, 1x ATR(14)": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 122,
+    "net": 10580.0,
+    "gross": 36255.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 118,
+    "net": 3510.0,
+    "gross": 33885.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 120,
+    "net": 145.0,
+    "gross": 27855.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 119,
+    "net": 19835.0,
+    "gross": 42410.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 121,
+    "net": 14685.0,
+    "gross": 43765.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 124,
+    "net": 7120.0,
+    "gross": 38920.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 112,
+    "net": 5470.0,
+    "gross": 31640.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 117,
+    "net": 24825.0,
+    "gross": 54140.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 121,
+    "net": 21015.0,
+    "gross": 57785.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 121,
+    "net": -1145.0,
+    "gross": 32635.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 106,
+    "net": 1555.0,
+    "gross": 24760.0
+   }
+  ],
+  "D 1xATR stop + budget sizing": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 123,
+    "net": -2230.0,
+    "gross": 27660.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 118,
+    "net": -7600.0,
+    "gross": 24305.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 122,
+    "net": -8515.0,
+    "gross": 19005.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 119,
+    "net": 1940.0,
+    "gross": 31430.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 121,
+    "net": 16875.0,
+    "gross": 42185.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 124,
+    "net": -345.0,
+    "gross": 30480.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 113,
+    "net": -2135.0,
+    "gross": 25005.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 118,
+    "net": 15340.0,
+    "gross": 43755.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 123,
+    "net": 8530.0,
+    "gross": 48065.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 121,
+    "net": -12890.0,
+    "gross": 22595.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 106,
+    "net": 7640.0,
+    "gross": 28970.0
+   }
+  ]
+ },
+ "refold": {
+  "A source: $1,000 stop, 1 contract": [
+   {
+    "block": 1,
+    "start": "2022-12-27",
+    "end": "2023-03-27",
+    "trades": 110,
+    "net": -6000.0,
+    "gross": 15180.0
+   },
+   {
+    "block": 2,
+    "start": "2023-03-28",
+    "end": "2023-06-23",
+    "trades": 108,
+    "net": 705.0,
+    "gross": 14300.0
+   },
+   {
+    "block": 3,
+    "start": "2023-06-26",
+    "end": "2023-09-21",
+    "trades": 109,
+    "net": -760.0,
+    "gross": 16450.0
+   },
+   {
+    "block": 4,
+    "start": "2023-09-22",
+    "end": "2023-12-20",
+    "trades": 107,
+    "net": 2915.0,
+    "gross": 19620.0
+   },
+   {
+    "block": 5,
+    "start": "2023-12-21",
+    "end": "2024-03-21",
+    "trades": 110,
+    "net": 12345.0,
+    "gross": 25585.0
+   },
+   {
+    "block": 6,
+    "start": "2024-03-22",
+    "end": "2024-06-20",
+    "trades": 105,
+    "net": 1330.0,
+    "gross": 20185.0
+   },
+   {
+    "block": 7,
+    "start": "2024-06-21",
+    "end": "2024-09-18",
+    "trades": 112,
+    "net": -5475.0,
+    "gross": 21180.0
+   },
+   {
+    "block": 8,
+    "start": "2024-09-19",
+    "end": "2024-12-17",
+    "trades": 93,
+    "net": 11005.0,
+    "gross": 28020.0
+   },
+   {
+    "block": 9,
+    "start": "2024-12-18",
+    "end": "2025-03-19",
+    "trades": 108,
+    "net": 8990.0,
+    "gross": 39940.0
+   },
+   {
+    "block": 10,
+    "start": "2025-03-20",
+    "end": "2025-06-18",
+    "trades": 108,
+    "net": 1745.0,
+    "gross": 35720.0
+   },
+   {
+    "block": 11,
+    "start": "2025-06-19",
+    "end": "2025-09-16",
+    "trades": 107,
+    "net": -4645.0,
+    "gross": 19480.0
+   },
+   {
+    "block": 12,
+    "start": "2025-09-17",
+    "end": "2025-12-11",
+    "trades": 110,
+    "net": 3570.0,
+    "gross": 25140.0
+   }
+  ],
+  "B no stop, 1 contract": [
+   {
+    "block": 1,
+    "start": "2022-12-27",
+    "end": "2023-03-27",
+    "trades": 109,
+    "net": 55.0,
+    "gross": 17585.0
+   },
+   {
+    "block": 2,
+    "start": "2023-03-28",
+    "end": "2023-06-23",
+    "trades": 108,
+    "net": 4890.0,
+    "gross": 16750.0
+   },
+   {
+    "block": 3,
+    "start": "2023-06-26",
+    "end": "2023-09-21",
+    "trades": 109,
+    "net": -1180.0,
+    "gross": 17460.0
+   },
+   {
+    "block": 4,
+    "start": "2023-09-22",
+    "end": "2023-12-20",
+    "trades": 107,
+    "net": 6655.0,
+    "gross": 21150.0
+   },
+   {
+    "block": 5,
+    "start": "2023-12-21",
+    "end": "2024-03-21",
+    "trades": 110,
+    "net": 14625.0,
+    "gross": 25830.0
+   },
+   {
+    "block": 6,
+    "start": "2024-03-22",
+    "end": "2024-06-20",
+    "trades": 105,
+    "net": 4350.0,
+    "gross": 22485.0
+   },
+   {
+    "block": 7,
+    "start": "2024-06-21",
+    "end": "2024-09-18",
+    "trades": 112,
+    "net": -3615.0,
+    "gross": 20875.0
+   },
+   {
+    "block": 8,
+    "start": "2024-09-19",
+    "end": "2024-12-17",
+    "trades": 93,
+    "net": 5805.0,
+    "gross": 28020.0
+   },
+   {
+    "block": 9,
+    "start": "2024-12-18",
+    "end": "2025-03-19",
+    "trades": 107,
+    "net": 29470.0,
+    "gross": 49660.0
+   },
+   {
+    "block": 10,
+    "start": "2025-03-20",
+    "end": "2025-06-18",
+    "trades": 106,
+    "net": 13210.0,
+    "gross": 47180.0
+   },
+   {
+    "block": 11,
+    "start": "2025-06-19",
+    "end": "2025-09-16",
+    "trades": 107,
+    "net": -295.0,
+    "gross": 24450.0
+   },
+   {
+    "block": 12,
+    "start": "2025-09-17",
+    "end": "2025-12-11",
+    "trades": 110,
+    "net": -110.0,
+    "gross": 22875.0
+   }
+  ],
+  "C sized: $1,000 budget, 1x ATR(14)": [
+   {
+    "block": 1,
+    "start": "2022-12-27",
+    "end": "2023-03-27",
+    "trades": 109,
+    "net": 3390.0,
+    "gross": 28235.0
+   },
+   {
+    "block": 2,
+    "start": "2023-03-28",
+    "end": "2023-06-23",
+    "trades": 108,
+    "net": 7635.0,
+    "gross": 31400.0
+   },
+   {
+    "block": 3,
+    "start": "2023-06-26",
+    "end": "2023-09-21",
+    "trades": 109,
+    "net": -95.0,
+    "gross": 28020.0
+   },
+   {
+    "block": 4,
+    "start": "2023-09-22",
+    "end": "2023-12-20",
+    "trades": 107,
+    "net": 10385.0,
+    "gross": 31175.0
+   },
+   {
+    "block": 5,
+    "start": "2023-12-21",
+    "end": "2024-03-21",
+    "trades": 110,
+    "net": 23260.0,
+    "gross": 44865.0
+   },
+   {
+    "block": 6,
+    "start": "2024-03-22",
+    "end": "2024-06-20",
+    "trades": 105,
+    "net": 11630.0,
+    "gross": 37665.0
+   },
+   {
+    "block": 7,
+    "start": "2024-06-21",
+    "end": "2024-09-18",
+    "trades": 112,
+    "net": -8075.0,
+    "gross": 24405.0
+   },
+   {
+    "block": 8,
+    "start": "2024-09-19",
+    "end": "2024-12-17",
+    "trades": 93,
+    "net": 9695.0,
+    "gross": 33730.0
+   },
+   {
+    "block": 9,
+    "start": "2024-12-18",
+    "end": "2025-03-19",
+    "trades": 107,
+    "net": 31865.0,
+    "gross": 53940.0
+   },
+   {
+    "block": 10,
+    "start": "2025-03-20",
+    "end": "2025-06-18",
+    "trades": 106,
+    "net": 13575.0,
+    "gross": 48305.0
+   },
+   {
+    "block": 11,
+    "start": "2025-06-19",
+    "end": "2025-09-16",
+    "trades": 107,
+    "net": 810.0,
+    "gross": 29340.0
+   },
+   {
+    "block": 12,
+    "start": "2025-09-17",
+    "end": "2025-12-11",
+    "trades": 110,
+    "net": 920.0,
+    "gross": 24875.0
+   }
+  ],
+  "D 1xATR stop + budget sizing": [
+   {
+    "block": 1,
+    "start": "2022-12-27",
+    "end": "2023-03-27",
+    "trades": 110,
+    "net": -9420.0,
+    "gross": 19640.0
+   },
+   {
+    "block": 2,
+    "start": "2023-03-28",
+    "end": "2023-06-23",
+    "trades": 108,
+    "net": -1160.0,
+    "gross": 25525.0
+   },
+   {
+    "block": 3,
+    "start": "2023-06-26",
+    "end": "2023-09-21",
+    "trades": 111,
+    "net": -9370.0,
+    "gross": 16775.0
+   },
+   {
+    "block": 4,
+    "start": "2023-09-22",
+    "end": "2023-12-20",
+    "trades": 107,
+    "net": -6355.0,
+    "gross": 21460.0
+   },
+   {
+    "block": 5,
+    "start": "2023-12-21",
+    "end": "2024-03-21",
+    "trades": 110,
+    "net": 24040.0,
+    "gross": 42605.0
+   },
+   {
+    "block": 6,
+    "start": "2024-03-22",
+    "end": "2024-06-20",
+    "trades": 105,
+    "net": -95.0,
+    "gross": 27250.0
+   },
+   {
+    "block": 7,
+    "start": "2024-06-21",
+    "end": "2024-09-18",
+    "trades": 112,
+    "net": -5955.0,
+    "gross": 23950.0
+   },
+   {
+    "block": 8,
+    "start": "2024-09-19",
+    "end": "2024-12-17",
+    "trades": 94,
+    "net": 7480.0,
+    "gross": 27610.0
+   },
+   {
+    "block": 9,
+    "start": "2024-12-18",
+    "end": "2025-03-19",
+    "trades": 108,
+    "net": 18045.0,
+    "gross": 45250.0
+   },
+   {
+    "block": 10,
+    "start": "2025-03-20",
+    "end": "2025-06-18",
+    "trades": 108,
+    "net": 1080.0,
+    "gross": 36835.0
+   },
+   {
+    "block": 11,
+    "start": "2025-06-19",
+    "end": "2025-09-16",
+    "trades": 107,
+    "net": -7760.0,
+    "gross": 21995.0
+   },
+   {
+    "block": 12,
+    "start": "2025-09-17",
+    "end": "2025-12-11",
+    "trades": 110,
+    "net": 7000.0,
+    "gross": 29085.0
+   }
+  ]
+ },
+ "verdict_sliced": {
+  "A source: $1,000 stop, 1 contract": {
+   "blocks": 11,
+   "positive": 7,
+   "worst_block": 10,
+   "worst_net": -8495.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.4231,
+   "passes_last6": false
+  },
+  "B no stop, 1 contract": {
+   "blocks": 11,
+   "positive": 9,
+   "worst_block": 10,
+   "worst_net": -895.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.0323,
+   "passes_last6": true
+  },
+  "C sized: $1,000 budget, 1x ATR(14)": {
+   "blocks": 11,
+   "positive": 10,
+   "worst_block": 10,
+   "worst_net": -1145.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.0351,
+   "passes_last6": true
+  },
+  "D 1xATR stop + budget sizing": {
+   "blocks": 11,
+   "positive": 5,
+   "worst_block": 10,
+   "worst_net": -12890.0,
+   "last6_positive": 3,
+   "last6_share_of_gross": 0.5705,
+   "passes_last6": false
+  }
+ },
+ "verdict_refold": {
+  "A source: $1,000 stop, 1 contract": {
+   "blocks": 12,
+   "positive": 8,
+   "worst_block": 7,
+   "worst_net": -5475.0,
+   "last6_positive": 4,
+   "last6_share_of_gross": 0.2585,
+   "passes_last6": false
+  },
+  "B no stop, 1 contract": {
+   "blocks": 12,
+   "positive": 8,
+   "worst_block": 7,
+   "worst_net": -3615.0,
+   "last6_positive": 3,
+   "last6_share_of_gross": 0.1732,
+   "passes_last6": false
+  },
+  "C sized: $1,000 budget, 1x ATR(14)": {
+   "blocks": 12,
+   "positive": 10,
+   "worst_block": 7,
+   "worst_net": -8075.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.3309,
+   "passes_last6": false
+  },
+  "D 1xATR stop + budget sizing": {
+   "blocks": 12,
+   "positive": 5,
+   "worst_block": 11,
+   "worst_net": -7760.0,
+   "last6_positive": 4,
+   "last6_share_of_gross": 0.3528,
+   "passes_last6": false
+  }
+ },
+ "literal": {
+  "A source: $1,000 stop, 1 contract": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 119,
+    "net": -2865.0,
+    "gross": 18340.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 115,
+    "net": 350.0,
+    "gross": 16185.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 116,
+    "net": -3520.0,
+    "gross": 16940.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 112,
+    "net": 8160.0,
+    "gross": 23925.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 115,
+    "net": 6040.0,
+    "gross": 26380.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 118,
+    "net": 1750.0,
+    "gross": 22815.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 103,
+    "net": 2680.0,
+    "gross": 26125.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 114,
+    "net": 9140.0,
+    "gross": 37275.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 116,
+    "net": 3835.0,
+    "gross": 41215.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 109,
+    "net": -2790.0,
+    "gross": 20970.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 103,
+    "net": 4110.0,
+    "gross": 25180.0
+   }
+  ],
+  "B no stop, 1 contract": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 118,
+    "net": 3755.0,
+    "gross": 20745.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 115,
+    "net": 3545.0,
+    "gross": 18635.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 116,
+    "net": -1365.0,
+    "gross": 18605.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 112,
+    "net": 15405.0,
+    "gross": 28955.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 115,
+    "net": 8605.0,
+    "gross": 26625.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 118,
+    "net": 4690.0,
+    "gross": 24930.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 103,
+    "net": 4260.0,
+    "gross": 26660.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 113,
+    "net": 23315.0,
+    "gross": 44750.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 114,
+    "net": 20995.0,
+    "gross": 51430.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 109,
+    "net": -1345.0,
+    "gross": 24180.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 103,
+    "net": 860.0,
+    "gross": 22915.0
+   }
+  ],
+  "C sized: $1,000 budget, 1x ATR(14)": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 118,
+    "net": 11780.0,
+    "gross": 35615.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 115,
+    "net": 6285.0,
+    "gross": 33570.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 116,
+    "net": -400.0,
+    "gross": 26575.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 112,
+    "net": 28200.0,
+    "gross": 50990.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 115,
+    "net": 12365.0,
+    "gross": 41025.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 118,
+    "net": 7605.0,
+    "gross": 40025.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 103,
+    "net": 4785.0,
+    "gross": 28615.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 113,
+    "net": 27300.0,
+    "gross": 51780.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 114,
+    "net": 21360.0,
+    "gross": 52555.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 109,
+    "net": -1660.0,
+    "gross": 29000.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 103,
+    "net": 1875.0,
+    "gross": 24825.0
+   }
+  ],
+  "D 1xATR stop + budget sizing": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 119,
+    "net": -795.0,
+    "gross": 28430.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 115,
+    "net": -8250.0,
+    "gross": 22485.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 118,
+    "net": -7720.0,
+    "gross": 19230.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 112,
+    "net": -45.0,
+    "gross": 28800.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 115,
+    "net": 17170.0,
+    "gross": 40505.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 118,
+    "net": 1610.0,
+    "gross": 30930.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 104,
+    "net": -4005.0,
+    "gross": 21980.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 114,
+    "net": 17430.0,
+    "gross": 44145.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 116,
+    "net": 6795.0,
+    "gross": 42835.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 109,
+    "net": -7795.0,
+    "gross": 23415.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 103,
+    "net": 7475.0,
+    "gross": 29035.0
+   }
+  ]
+ },
+ "independent": {
+  "A source: $1,000 stop, 1 contract": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 119,
+    "net": -2865.0,
+    "gross": 18340.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 115,
+    "net": 350.0,
+    "gross": 16185.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 116,
+    "net": -3520.0,
+    "gross": 16940.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 112,
+    "net": 8160.0,
+    "gross": 23925.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 115,
+    "net": 6040.0,
+    "gross": 26380.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 118,
+    "net": 1750.0,
+    "gross": 22815.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 103,
+    "net": 2680.0,
+    "gross": 26125.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 114,
+    "net": 9140.0,
+    "gross": 37275.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 116,
+    "net": 3835.0,
+    "gross": 41215.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 109,
+    "net": -2790.0,
+    "gross": 20970.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 103,
+    "net": 4110.0,
+    "gross": 25180.0
+   }
+  ],
+  "B no stop, 1 contract": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 118,
+    "net": 3755.0,
+    "gross": 20745.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 115,
+    "net": 3545.0,
+    "gross": 18635.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 116,
+    "net": -1365.0,
+    "gross": 18605.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 112,
+    "net": 15405.0,
+    "gross": 28955.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 115,
+    "net": 8605.0,
+    "gross": 26625.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 118,
+    "net": 4690.0,
+    "gross": 24930.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 103,
+    "net": 4260.0,
+    "gross": 26660.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 113,
+    "net": 23315.0,
+    "gross": 44750.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 114,
+    "net": 20995.0,
+    "gross": 51430.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 109,
+    "net": -1345.0,
+    "gross": 24180.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 103,
+    "net": 860.0,
+    "gross": 22915.0
+   }
+  ],
+  "C sized: $1,000 budget, 1x ATR(14)": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 118,
+    "net": 11780.0,
+    "gross": 35615.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 115,
+    "net": 6285.0,
+    "gross": 33570.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 116,
+    "net": -400.0,
+    "gross": 26575.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 112,
+    "net": 28200.0,
+    "gross": 50990.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 115,
+    "net": 12365.0,
+    "gross": 41025.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 118,
+    "net": 7605.0,
+    "gross": 40025.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 103,
+    "net": 4785.0,
+    "gross": 28615.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 113,
+    "net": 27300.0,
+    "gross": 51780.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 114,
+    "net": 21360.0,
+    "gross": 52555.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 109,
+    "net": -1660.0,
+    "gross": 29000.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 103,
+    "net": 1875.0,
+    "gross": 24825.0
+   }
+  ],
+  "D 1xATR stop + budget sizing": [
+   {
+    "block": 1,
+    "start": "2022-12-28",
+    "end": "2023-04-06",
+    "trades": 119,
+    "net": -795.0,
+    "gross": 28430.0
+   },
+   {
+    "block": 2,
+    "start": "2023-04-07",
+    "end": "2023-07-12",
+    "trades": 115,
+    "net": -8250.0,
+    "gross": 22485.0
+   },
+   {
+    "block": 3,
+    "start": "2023-07-13",
+    "end": "2023-10-13",
+    "trades": 118,
+    "net": -7720.0,
+    "gross": 19230.0
+   },
+   {
+    "block": 4,
+    "start": "2023-10-16",
+    "end": "2024-01-24",
+    "trades": 112,
+    "net": -45.0,
+    "gross": 28800.0
+   },
+   {
+    "block": 5,
+    "start": "2024-01-25",
+    "end": "2024-05-01",
+    "trades": 115,
+    "net": 17170.0,
+    "gross": 40505.0
+   },
+   {
+    "block": 6,
+    "start": "2024-05-02",
+    "end": "2024-08-09",
+    "trades": 118,
+    "net": 1610.0,
+    "gross": 30930.0
+   },
+   {
+    "block": 7,
+    "start": "2024-08-12",
+    "end": "2024-11-20",
+    "trades": 104,
+    "net": -4005.0,
+    "gross": 21980.0
+   },
+   {
+    "block": 8,
+    "start": "2024-11-21",
+    "end": "2025-02-28",
+    "trades": 114,
+    "net": 17430.0,
+    "gross": 44145.0
+   },
+   {
+    "block": 9,
+    "start": "2025-03-03",
+    "end": "2025-06-12",
+    "trades": 116,
+    "net": 6795.0,
+    "gross": 42835.0
+   },
+   {
+    "block": 10,
+    "start": "2025-06-13",
+    "end": "2025-09-19",
+    "trades": 109,
+    "net": -7795.0,
+    "gross": 23415.0
+   },
+   {
+    "block": 11,
+    "start": "2025-09-22",
+    "end": "2025-12-11",
+    "trades": 103,
+    "net": 7475.0,
+    "gross": 29035.0
+   }
+  ]
+ },
+ "verdict_independent": {
+  "A source: $1,000 stop, 1 contract": {
+   "blocks": 11,
+   "positive": 8,
+   "worst_block": 10,
+   "worst_net": -2790.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.133,
+   "passes_last6": true
+  },
+  "B no stop, 1 contract": {
+   "blocks": 11,
+   "positive": 9,
+   "worst_block": 10,
+   "worst_net": -1345.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.0556,
+   "passes_last6": true
+  },
+  "C sized: $1,000 budget, 1x ATR(14)": {
+   "blocks": 11,
+   "positive": 9,
+   "worst_block": 10,
+   "worst_net": -1660.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.0572,
+   "passes_last6": true
+  },
+  "D 1xATR stop + budget sizing": {
+   "blocks": 11,
+   "positive": 5,
+   "worst_block": 10,
+   "worst_net": -7795.0,
+   "last6_positive": 4,
+   "last6_share_of_gross": 0.3329,
+   "passes_last6": false
+  }
+ },
+ "verdict_literal": {
+  "A source: $1,000 stop, 1 contract": {
+   "blocks": 11,
+   "positive": 8,
+   "worst_block": 10,
+   "worst_net": -2790.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.133,
+   "passes_last6": true
+  },
+  "B no stop, 1 contract": {
+   "blocks": 11,
+   "positive": 9,
+   "worst_block": 10,
+   "worst_net": -1345.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.0556,
+   "passes_last6": true
+  },
+  "C sized: $1,000 budget, 1x ATR(14)": {
+   "blocks": 11,
+   "positive": 9,
+   "worst_block": 10,
+   "worst_net": -1660.0,
+   "last6_positive": 5,
+   "last6_share_of_gross": 0.0572,
+   "passes_last6": true
+  },
+  "D 1xATR stop + budget sizing": {
+   "blocks": 11,
+   "positive": 5,
+   "worst_block": 10,
+   "worst_net": -7795.0,
+   "last6_positive": 4,
+   "last6_share_of_gross": 0.3329,
+   "passes_last6": false
+  }
+ }
+}

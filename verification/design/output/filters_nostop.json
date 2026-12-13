@@ -1,0 +1,52 @@
+[
+ {
+  "variant": "raw (no stop)",
+  "trades": 1301,
+  "full": 79155.0,
+  "is_sharpe": 1.5177471367384117,
+  "oos_sharpe": 2.3194599099110795,
+  "is_net": 37690.0,
+  "oos_net": 41465.0,
+  "win_rate": 0.5204
+ },
+ {
+  "variant": "RTH only",
+  "trades": 1016,
+  "full": 25270.0,
+  "is_sharpe": 1.147330976996456,
+  "oos_sharpe": -0.3577963769182216,
+  "is_net": 34665.0,
+  "oos_net": -9395.0,
+  "win_rate": 0.5394
+ },
+ {
+  "variant": "non-RTH only",
+  "trades": 898,
+  "full": 32585.0,
+  "is_sharpe": 0.8744830922094722,
+  "oos_sharpe": 1.060420716998033,
+  "is_net": 13840.0,
+  "oos_net": 18745.0,
+  "win_rate": 0.5089
+ },
+ {
+  "variant": "range above median 200",
+  "trades": 823,
+  "full": -2660.0,
+  "is_sharpe": 0.9771074796728886,
+  "oos_sharpe": -1.3554743137025342,
+  "is_net": 21455.0,
+  "oos_net": -24115.0,
+  "win_rate": 0.4933
+ },
+ {
+  "variant": "both sides adverse-first",
+  "trades": 1302,
+  "full": 76800.0,
+  "is_sharpe": 1.5462019720487608,
+  "oos_sharpe": 2.1166539813996286,
+  "is_net": 38385.0,
+  "oos_net": 38415.0,
+  "win_rate": 0.52
+ }
+]

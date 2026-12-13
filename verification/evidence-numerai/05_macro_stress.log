@@ -1,0 +1,246 @@
+
+=== NQ on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         1301       3957.75     3.042  0.520       2.319      1.000
+base          1301       2756.08     2.118  0.505       1.815      0.696
+adverse       1058     -25037.89   -23.665  0.000     -14.473     -6.326
+worst          824     -29522.84   -35.829  0.000     -15.443     -7.460
+  verdict: ABANDON  (base retention 0.696, adverse sharpe -14.473)
+
+=== NQ on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         1301       3957.75     3.042  0.520       2.319      1.000
+base          1301       3493.28     2.685  0.515       2.124      0.883
+adverse       1058     -23638.77   -22.343  0.004     -13.751     -5.973
+worst          824     -25684.13   -31.170  0.000     -13.594     -6.490
+  verdict: ABANDON  (base retention 0.883, adverse sharpe -13.751)
+
+=== BTCUSDT on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3605      85063.28    23.596  0.488       2.965      1.000
+base          3605    -142397.60   -39.500  0.361      -3.859     -1.674
+adverse       2803    -719870.81  -256.822  0.000     -26.518     -8.463
+worst         2116    -568049.93  -268.455  0.000     -23.885     -6.678
+  verdict: ABANDON  (base retention -1.674, adverse sharpe -26.518)
+
+=== BTCUSDT on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3605      85063.28    23.596  0.488       2.965      1.000
+base          3605      73468.47    20.380  0.483       2.616      0.864
+adverse       2803    -528898.94  -188.690  0.000     -19.242     -6.218
+worst         2116    -453186.48  -214.171  0.000     -19.411     -5.328
+  verdict: ABANDON  (base retention 0.864, adverse sharpe -19.242)
+
+=== ETHUSDT on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3656       5911.40     1.617  0.475       2.578      1.000
+base          3656      -4043.51    -1.106  0.387      -1.255     -0.684
+adverse       2810     -38463.60   -13.688  0.000     -21.909     -6.507
+worst         2127     -29961.15   -14.086  0.000     -19.512     -5.068
+  verdict: ABANDON  (base retention -0.684, adverse sharpe -21.909)
+
+=== ETHUSDT on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3656       5911.40     1.617  0.475       2.578      1.000
+base          3656       5231.99     1.431  0.468       2.317      0.885
+adverse       2810     -30210.75   -10.751  0.000     -17.739     -5.111
+worst         2127     -25035.24   -11.770  0.000     -16.975     -4.235
+  verdict: ABANDON  (base retention 0.885, adverse sharpe -17.739)
+
+=== SOLUSDT on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3813        262.91     0.069  0.494       2.476      1.000
+base          3813       -145.46    -0.038  0.409      -1.030     -0.553
+adverse       2970      -1907.63    -0.642  0.000     -15.473     -7.256
+worst         2332      -1550.15    -0.665  0.000     -14.397     -5.896
+  verdict: ABANDON  (base retention -0.553, adverse sharpe -15.473)
+
+=== SOLUSDT on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3813        262.91     0.069  0.494       2.476      1.000
+base          3813        221.95     0.058  0.488       2.125      0.844
+adverse       2970      -1575.19    -0.530  0.000     -12.872     -5.991
+worst         2332      -1344.13    -0.576  0.000     -12.681     -5.112
+  verdict: ABANDON  (base retention 0.844, adverse sharpe -12.872)
+
+=== BNBUSDT on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3749       1048.32     0.280  0.504       2.360      1.000
+base          3749       -954.58    -0.255  0.370      -3.185     -0.911
+adverse       2904      -6686.84    -2.303  0.000     -20.795     -6.379
+worst         2208      -5220.07    -2.364  0.000     -19.148     -4.979
+  verdict: ABANDON  (base retention -0.911, adverse sharpe -20.795)
+
+=== BNBUSDT on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3749       1048.32     0.280  0.504       2.360      1.000
+base          3749        930.22     0.248  0.500       2.035      0.887
+adverse       2904      -5007.71    -1.724  0.000     -15.215     -4.777
+worst         2208      -4213.94    -1.908  0.000     -15.502     -4.020
+  verdict: ABANDON  (base retention 0.887, adverse sharpe -15.215)
+
+=== SPY on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         2468        -88.45    -0.036  0.494      -0.865      1.000
+base          2468       -110.01    -0.045  0.491      -1.028      1.244
+adverse       1933      -1227.78    -0.635  0.026     -11.503     13.881
+worst         1457      -1198.87    -0.823  0.001     -13.320     13.554
+  verdict: ABANDON  (base retention 1.244, adverse sharpe -11.503)
+
+=== SPY on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         2468        -88.45    -0.036  0.494      -0.865      1.000
+base          2468       -113.62    -0.046  0.489      -1.056      1.285
+adverse       1933      -1226.38    -0.634  0.027     -11.491     13.865
+worst         1457      -1192.51    -0.818  0.001     -13.258     13.482
+  verdict: ABANDON  (base retention 1.285, adverse sharpe -11.491)
+
+=== QQQ on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         2432        -89.20    -0.037  0.502      -0.916      1.000
+base          2432       -107.44    -0.044  0.500      -1.032      1.204
+adverse       1889      -1390.34    -0.736  0.022     -13.115     15.587
+worst         1440      -1330.29    -0.924  0.003     -13.278     14.913
+  verdict: ABANDON  (base retention 1.204, adverse sharpe -13.115)
+
+=== QQQ on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         2432        -89.20    -0.037  0.502      -0.916      1.000
+base          2432       -118.25    -0.049  0.498      -1.100      1.326
+adverse       1889      -1395.21    -0.739  0.021     -13.159     15.641
+worst         1440      -1329.49    -0.923  0.003     -13.271     14.904
+  verdict: ABANDON  (base retention 1.326, adverse sharpe -13.159)
+
+=== MDY on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         1623         70.92     0.044  0.537       0.657      1.000
+base          1623         55.55     0.034  0.532       0.571      0.783
+adverse       1023       -964.74    -0.943  0.075      -9.897    -13.604
+worst          696       -803.76    -1.155  0.019      -9.018    -11.334
+  verdict: ABANDON  (base retention 0.783, adverse sharpe -9.897)
+
+=== MDY on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         1623         70.92     0.044  0.537       0.657      1.000
+base          1623         43.68     0.027  0.530       0.504      0.616
+adverse       1023       -968.99    -0.947  0.074      -9.939    -13.664
+worst          696       -800.79    -1.151  0.019      -8.989    -11.292
+  verdict: ABANDON  (base retention 0.616, adverse sharpe -9.939)
+
+=== US500 on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3685       1434.63     0.389  0.517      -0.581      1.000
+base          3685      -6432.88    -1.746  0.299      -7.937     -4.484
+adverse       2909     -19176.20    -6.592  0.001     -26.365    -13.367
+worst         2312     -20656.81    -8.935  0.001     -25.204    -14.399
+  verdict: ABANDON  (base retention -4.484, adverse sharpe -26.365)
+
+=== US500 on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3685       1434.63     0.389  0.517      -0.581      1.000
+base          3685       1150.02     0.312  0.510      -0.850      0.802
+adverse       2909     -11937.26    -4.104  0.010     -16.608     -8.321
+worst         2312     -14348.47    -6.206  0.002     -18.609    -10.002
+  verdict: ABANDON  (base retention 0.802, adverse sharpe -16.608)
+
+=== USTEC on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3667      12085.50     3.296  0.552       0.125      1.000
+base          3667     -14473.14    -3.947  0.379      -4.468     -1.198
+adverse       2854     -81116.65   -28.422  0.004     -17.457     -6.712
+worst         2231     -80930.54   -36.275  0.002     -22.258     -6.696
+  verdict: ABANDON  (base retention -1.198, adverse sharpe -17.457)
+
+=== USTEC on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3667      12085.50     3.296  0.552       0.125      1.000
+base          3667      10800.32     2.945  0.543      -0.097      0.894
+adverse       2854     -57108.99   -20.010  0.010     -12.607     -4.725
+worst         2231     -60317.29   -27.036  0.004     -17.721     -4.991
+  verdict: ABANDON  (base retention 0.894, adverse sharpe -12.607)
+
+=== US30 on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3635       9675.20     2.662  0.499       0.679      1.000
+base          3635     -49982.28   -13.750  0.297      -5.528     -5.166
+adverse       2870    -151142.96   -52.663  0.002     -23.075    -15.622
+worst         2244    -154903.20   -69.030  0.000     -23.987    -16.010
+  verdict: ABANDON  (base retention -5.166, adverse sharpe -23.075)
+
+=== US30 on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro         3635       9675.20     2.662  0.499       0.679      1.000
+base          3635       7607.99     2.093  0.492       0.464      0.786
+adverse       2870     -96258.84   -33.540  0.007     -15.195     -9.949
+worst         2244    -107954.74   -48.108  0.000     -18.284    -11.158
+  verdict: ABANDON  (base retention 0.786, adverse sharpe -15.195)
+
+=== QQQUSDT on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro          197         35.30     0.179  0.487       2.607      1.000
+base           197       -118.09    -0.599  0.178      -8.618     -3.345
+adverse        168       -268.72    -1.600  0.000     -44.195     -7.612
+worst          137       -226.40    -1.653  0.000     -35.753     -6.413
+  verdict: ABANDON  (base retention -3.345, adverse sharpe -44.195)
+
+=== QQQUSDT on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro          197         35.30     0.179  0.487       2.607      1.000
+base           197         32.67     0.166  0.472       2.413      0.926
+adverse        168       -122.39    -0.729  0.000     -21.680     -3.467
+worst          137       -131.19    -0.958  0.000     -24.024     -3.716
+  verdict: ABANDON  (base retention 0.926, adverse sharpe -21.680)
+
+=== SPYUSDT on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro          206          2.60     0.013  0.437       0.304      1.000
+base           206       -169.73    -0.824  0.092     -19.357    -65.281
+adverse        175       -245.55    -1.403  0.000     -51.380    -94.441
+worst          135       -217.02    -1.608  0.000     -36.725    -83.468
+  verdict: ABANDON  (base retention -65.281, adverse sharpe -51.380)
+
+=== SPYUSDT on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro          206          2.60     0.013  0.437       0.304      1.000
+base           206          0.84     0.004  0.437       0.098      0.322
+adverse        175        -80.61    -0.461  0.000     -20.721    -31.003
+worst          135       -115.68    -0.857  0.000     -24.497    -44.492
+  verdict: ABANDON  (base retention 0.322, adverse sharpe -20.721)
+
+=== NDX100USDT on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro          345      -1399.00    -4.055  0.426      -1.494      1.000
+base           345     -12500.16   -36.232  0.159     -13.360      8.935
+adverse        270     -19077.82   -70.659  0.004     -32.487     13.637
+worst          230     -17999.88   -78.260  0.000     -27.549     12.866
+  verdict: ABANDON  (base retention 8.935, adverse sharpe -32.487)
+
+=== NDX100USDT on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro          345      -1399.00    -4.055  0.426      -1.494      1.000
+base           345      -1565.71    -4.538  0.426      -1.672      1.119
+adverse        270      -9352.24   -34.638  0.118     -16.784      6.685
+worst          230     -11379.03   -49.474  0.035     -18.776      8.134
+  verdict: ABANDON  (base retention 1.119, adverse sharpe -16.784)
+
+=== SP500USDT on venue: own fee and spread ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro          326       -628.30    -1.927  0.432      -3.084      1.000
+base           326      -3344.77   -10.260  0.107     -16.301      5.324
+adverse        243      -4102.75   -16.884  0.000     -29.237      6.530
+worst          176      -3191.66   -18.134  0.006     -29.143      5.080
+  verdict: ABANDON  (base retention 5.324, adverse sharpe -29.237)
+
+=== SP500USDT on lighter: zero maker and taker fee, 300 ms forced delay ===
+case        trades    net points       avg    win  OOS sharpe  retention
+macro          326       -628.30    -1.927  0.432      -3.084      1.000
+base           326       -654.44    -2.007  0.432      -3.212      1.042
+adverse        243      -1823.56    -7.504  0.156     -13.768      2.902
+worst          176      -1874.42   -10.650  0.028     -18.760      2.983
+  verdict: ABANDON  (base retention 1.042, adverse sharpe -13.768)
+
+wrote results/macro_stress.json
+
+real	0m19.696s
+user	0m21.673s
+sys	0m0.582s

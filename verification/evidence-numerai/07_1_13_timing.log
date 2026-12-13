@@ -1,0 +1,10 @@
+macro runtime ms   median=14.073 runs=[14.368, 14.073, 13.496]
+engine with paths s median=2.1988 runs=[2.1882, 2.2073, 2.1988]
+engine no path    s median=1.0125 runs=[1.0804, 1.0125, 1.0033]
+speedup vs engine with 1-minute paths = 156.2x
+speedup vs engine on the same no-path bars = 71.9x
+ratio implied by the claim (12.7 ms vs 8 s) = 630x
+
+real	0m41.376s
+user	0m42.968s
+sys	0m1.266s

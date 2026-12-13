@@ -1,0 +1,42 @@
+[
+ {
+  "case": "1-minute paths (measured), stop on",
+  "trades": 1305,
+  "full": 24350.0,
+  "is": 17945.0,
+  "oos": 6405.0,
+  "avg": 18.66,
+  "win": 0.4950191570881226,
+  "dd": -20215.0
+ },
+ {
+  "case": "1-minute paths (measured), no stop",
+  "trades": 1301,
+  "full": 76105.0,
+  "is": 37690.0,
+  "oos": 38415.0,
+  "avg": 58.5,
+  "win": 0.5196003074558032,
+  "dd": -14045.0
+ },
+ {
+  "case": "adverse-first (assumed), stop on",
+  "trades": 1316,
+  "full": -265615.0,
+  "is": -132440.0,
+  "oos": -133175.0,
+  "avg": -201.84,
+  "win": 0.38753799392097266,
+  "dd": -266640.0
+ },
+ {
+  "case": "adverse-first (assumed), no stop",
+  "trades": 1301,
+  "full": 79155.0,
+  "is": 37690.0,
+  "oos": 41465.0,
+  "avg": 60.84,
+  "win": 0.5203689469638739,
+  "dd": -10995.0
+ }
+]

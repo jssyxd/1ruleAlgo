@@ -1,0 +1,61 @@
+stop__next_open__slip1                       full net=  -516451.46 choice=  -322348.98 holdout=  -194102.48 v=0
+stop__next_open__slip2                       full net=  -529016.52 choice=  -330924.05 holdout=  -198092.46 v=0
+stop__next_close__slip1                      full net=  -536581.30 choice=  -330015.02 holdout=  -206566.28 v=0
+stop__next_close__slip2                      full net=  -548776.49 choice=  -338025.02 holdout=  -210751.47 v=0
+stop__ladder_entry_price__slip1              full net=  -501844.07 choice=  -314379.83 holdout=  -187464.25 v=0
+stop__ladder_entry_price__slip2              full net=  -513060.06 choice=  -322796.94 holdout=  -190263.12 v=0
+stop__ladder_bar_close__slip1                full net=  -463017.89 choice=  -290022.32 holdout=  -172995.57 v=0
+stop__ladder_bar_close__slip2                full net=  -473491.64 choice=  -297356.05 holdout=  -176135.59 v=0
+stop__ladder_next_open__slip1                full net=  -516451.46 choice=  -322348.98 holdout=  -194102.48 v=0
+stop__ladder_next_open__slip2                full net=  -529016.52 choice=  -330924.05 holdout=  -198092.46 v=0
+limit__next_open__slip1                      full net=  -445699.28 choice=  -283691.15 holdout=  -162008.13 v=0
+limit__next_open__slip2                      full net=  -455314.09 choice=  -290030.96 holdout=  -165283.13 v=0
+limit__next_close__slip1                     full net=  -464485.64 choice=  -291895.14 holdout=  -172590.50 v=0
+limit__next_close__slip2                     full net=  -473810.43 choice=  -298039.93 holdout=  -175770.50 v=0
+limit__ladder_entry_price__slip1             full net=  -423186.27 choice=  -269757.76 holdout=  -153428.51 v=0
+limit__ladder_entry_price__slip2             full net=  -431421.24 choice=  -275586.59 holdout=  -155834.65 v=0
+limit__ladder_bar_close__slip1               full net=  -391632.51 choice=  -250233.82 holdout=  -141398.68 v=0
+limit__ladder_bar_close__slip2               full net=  -399047.45 choice=  -255148.70 holdout=  -143898.75 v=0
+limit__ladder_next_open__slip1               full net=  -445699.28 choice=  -283691.15 holdout=  -162008.13 v=0
+limit__ladder_next_open__slip2               full net=  -455314.09 choice=  -290030.96 holdout=  -165283.13 v=0
+limit_better1__next_open__slip1              full net=  -449135.27 choice=  -283846.73 holdout=  -165288.53 v=0
+limit_better1__next_open__slip2              full net=  -458705.09 choice=  -290146.56 holdout=  -168558.53 v=0
+limit_better1__next_close__slip1             full net=  -472312.46 choice=  -293811.02 holdout=  -178501.44 v=0
+limit_better1__next_close__slip2             full net=  -481587.26 choice=  -299915.83 holdout=  -181671.43 v=0
+limit_better1__ladder_entry_price__slip1     full net=  -427197.11 choice=  -270251.96 holdout=  -156945.15 v=0
+limit_better1__ladder_entry_price__slip2     full net=  -435382.09 choice=  -276040.81 holdout=  -159341.28 v=0
+limit_better1__ladder_bar_close__slip1       full net=  -395156.07 choice=  -250495.81 holdout=  -144660.26 v=0
+limit_better1__ladder_bar_close__slip2       full net=  -402536.02 choice=  -255380.70 holdout=  -147155.33 v=0
+limit_better1__ladder_next_open__slip1       full net=  -449135.27 choice=  -283846.73 holdout=  -165288.53 v=0
+limit_better1__ladder_next_open__slip2       full net=  -458705.09 choice=  -290146.56 holdout=  -168558.53 v=0
+ladder4__next_open__slip1                    full net=  -465576.02 choice=  -301425.25 holdout=  -164150.78 v=0
+ladder4__next_open__slip2                    full net=  -476350.95 choice=  -308610.10 holdout=  -167740.86 v=0
+ladder4__next_close__slip1                   full net=  -491318.10 choice=  -307332.94 holdout=  -183985.16 v=0
+ladder4__next_close__slip2                   full net=  -501668.00 choice=  -314217.76 holdout=  -187450.24 v=0
+ladder4__ladder_entry_price__slip1           full net=  -444788.72 choice=  -289886.64 holdout=  -154902.08 v=0
+ladder4__ladder_entry_price__slip2           full net=  -454795.43 choice=  -297007.49 holdout=  -157787.94 v=0
+ladder4__ladder_bar_close__slip1             full net=  -412948.88 choice=  -268978.09 holdout=  -143970.79 v=0
+ladder4__ladder_bar_close__slip2             full net=  -421583.92 choice=  -274777.99 holdout=  -146805.92 v=0
+ladder4__ladder_next_open__slip1             full net=  -465576.02 choice=  -301425.25 holdout=  -164150.78 v=0
+ladder4__ladder_next_open__slip2             full net=  -476350.95 choice=  -308610.10 holdout=  -167740.86 v=0
+ladder4_better1__next_open__slip1            full net=  -466991.08 choice=  -302000.89 holdout=  -164990.19 v=0
+ladder4_better1__next_open__slip2            full net=  -477786.03 choice=  -309190.74 holdout=  -168595.29 v=0
+ladder4_better1__next_close__slip1           full net=  -491918.29 choice=  -307438.50 holdout=  -184479.79 v=0
+ladder4_better1__next_close__slip2           full net=  -502283.21 choice=  -314323.32 holdout=  -187959.88 v=0
+ladder4_better1__ladder_entry_price__slip1   full net=  -446667.63 choice=  -290711.21 holdout=  -155956.41 v=0
+ladder4_better1__ladder_entry_price__slip2   full net=  -456704.35 choice=  -297852.07 holdout=  -158852.28 v=0
+ladder4_better1__ladder_bar_close__slip1     full net=  -414205.99 choice=  -269553.73 holdout=  -144652.26 v=0
+ladder4_better1__ladder_bar_close__slip2     full net=  -422856.04 choice=  -275358.63 holdout=  -147497.40 v=0
+ladder4_better1__ladder_next_open__slip1     full net=  -466991.08 choice=  -302000.89 holdout=  -164990.19 v=0
+ladder4_better1__ladder_next_open__slip2     full net=  -477786.03 choice=  -309190.74 holdout=  -168595.29 v=0
+
+top five by the choice windows:
+  limit__ladder_bar_close__slip1               choice=  -250233.82 holdout=  -141398.68
+  limit_better1__ladder_bar_close__slip1       choice=  -250495.81 holdout=  -144660.26
+  limit__ladder_bar_close__slip2               choice=  -255148.70 holdout=  -143898.75
+  limit_better1__ladder_bar_close__slip2       choice=  -255380.70 holdout=  -147155.33
+  ladder4__ladder_bar_close__slip1             choice=  -268978.09 holdout=  -143970.79
+
+real	2m38.967s
+user	14m36.285s
+sys	0m51.404s

@@ -1,0 +1,7 @@
+series  model_trades  engine_trades  mismatched_trades  model_gross_dollars  engine_gross_dollars status
+    ES          3484           3484                  0             11787.00              11787.00  match
+   EMD          1349           1349                  0             45809.95              45809.95  match
+    YM          3437           3437                  0             67170.00              67170.00  match
+   QQQ          1435           1435                  0             57854.02              57854.02  match
+   SPY          1460           1460                  0             43092.48              43092.48  match
+exit=0

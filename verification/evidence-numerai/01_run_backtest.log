@@ -1,0 +1,112 @@
+facts: {
+ "source": "data/Dataset_NQ_1min_2022_2025.csv",
+ "one_minute_rows": 1048575,
+ "bars": 34959,
+ "first_bar_start": "2022-12-26T18:00:00-05:00",
+ "last_bar_end": "2025-12-11T17:00:00-05:00",
+ "trade_dates": 766,
+ "first_trade_date": "2022-12-27",
+ "last_trade_date": "2025-12-11",
+ "dropped_truncated_trade_date": "2025-12-12",
+ "partial_bars": 148,
+ "min_minutes_in_a_bar": 3,
+ "segments": 12,
+ "scheduled_roll_dates": [
+  "2022-03-14",
+  "2022-06-13",
+  "2022-09-12",
+  "2022-12-12",
+  "2023-03-13",
+  "2023-06-12",
+  "2023-09-11",
+  "2023-12-11",
+  "2024-03-11",
+  "2024-06-17",
+  "2024-09-16",
+  "2024-12-16",
+  "2025-03-17",
+  "2025-06-16",
+  "2025-09-15",
+  "2025-12-15"
+ ]
+}
+bar audit: pass | roll ledger: insufficient-evidence
+log violations: none
+sessions that closed before 16:00 CT: 32
+intra-trade-date gaps: [{'trade_date': '2025-11-28', 'gap_minutes': 660.0, 'previous_bar_end': '2025-11-27T22:00:00-05:00'}]
+exits: {'next_bar_open': 1168, 'protective_stop': 137, 'ladder_rung': 0, 'next_bar_close': 0, 'session_close': 0}
+suppressions: {'warmup': 600, 'final_bar_of_session': 735, 'exit_in_this_bar': 1168, 'both_levels_touched': 1}
+
+label | sample | bars | trades | longs | shorts | net_dollars | avg_dollars | win_rate | max_drawdown_dollars | worst_trade_dollars | trades_over_risk_dollars | unclosed_positions
+full | 2022-12-27..2025-12-11 | 34959 | 1305 | 776 | 529 | 24350.0 | 18.66 | 0.495 | -20215.0 | -1000.0 | 0 | 0
+2023 | 2022-12-27..2023-12-31 | 11958 | 450 | 260 | 190 | -925.0 | -2.06 | 0.5022 | -8575.0 | -1000.0 | 0 | 0
+2024 | 2024-01-01..2024-12-31 | 11837 | 430 | 258 | 172 | 18870.0 | 43.88 | 0.5302 | -10705.0 | -1000.0 | 0 | 0
+2025 | 2025-01-01..2025-12-11 | 11164 | 425 | 258 | 167 | 6405.0 | 15.07 | 0.4518 | -20215.0 | -1000.0 | 0 | 0
+
+reference_no_fees                trades=1305 net=   24350.00 avg=18.66 worst=-1000.0 maker=0 taker=2610 violations=none
+taker_1tick_pct                  trades=1306 net= -516451.46 avg=-395.45 worst=-1531.61 maker=0 taker=2612 violations=none
+taker_2tick_pct                  trades=1306 net= -529016.52 avg=-405.07 worst=-1536.61 maker=0 taker=2612 violations=none
+taker_1tick_per_contract         trades=1306 net=    2484.80 avg=1.9 worst=-1009.2 maker=0 taker=2612 violations=none
+maker_entry_limit_pct            trades=1279 net= -445699.28 avg=-348.47 worst=-1522.29 maker=658 taker=1900 violations=none
+maker_entry_limit_per_contract   trades=1279 net=  -17371.80 avg=-13.58 worst=-1009.2 maker=658 taker=1900 violations=none
+ladder_entry_price_pct           trades=1306 net= -501844.07 avg=-384.26 worst=-1531.61 maker=178 taker=2434 violations=none
+ladder_bar_close_pct             trades=1306 net= -463017.89 avg=-354.53 worst=-1531.61 maker=428 taker=2184 violations=none
+ladder_next_open_pct             trades=1306 net= -516451.46 avg=-395.45 worst=-1531.61 maker=0 taker=2612 violations=none
+ladder_bar_close_per_contract    trades=1306 net=    3669.80 avg=2.81 worst=-1009.2 maker=428 taker=2184 violations=none
+hold_full_bar_pct                trades=1306 net= -536581.30 avg=-410.86 worst=-1531.61 maker=0 taker=2612 violations=none
+hold_full_bar_per_contract       trades=1306 net=  -17620.20 avg=-13.49 worst=-1009.2 maker=0 taker=2612 violations=none
+taker_2tick_per_contract         trades=1306 net=  -10080.20 avg=-7.72 worst=-1014.2 maker=0 taker=2612 violations=none
+ladder_entry_price_per_contract  trades=1306 net=   -4450.20 avg=-3.41 worst=-1009.2 maker=178 taker=2434 violations=none
+all_limit_per_contract           trades=1279 net=  -16586.80 avg=-12.97 worst=-1009.2 maker=1097 taker=1461 violations=none
+all_limit_pct                    trades=1279 net= -391632.51 avg=-306.2 worst=-1522.29 maker=1097 taker=1461 violations=none
+one_long_one_short_per_date      trades= 881 net= -368953.97 avg=-418.79 worst=-1532.14 maker=0 taker=1762 violations=none
+entry_limit_one_tick_better      trades=1279 net= -449135.27 avg=-351.16 worst=-1522.29 maker=668 taker=1890 violations=none
+regular_session_only             trades=1025 net= -391404.81 avg=-381.86 worst=-1532.14 maker=0 taker=2050 violations=none
+range_above_median_200           trades= 772 net= -300466.74 avg=-389.21 worst=-1528.01 maker=0 taker=1544 violations=none
+entry_ladder_4_rungs             trades=1301 net= -412948.88 avg=-317.41 worst=-1522.29 maker=876 taker=1726 violations=none
+
+venue rows, read 2026-12-05, fingerprint c0ed87e04f593acb:
+venue_binance_spot_market                trades=1306 net=-1040872.92 avg=-796.99 maker=0 taker=2612 violations=none
+venue_binance_spot_all_limit             trades=1301 net=-1042273.49 avg=-801.13 maker=876 taker=1726 violations=none
+venue_binance_perp_market                trades=1306 net= -516451.46 avg=-395.45 maker=0 taker=2612 violations=none
+venue_binance_perp_all_limit             trades=1301 net= -412948.88 avg=-317.41 maker=876 taker=1726 violations=none
+venue_okx_spot_market                    trades=1306 net=-1040872.92 avg=-796.99 maker=0 taker=2612 violations=none
+venue_okx_spot_all_limit                 trades=1301 net= -970979.91 avg=-746.33 maker=876 taker=1726 violations=none
+venue_okx_perp_market                    trades=1306 net= -516451.46 avg=-395.45 maker=0 taker=2612 violations=none
+venue_okx_perp_all_limit                 trades=1301 net= -412948.88 avg=-317.41 maker=876 taker=1726 violations=none
+venue_bybit_spot_market                  trades=1306 net=-1040872.92 avg=-796.99 maker=0 taker=2612 violations=none
+venue_bybit_spot_all_limit               trades=1301 net=-1042273.49 avg=-801.13 maker=876 taker=1726 violations=none
+venue_bybit_perp_market                  trades=1306 net= -568893.61 avg=-435.6 maker=0 taker=2612 violations=none
+venue_bybit_perp_all_limit               trades=1301 net= -447363.91 avg=-343.86 maker=876 taker=1726 violations=none
+venue_coinbase_spot_market               trades=1306 net=-9431616.28 avg=-7221.76 maker=0 taker=2612 violations=none
+venue_coinbase_spot_all_limit            trades=1301 net=-7974549.90 avg=-6129.55 maker=876 taker=1726 violations=none
+venue_coinbase_futures_market            trades=1306 net=-1041264.72 avg=-797.29 maker=0 taker=2612 violations=none
+venue_coinbase_futures_all_limit         trades=1301 net=-1024840.39 avg=-787.73 maker=876 taker=1726 violations=none
+venue_kraken_spot_market                 trades=1306 net=-8382773.36 avg=-6418.66 maker=0 taker=2612 violations=none
+venue_kraken_spot_all_limit              trades=1301 net=-6929781.42 avg=-5326.5 maker=876 taker=1726 violations=none
+venue_kraken_futures_market              trades=1306 net= -516451.46 avg=-395.45 maker=0 taker=2612 violations=none
+venue_kraken_futures_all_limit           trades=1301 net= -412948.88 avg=-317.41 maker=876 taker=1726 violations=none
+venue_hyperliquid_perp_market            trades=1306 net= -464009.31 avg=-355.29 maker=0 taker=2612 violations=none
+venue_hyperliquid_perp_all_limit         trades=1301 net= -360710.46 avg=-277.26 maker=876 taker=1726 violations=none
+venue_lighter_standard_market            trades=1306 net=    7970.00 avg=6.1 maker=0 taker=2612 violations=none
+venue_lighter_standard_all_limit         trades=1301 net=    2495.00 avg=1.92 maker=876 taker=1726 violations=none
+venue_lighter_plus_market                trades=1306 net=  -44472.15 avg=-34.05 maker=0 taker=2612 violations=none
+venue_lighter_plus_all_limit             trades=1301 net=  -49743.42 avg=-38.23 maker=876 taker=1726 violations=none
+venue_lighter_premium_market             trades=1306 net= -285706.02 avg=-218.76 maker=0 taker=2612 violations=none
+venue_lighter_premium_all_limit          trades=1301 net= -204487.89 avg=-157.18 maker=876 taker=1726 violations=none
+venue_lighter_rh_standard_market         trades=1306 net=    7970.00 avg=6.1 maker=0 taker=2612 violations=none
+venue_lighter_rh_standard_all_limit      trades=1301 net=    2495.00 avg=1.92 maker=876 taker=1726 violations=none
+venue_lighter_rh_plus_market             trades=1306 net= -149356.44 avg=-114.36 maker=0 taker=2612 violations=none
+venue_lighter_rh_plus_all_limit          trades=1301 net= -154220.27 avg=-118.54 maker=876 taker=1726 violations=none
+venue_lighter_rh_premium_market          trades=1306 net= -359125.02 avg=-274.98 maker=0 taker=2612 violations=none
+venue_lighter_rh_premium_all_limit       trades=1301 net= -281186.36 avg=-216.13 maker=876 taker=1726 violations=none
+venue_dydx_tier1_market                  trades=1306 net= -516451.46 avg=-395.45 maker=0 taker=2612 violations=none
+venue_dydx_tier1_all_limit               trades=1301 net= -377302.10 avg=-290.01 maker=876 taker=1726 violations=none
+venue_mexc_futures_market                trades=1306 net= -201798.58 avg=-154.52 maker=0 taker=2612 violations=none
+venue_mexc_futures_all_limit             trades=1301 net= -135165.12 avg=-103.89 maker=876 taker=1726 violations=none
+venue_gmx_market                         trades=1306 net= -411567.17 avg=-315.14 maker=0 taker=2612 violations=none
+venue_gmx_all_limit                      trades=1301 net= -415412.39 avg=-319.3 maker=876 taker=1726 violations=none
+
+real	5m28.004s
+user	9m48.260s
+sys	1m1.609s

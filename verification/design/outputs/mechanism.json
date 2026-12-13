@@ -1,0 +1,36 @@
+{
+ "rule": {
+  "net": 107595.0,
+  "sharpe": 0.0919,
+  "max_dd": -14025.0
+ },
+ "flat1": {
+  "net": 76105.0,
+  "sharpe": 0.0817,
+  "max_dd": -14045.0
+ },
+ "reversed": {
+  "net": 130495.0,
+  "sharpe": 0.0594,
+  "max_dd": -35340.0
+ },
+ "random_net_range": [
+  45460.0,
+  190100.0
+ ],
+ "random_sharpe_range": [
+  0.0291,
+  0.1121
+ ],
+ "random_net_median": 114280.0,
+ "random_sharpe_median": 0.071,
+ "random_maxdd_range": [
+  -51255.0,
+  -13595.0
+ ],
+ "random_draws": 500,
+ "random_higher_net": 310,
+ "random_higher_sharpe": 28,
+ "random_lower_maxdd": 495,
+ "random_within_2pct_drawdown": 2
+}

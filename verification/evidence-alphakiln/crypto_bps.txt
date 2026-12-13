@@ -1,0 +1,3 @@
+BTCUSDT: trades=4250 mean_gross_bps=5.4856 median=-0.2716 min=-419.1330 max=1050.4202 avg_gross_dollars=26.4258 mean_entry_px=51002.11
+ETHUSDT: trades=4330 mean_gross_bps=11.2876 median=0.7457 min=-557.5727 max=933.6499 avg_gross_dollars=2.2468 mean_entry_px=2188.69
+SOLUSDT: trades=4088 mean_gross_bps=9.3191 median=0.6601 min=-777.7975 max=1500.8395 avg_gross_dollars=0.0675 mean_entry_px=92.76

@@ -1,0 +1,90 @@
+[
+ {
+  "risk_dollars": 0.0,
+  "stop_points": 0.0,
+  "stop_in_median_bars": null,
+  "trades": 1301,
+  "full_dollars": 79155.0,
+  "avg_dollars": 60.842,
+  "is_sharpe": 1.5177471367384117,
+  "oos_sharpe": 2.3194599099110795,
+  "win_rate": 0.5204
+ },
+ {
+  "risk_dollars": 500.0,
+  "stop_points": 25.0,
+  "stop_in_median_bars": 0.341,
+  "trades": 1327,
+  "full_dollars": -287615.0,
+  "avg_dollars": -216.741,
+  "is_sharpe": -9.901058857403312,
+  "oos_sharpe": -9.220070877731295,
+  "win_rate": 0.2479
+ },
+ {
+  "risk_dollars": 1000.0,
+  "stop_points": 50.0,
+  "stop_in_median_bars": 0.683,
+  "trades": 1316,
+  "full_dollars": -265615.0,
+  "avg_dollars": -201.835,
+  "is_sharpe": -4.935370247850353,
+  "oos_sharpe": -8.500089006465982,
+  "win_rate": 0.3875
+ },
+ {
+  "risk_dollars": 1500.0,
+  "stop_points": 75.0,
+  "stop_in_median_bars": 1.024,
+  "trades": 1310,
+  "full_dollars": -178300.0,
+  "avg_dollars": -136.107,
+  "is_sharpe": -2.279680016598452,
+  "oos_sharpe": -5.971992787703533,
+  "win_rate": 0.4534
+ },
+ {
+  "risk_dollars": 2000.0,
+  "stop_points": 100.0,
+  "stop_in_median_bars": 1.365,
+  "trades": 1307,
+  "full_dollars": -72125.0,
+  "avg_dollars": -55.184,
+  "is_sharpe": -0.5465729417993904,
+  "oos_sharpe": -2.7434464968522816,
+  "win_rate": 0.4874
+ },
+ {
+  "risk_dollars": 3000.0,
+  "stop_points": 150.0,
+  "stop_in_median_bars": 2.048,
+  "trades": 1304,
+  "full_dollars": 8340.0,
+  "avg_dollars": 6.396,
+  "is_sharpe": 0.8191352027048446,
+  "oos_sharpe": -0.620354130506968,
+  "win_rate": 0.5084
+ },
+ {
+  "risk_dollars": 5000.0,
+  "stop_points": 250.0,
+  "stop_in_median_bars": 3.413,
+  "trades": 1302,
+  "full_dollars": 61700.0,
+  "avg_dollars": 47.389,
+  "is_sharpe": 1.4827159039339484,
+  "oos_sharpe": 1.232637982164914,
+  "win_rate": 0.5192
+ },
+ {
+  "risk_dollars": 10000.0,
+  "stop_points": 500.0,
+  "stop_in_median_bars": 6.826,
+  "trades": 1301,
+  "full_dollars": 79155.0,
+  "avg_dollars": 60.842,
+  "is_sharpe": 1.5177471367384117,
+  "oos_sharpe": 2.3194599099110795,
+  "win_rate": 0.5204
+ }
+]

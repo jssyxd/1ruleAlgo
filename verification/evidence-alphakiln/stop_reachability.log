@@ -1,0 +1,19 @@
+  skip BTCUSDT BTCUSDT-30m-2026-11: download failed: https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/30m/BTCUSDT-30m-2026-11.zip
+  skip ETHUSDT ETHUSDT-30m-2026-11: download failed: https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/30m/ETHUSDT-30m-2026-11.zip
+  skip SOLUSDT SOLUSDT-30m-2020-01: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-01.zip
+  skip SOLUSDT SOLUSDT-30m-2020-03: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-03.zip
+  skip SOLUSDT SOLUSDT-30m-2020-02: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-02.zip
+  skip SOLUSDT SOLUSDT-30m-2020-04: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-04.zip
+  skip SOLUSDT SOLUSDT-30m-2020-05: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-05.zip
+  skip SOLUSDT SOLUSDT-30m-2020-07: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-07.zip
+  skip SOLUSDT SOLUSDT-30m-2020-06: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2020-06.zip
+  skip SOLUSDT SOLUSDT-30m-2026-11: download failed: https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/30m/SOLUSDT-30m-2026-11.zip
+ symbol  stop_points  median_bar_range_points  p90_bar_range_points  bars_wider_than_stop  stop_in_median_bars
+BTCUSDT       1000.0               195.680000             573.05800              0.022992             5.110384
+ETHUSDT       1000.0                11.540000              34.35000              0.000000            86.655113
+SOLUSDT       1000.0                 0.624000               2.14000              0.000000          1602.564103
+   NQ=F         50.0                73.250000             170.50000              0.765882             0.682594
+   ES=F        200.0                11.250000              28.50000              0.000000            17.777778
+   YM=F        200.0                73.000000             174.40000              0.073876             2.739726
+    QQQ         10.0                 2.344971               5.57395              0.019659             4.264446
+    SPY         10.0                 1.641022               4.09353              0.007874             6.093765

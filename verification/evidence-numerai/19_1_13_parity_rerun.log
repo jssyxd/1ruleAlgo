@@ -1,0 +1,9 @@
+ENGINE no-path adverse-first variant
+  trades=1316 net_dollars=-265615.00 avg=-201.83510638297872 win=0.38753799392097266
+MACRO layer, same bars, $1,000 stop, multiplier 20
+  trades=1316 net_dollars=-265615.00 avg=-201.84 win=0.3875
+  delta trades=0 delta net=0.00
+
+macro runtime ms: median=13.416 runs=[13.268, 13.416, 13.778]
+engine runtime s: median=1.1227 runs=[1.2687, 1.0503, 1.1227]
+speedup = 83.7x

@@ -1,0 +1,4 @@
+no stop, points (multiplier 1): trades=1301 net_points=3957.75
+a 50-point stop (the NQ $1,000 stop), points (multiplier 1): trades=1316 net_points=-13280.75
+the $1,000 stop, dollars (multiplier 20, the engine's contract): trades=1316 net_dollars=-265615.00
+no stop, dollars (multiplier 20): trades=1301 net_dollars=79155.00 (= 3957.75 points)

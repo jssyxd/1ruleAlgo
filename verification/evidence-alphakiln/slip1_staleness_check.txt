@@ -1,0 +1,26 @@
+=== committed nautilus_slip1 metrics vs fresh ===
+  EMD  avg_trade_net    fresh=np.float64(-70.02661966759027) committed=np.float64(-70.0464196675901) diff=+0.0198
+  EMD  total_net        fresh=np.float64(-101118.43880000035) committed=np.float64(-101147.03000000012) diff=+28.5912
+  EMD  max_dd           fresh=np.float64(-100789.43860000024) committed=np.float64(-100818.01000000004) diff=+28.5714
+  EMD  sharpe           fresh=np.float64(-10.234696998503765) committed=np.float64(-10.237514747229431) diff=+0.0028
+  EMD  calmar           fresh=np.float64(-0.1673061344876011) committed=np.float64(-0.1673060129722256) diff=-0.0000
+  EMD  profit_factor    fresh=np.float64(0.1615186002266938) committed=np.float64(0.1614647630349219) diff=+0.0001
+  QQQ  avg_trade_net    fresh=np.float64(-68.37957377690816) committed=np.float64(-68.39937377690812) diff=+0.0198
+  QQQ  total_net        fresh=np.float64(-104825.8866000002) committed=np.float64(-104856.24000000017) diff=+30.3534
+  QQQ  max_dd           fresh=np.float64(-104551.88620000024) committed=np.float64(-104582.2000000002) diff=+30.3138
+  QQQ  sharpe           fresh=np.float64(-11.864520277684385) committed=np.float64(-11.867831359856472) diff=+0.0033
+  QQQ  calmar           fresh=np.float64(-0.1671988198233687) committed=np.float64(-0.1671987562904352) diff=-0.0000
+  QQQ  profit_factor    fresh=np.float64(0.1064465148622218) committed=np.float64(0.1064063147278909) diff=+0.0000
+  SPY  avg_trade_net    fresh=np.float64(-56.68979459459485) committed=np.float64(-56.70959459459466) diff=+0.0198
+  SPY  total_net        fresh=np.float64(-88095.94080000039) committed=np.float64(-88126.71000000011) diff=+30.7692
+  SPY  max_dd           fresh=np.float64(-87898.94040000036) committed=np.float64(-87929.67000000014) diff=+30.7296
+  SPY  sharpe           fresh=np.float64(-11.009091921554012) committed=np.float64(-11.012839851792984) diff=+0.0037
+  SPY  calmar           fresh=np.float64(-0.1671355341537417) committed=np.float64(-0.1671354786390372) diff=-0.0000
+  SPY  profit_factor    fresh=np.float64(0.0996040470977387) committed=np.float64(0.0995570673053341) diff=+0.0000
+
+=== internal consistency of COMMITTED slip1: json total_net vs sum(trades net_dollars) ===
+  ES   json_total_net=-88719.5500 csv_sum_net=-88719.5500 diff=+0.0000  csv_final_equity=-88719.5500
+  EMD  json_total_net=-101147.0300 csv_sum_net=-101147.0300 diff=+0.0000  csv_final_equity=-101147.0300
+  YM   json_total_net=-583646.0000 csv_sum_net=-583646.0000 diff=+0.0000  csv_final_equity=-583646.0000
+  QQQ  json_total_net=-104856.2400 csv_sum_net=-104856.2400 diff=+0.0000  csv_final_equity=-104856.2400
+  SPY  json_total_net=-88126.7100 csv_sum_net=-88126.7100 diff=+0.0000  csv_final_equity=-88126.7100

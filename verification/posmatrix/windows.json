@@ -1,0 +1,3239 @@
+{
+ "scenarios": {
+  "reference_no_fees": {
+   "violations": 0,
+   "full": {
+    "trades": 1305,
+    "net_dollars": 24350.0,
+    "avg_dollars": 18.66,
+    "win_rate": 0.495,
+    "max_drawdown_dollars": -20215.0,
+    "profit_factor": 1.094,
+    "maker_fills": 0,
+    "taker_fills": 2610
+   },
+   "IS_2023_2024": {
+    "trades": 880,
+    "net_dollars": 17945.0,
+    "avg_dollars": 20.39,
+    "win_rate": 0.5159,
+    "max_drawdown_dollars": -10705.0,
+    "profit_factor": 1.119,
+    "maker_fills": 0,
+    "taker_fills": 1760
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": 6405.0,
+    "avg_dollars": 15.07,
+    "win_rate": 0.4518,
+    "max_drawdown_dollars": -20215.0,
+    "profit_factor": 1.059,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -925.0,
+    "avg_dollars": -2.06,
+    "win_rate": 0.5022,
+    "max_drawdown_dollars": -8575.0,
+    "profit_factor": 0.987,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 430,
+    "net_dollars": 18870.0,
+    "avg_dollars": 43.88,
+    "win_rate": 0.5302,
+    "max_drawdown_dollars": -10705.0,
+    "profit_factor": 1.235,
+    "maker_fills": 0,
+    "taker_fills": 860
+   }
+  },
+  "taker_1tick_pct": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -516451.46,
+    "avg_dollars": -395.45,
+    "win_rate": 0.1761,
+    "max_drawdown_dollars": -516451.46,
+    "profit_factor": 0.187,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -322348.98,
+    "avg_dollars": -365.89,
+    "win_rate": 0.1714,
+    "max_drawdown_dollars": -322348.98,
+    "profit_factor": 0.16,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -194102.48,
+    "avg_dollars": -456.71,
+    "win_rate": 0.1859,
+    "max_drawdown_dollars": -194850.75,
+    "profit_factor": 0.228,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -154702.28,
+    "avg_dollars": -343.78,
+    "win_rate": 0.1556,
+    "max_drawdown_dollars": -155237.6,
+    "profit_factor": 0.144,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -167646.7,
+    "avg_dollars": -388.97,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -168529.21,
+    "profit_factor": 0.175,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "taker_2tick_pct": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -529016.52,
+    "avg_dollars": -405.07,
+    "win_rate": 0.1692,
+    "max_drawdown_dollars": -529016.52,
+    "profit_factor": 0.18,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -330924.05,
+    "avg_dollars": -375.62,
+    "win_rate": 0.1612,
+    "max_drawdown_dollars": -330924.05,
+    "profit_factor": 0.154,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -198092.46,
+    "avg_dollars": -466.1,
+    "win_rate": 0.1859,
+    "max_drawdown_dollars": -198820.73,
+    "profit_factor": 0.222,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -159177.38,
+    "avg_dollars": -353.73,
+    "win_rate": 0.1467,
+    "max_drawdown_dollars": -159702.7,
+    "profit_factor": 0.137,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -171746.68,
+    "avg_dollars": -398.48,
+    "win_rate": 0.1763,
+    "max_drawdown_dollars": -172609.18,
+    "profit_factor": 0.169,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "taker_1tick_per_contract": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": 2484.8,
+    "avg_dollars": 1.9,
+    "win_rate": 0.4839,
+    "max_drawdown_dollars": -22936.4,
+    "profit_factor": 1.009,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": 1784.8,
+    "avg_dollars": 2.03,
+    "win_rate": 0.504,
+    "max_drawdown_dollars": -15300.4,
+    "profit_factor": 1.011,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": 700.0,
+    "avg_dollars": 1.65,
+    "win_rate": 0.4424,
+    "max_drawdown_dollars": -22936.4,
+    "profit_factor": 1.006,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -7165.0,
+    "avg_dollars": -15.92,
+    "win_rate": 0.4889,
+    "max_drawdown_dollars": -12316.6,
+    "profit_factor": 0.903,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": 8949.8,
+    "avg_dollars": 20.77,
+    "win_rate": 0.5197,
+    "max_drawdown_dollars": -15300.4,
+    "profit_factor": 1.106,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "maker_entry_limit_pct": {
+   "violations": 0,
+   "full": {
+    "trades": 1279,
+    "net_dollars": -445699.28,
+    "avg_dollars": -348.47,
+    "win_rate": 0.1861,
+    "max_drawdown_dollars": -445699.28,
+    "profit_factor": 0.199,
+    "maker_fills": 658,
+    "taker_fills": 1900
+   },
+   "IS_2023_2024": {
+    "trades": 864,
+    "net_dollars": -283691.15,
+    "avg_dollars": -328.35,
+    "win_rate": 0.1817,
+    "max_drawdown_dollars": -283691.15,
+    "profit_factor": 0.176,
+    "maker_fills": 427,
+    "taker_fills": 1301
+   },
+   "OOS_2025": {
+    "trades": 415,
+    "net_dollars": -162008.13,
+    "avg_dollars": -390.38,
+    "win_rate": 0.1952,
+    "max_drawdown_dollars": -163087.52,
+    "profit_factor": 0.235,
+    "maker_fills": 231,
+    "taker_fills": 599
+   },
+   "2023": {
+    "trades": 442,
+    "net_dollars": -129735.7,
+    "avg_dollars": -293.52,
+    "win_rate": 0.1765,
+    "max_drawdown_dollars": -130390.06,
+    "profit_factor": 0.165,
+    "maker_fills": 212,
+    "taker_fills": 672
+   },
+   "2024": {
+    "trades": 422,
+    "net_dollars": -153955.45,
+    "avg_dollars": -364.82,
+    "win_rate": 0.1872,
+    "max_drawdown_dollars": -154813.45,
+    "profit_factor": 0.186,
+    "maker_fills": 215,
+    "taker_fills": 629
+   }
+  },
+  "maker_entry_limit_per_contract": {
+   "violations": 0,
+   "full": {
+    "trades": 1279,
+    "net_dollars": -17371.8,
+    "avg_dollars": -13.58,
+    "win_rate": 0.4676,
+    "max_drawdown_dollars": -29087.0,
+    "profit_factor": 0.931,
+    "maker_fills": 658,
+    "taker_fills": 1900
+   },
+   "IS_2023_2024": {
+    "trades": 864,
+    "net_dollars": -13443.8,
+    "avg_dollars": -15.56,
+    "win_rate": 0.4803,
+    "max_drawdown_dollars": -27511.6,
+    "profit_factor": 0.912,
+    "maker_fills": 427,
+    "taker_fills": 1301
+   },
+   "OOS_2025": {
+    "trades": 415,
+    "net_dollars": -3928.0,
+    "avg_dollars": -9.47,
+    "win_rate": 0.441,
+    "max_drawdown_dollars": -29087.0,
+    "profit_factor": 0.96,
+    "maker_fills": 231,
+    "taker_fills": 599
+   },
+   "2023": {
+    "trades": 442,
+    "net_dollars": -5671.4,
+    "avg_dollars": -12.83,
+    "win_rate": 0.4819,
+    "max_drawdown_dollars": -14228.6,
+    "profit_factor": 0.915,
+    "maker_fills": 212,
+    "taker_fills": 672
+   },
+   "2024": {
+    "trades": 422,
+    "net_dollars": -7772.4,
+    "avg_dollars": -18.42,
+    "win_rate": 0.4787,
+    "max_drawdown_dollars": -23911.4,
+    "profit_factor": 0.909,
+    "maker_fills": 215,
+    "taker_fills": 629
+   }
+  },
+  "ladder_entry_price_pct": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -501844.07,
+    "avg_dollars": -384.26,
+    "win_rate": 0.1761,
+    "max_drawdown_dollars": -501844.07,
+    "profit_factor": 0.191,
+    "maker_fills": 178,
+    "taker_fills": 2434
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -314379.83,
+    "avg_dollars": -356.84,
+    "win_rate": 0.1714,
+    "max_drawdown_dollars": -314379.83,
+    "profit_factor": 0.164,
+    "maker_fills": 122,
+    "taker_fills": 1640
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -187464.25,
+    "avg_dollars": -441.09,
+    "win_rate": 0.1859,
+    "max_drawdown_dollars": -188212.52,
+    "profit_factor": 0.234,
+    "maker_fills": 56,
+    "taker_fills": 794
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -149345.12,
+    "avg_dollars": -331.88,
+    "win_rate": 0.1556,
+    "max_drawdown_dollars": -149880.44,
+    "profit_factor": 0.148,
+    "maker_fills": 63,
+    "taker_fills": 837
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -165034.7,
+    "avg_dollars": -382.91,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -165917.21,
+    "profit_factor": 0.177,
+    "maker_fills": 59,
+    "taker_fills": 803
+   }
+  },
+  "ladder_bar_close_pct": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -463017.89,
+    "avg_dollars": -354.53,
+    "win_rate": 0.1899,
+    "max_drawdown_dollars": -463017.89,
+    "profit_factor": 0.22,
+    "maker_fills": 428,
+    "taker_fills": 2184
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -290022.32,
+    "avg_dollars": -329.2,
+    "win_rate": 0.1827,
+    "max_drawdown_dollars": -290022.32,
+    "profit_factor": 0.192,
+    "maker_fills": 274,
+    "taker_fills": 1488
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -172995.57,
+    "avg_dollars": -407.05,
+    "win_rate": 0.2047,
+    "max_drawdown_dollars": -174072.32,
+    "profit_factor": 0.263,
+    "maker_fills": 154,
+    "taker_fills": 696
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -140929.79,
+    "avg_dollars": -313.18,
+    "win_rate": 0.1578,
+    "max_drawdown_dollars": -141588.87,
+    "profit_factor": 0.17,
+    "maker_fills": 130,
+    "taker_fills": 770
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -149092.54,
+    "avg_dollars": -345.92,
+    "win_rate": 0.2088,
+    "max_drawdown_dollars": -150097.96,
+    "profit_factor": 0.211,
+    "maker_fills": 144,
+    "taker_fills": 718
+   }
+  },
+  "ladder_next_open_pct": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -516451.46,
+    "avg_dollars": -395.45,
+    "win_rate": 0.1761,
+    "max_drawdown_dollars": -516451.46,
+    "profit_factor": 0.187,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -322348.98,
+    "avg_dollars": -365.89,
+    "win_rate": 0.1714,
+    "max_drawdown_dollars": -322348.98,
+    "profit_factor": 0.16,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -194102.48,
+    "avg_dollars": -456.71,
+    "win_rate": 0.1859,
+    "max_drawdown_dollars": -194850.75,
+    "profit_factor": 0.228,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -154702.28,
+    "avg_dollars": -343.78,
+    "win_rate": 0.1556,
+    "max_drawdown_dollars": -155237.6,
+    "profit_factor": 0.144,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -167646.7,
+    "avg_dollars": -388.97,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -168529.21,
+    "profit_factor": 0.175,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "ladder_bar_close_per_contract": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": 3669.8,
+    "avg_dollars": 2.81,
+    "win_rate": 0.4847,
+    "max_drawdown_dollars": -22586.4,
+    "profit_factor": 1.014,
+    "maker_fills": 428,
+    "taker_fills": 2184
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": 3259.8,
+    "avg_dollars": 3.7,
+    "win_rate": 0.5028,
+    "max_drawdown_dollars": -15385.4,
+    "profit_factor": 1.021,
+    "maker_fills": 274,
+    "taker_fills": 1488
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": 410.0,
+    "avg_dollars": 0.96,
+    "win_rate": 0.4471,
+    "max_drawdown_dollars": -22586.4,
+    "profit_factor": 1.004,
+    "maker_fills": 154,
+    "taker_fills": 696
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -6385.0,
+    "avg_dollars": -14.19,
+    "win_rate": 0.4911,
+    "max_drawdown_dollars": -11271.6,
+    "profit_factor": 0.913,
+    "maker_fills": 130,
+    "taker_fills": 770
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": 9644.8,
+    "avg_dollars": 22.38,
+    "win_rate": 0.5151,
+    "max_drawdown_dollars": -15385.4,
+    "profit_factor": 1.115,
+    "maker_fills": 144,
+    "taker_fills": 718
+   }
+  },
+  "hold_full_bar_pct": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -536581.3,
+    "avg_dollars": -410.86,
+    "win_rate": 0.2343,
+    "max_drawdown_dollars": -537201.17,
+    "profit_factor": 0.282,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -330015.02,
+    "avg_dollars": -374.59,
+    "win_rate": 0.244,
+    "max_drawdown_dollars": -331773.61,
+    "profit_factor": 0.279,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -206566.28,
+    "avg_dollars": -486.04,
+    "win_rate": 0.2141,
+    "max_drawdown_dollars": -207403.4,
+    "profit_factor": 0.287,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -152015.3,
+    "avg_dollars": -337.81,
+    "win_rate": 0.2333,
+    "max_drawdown_dollars": -154076.38,
+    "profit_factor": 0.284,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -177999.72,
+    "avg_dollars": -412.99,
+    "win_rate": 0.2552,
+    "max_drawdown_dollars": -180641.35,
+    "profit_factor": 0.275,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "hold_full_bar_per_contract": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -17620.2,
+    "avg_dollars": -13.49,
+    "win_rate": 0.4694,
+    "max_drawdown_dollars": -37436.0,
+    "profit_factor": 0.956,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -5870.2,
+    "avg_dollars": -6.66,
+    "win_rate": 0.479,
+    "max_drawdown_dollars": -33368.0,
+    "profit_factor": 0.976,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -11750.0,
+    "avg_dollars": -27.65,
+    "win_rate": 0.4494,
+    "max_drawdown_dollars": -26815.8,
+    "profit_factor": 0.924,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -4470.0,
+    "avg_dollars": -9.93,
+    "win_rate": 0.4889,
+    "max_drawdown_dollars": -13683.0,
+    "profit_factor": 0.962,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -1400.2,
+    "avg_dollars": -3.25,
+    "win_rate": 0.4687,
+    "max_drawdown_dollars": -33368.0,
+    "profit_factor": 0.989,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "taker_2tick_per_contract": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -10080.2,
+    "avg_dollars": -7.72,
+    "win_rate": 0.4747,
+    "max_drawdown_dollars": -25186.4,
+    "profit_factor": 0.964,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -6790.2,
+    "avg_dollars": -7.71,
+    "win_rate": 0.4949,
+    "max_drawdown_dollars": -17322.2,
+    "profit_factor": 0.958,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -3290.0,
+    "avg_dollars": -7.74,
+    "win_rate": 0.4329,
+    "max_drawdown_dollars": -25186.4,
+    "profit_factor": 0.971,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -11640.0,
+    "avg_dollars": -25.87,
+    "win_rate": 0.4756,
+    "max_drawdown_dollars": -16041.6,
+    "profit_factor": 0.847,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": 4849.8,
+    "avg_dollars": 11.25,
+    "win_rate": 0.5151,
+    "max_drawdown_dollars": -17322.2,
+    "profit_factor": 1.056,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "ladder_entry_price_per_contract": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -4450.2,
+    "avg_dollars": -3.41,
+    "win_rate": 0.4847,
+    "max_drawdown_dollars": -25101.4,
+    "profit_factor": 0.984,
+    "maker_fills": 178,
+    "taker_fills": 2434
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -3815.2,
+    "avg_dollars": -4.33,
+    "win_rate": 0.5051,
+    "max_drawdown_dollars": -19560.4,
+    "profit_factor": 0.977,
+    "maker_fills": 122,
+    "taker_fills": 1640
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -635.0,
+    "avg_dollars": -1.49,
+    "win_rate": 0.4424,
+    "max_drawdown_dollars": -25101.4,
+    "profit_factor": 0.994,
+    "maker_fills": 56,
+    "taker_fills": 794
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -8035.0,
+    "avg_dollars": -17.86,
+    "win_rate": 0.4911,
+    "max_drawdown_dollars": -12546.6,
+    "profit_factor": 0.893,
+    "maker_fills": 63,
+    "taker_fills": 837
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": 4219.8,
+    "avg_dollars": 9.79,
+    "win_rate": 0.5197,
+    "max_drawdown_dollars": -19560.4,
+    "profit_factor": 1.047,
+    "maker_fills": 59,
+    "taker_fills": 803
+   }
+  },
+  "all_limit_per_contract": {
+   "violations": 0,
+   "full": {
+    "trades": 1279,
+    "net_dollars": -16586.8,
+    "avg_dollars": -12.97,
+    "win_rate": 0.4652,
+    "max_drawdown_dollars": -29002.2,
+    "profit_factor": 0.934,
+    "maker_fills": 1097,
+    "taker_fills": 1461
+   },
+   "IS_2023_2024": {
+    "trades": 864,
+    "net_dollars": -11868.8,
+    "avg_dollars": -13.74,
+    "win_rate": 0.4757,
+    "max_drawdown_dollars": -26266.6,
+    "profit_factor": 0.922,
+    "maker_fills": 712,
+    "taker_fills": 1016
+   },
+   "OOS_2025": {
+    "trades": 415,
+    "net_dollars": -4718.0,
+    "avg_dollars": -11.37,
+    "win_rate": 0.4434,
+    "max_drawdown_dollars": -29002.2,
+    "profit_factor": 0.953,
+    "maker_fills": 385,
+    "taker_fills": 445
+   },
+   "2023": {
+    "trades": 442,
+    "net_dollars": -5016.4,
+    "avg_dollars": -11.35,
+    "win_rate": 0.4774,
+    "max_drawdown_dollars": -13679.0,
+    "profit_factor": 0.925,
+    "maker_fills": 353,
+    "taker_fills": 531
+   },
+   "2024": {
+    "trades": 422,
+    "net_dollars": -6852.4,
+    "avg_dollars": -16.24,
+    "win_rate": 0.4739,
+    "max_drawdown_dollars": -23406.4,
+    "profit_factor": 0.92,
+    "maker_fills": 359,
+    "taker_fills": 485
+   }
+  },
+  "all_limit_pct": {
+   "violations": 0,
+   "full": {
+    "trades": 1279,
+    "net_dollars": -391632.51,
+    "avg_dollars": -306.2,
+    "win_rate": 0.2134,
+    "max_drawdown_dollars": -391632.51,
+    "profit_factor": 0.241,
+    "maker_fills": 1097,
+    "taker_fills": 1461
+   },
+   "IS_2023_2024": {
+    "trades": 864,
+    "net_dollars": -250233.82,
+    "avg_dollars": -289.62,
+    "win_rate": 0.206,
+    "max_drawdown_dollars": -250233.82,
+    "profit_factor": 0.216,
+    "maker_fills": 712,
+    "taker_fills": 1016
+   },
+   "OOS_2025": {
+    "trades": 415,
+    "net_dollars": -141398.68,
+    "avg_dollars": -340.72,
+    "win_rate": 0.2289,
+    "max_drawdown_dollars": -142939.14,
+    "profit_factor": 0.281,
+    "maker_fills": 385,
+    "taker_fills": 445
+   },
+   "2023": {
+    "trades": 442,
+    "net_dollars": -115088.18,
+    "avg_dollars": -260.38,
+    "win_rate": 0.1923,
+    "max_drawdown_dollars": -115866.31,
+    "profit_factor": 0.201,
+    "maker_fills": 353,
+    "taker_fills": 531
+   },
+   "2024": {
+    "trades": 422,
+    "net_dollars": -135145.64,
+    "avg_dollars": -320.25,
+    "win_rate": 0.2204,
+    "max_drawdown_dollars": -136126.56,
+    "profit_factor": 0.228,
+    "maker_fills": 359,
+    "taker_fills": 485
+   }
+  },
+  "one_long_one_short_per_date": {
+   "violations": 0,
+   "full": {
+    "trades": 881,
+    "net_dollars": -368953.97,
+    "avg_dollars": -418.79,
+    "win_rate": 0.1873,
+    "max_drawdown_dollars": -368953.97,
+    "profit_factor": 0.192,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "IS_2023_2024": {
+    "trades": 592,
+    "net_dollars": -225710.15,
+    "avg_dollars": -381.27,
+    "win_rate": 0.1858,
+    "max_drawdown_dollars": -225710.15,
+    "profit_factor": 0.16,
+    "maker_fills": 0,
+    "taker_fills": 1184
+   },
+   "OOS_2025": {
+    "trades": 289,
+    "net_dollars": -143243.82,
+    "avg_dollars": -495.65,
+    "win_rate": 0.1903,
+    "max_drawdown_dollars": -144111.51,
+    "profit_factor": 0.238,
+    "maker_fills": 0,
+    "taker_fills": 578
+   },
+   "2023": {
+    "trades": 305,
+    "net_dollars": -107244.86,
+    "avg_dollars": -351.62,
+    "win_rate": 0.1705,
+    "max_drawdown_dollars": -107866.78,
+    "profit_factor": 0.15,
+    "maker_fills": 0,
+    "taker_fills": 610
+   },
+   "2024": {
+    "trades": 287,
+    "net_dollars": -118465.29,
+    "avg_dollars": -412.77,
+    "win_rate": 0.2021,
+    "max_drawdown_dollars": -119288.31,
+    "profit_factor": 0.168,
+    "maker_fills": 0,
+    "taker_fills": 574
+   }
+  },
+  "entry_limit_one_tick_better": {
+   "violations": 0,
+   "full": {
+    "trades": 1279,
+    "net_dollars": -449135.27,
+    "avg_dollars": -351.16,
+    "win_rate": 0.1845,
+    "max_drawdown_dollars": -449135.27,
+    "profit_factor": 0.195,
+    "maker_fills": 668,
+    "taker_fills": 1890
+   },
+   "IS_2023_2024": {
+    "trades": 864,
+    "net_dollars": -283846.73,
+    "avg_dollars": -328.53,
+    "win_rate": 0.1817,
+    "max_drawdown_dollars": -283846.73,
+    "profit_factor": 0.176,
+    "maker_fills": 436,
+    "taker_fills": 1292
+   },
+   "OOS_2025": {
+    "trades": 415,
+    "net_dollars": -165288.53,
+    "avg_dollars": -398.29,
+    "win_rate": 0.1904,
+    "max_drawdown_dollars": -166382.93,
+    "profit_factor": 0.226,
+    "maker_fills": 232,
+    "taker_fills": 598
+   },
+   "2023": {
+    "trades": 442,
+    "net_dollars": -130244.39,
+    "avg_dollars": -294.67,
+    "win_rate": 0.1787,
+    "max_drawdown_dollars": -130903.74,
+    "profit_factor": 0.163,
+    "maker_fills": 216,
+    "taker_fills": 668
+   },
+   "2024": {
+    "trades": 422,
+    "net_dollars": -153602.35,
+    "avg_dollars": -363.99,
+    "win_rate": 0.1848,
+    "max_drawdown_dollars": -154460.34,
+    "profit_factor": 0.187,
+    "maker_fills": 220,
+    "taker_fills": 624
+   }
+  },
+  "regular_session_only": {
+   "violations": 0,
+   "full": {
+    "trades": 1025,
+    "net_dollars": -391404.81,
+    "avg_dollars": -381.86,
+    "win_rate": 0.2654,
+    "max_drawdown_dollars": -391404.81,
+    "profit_factor": 0.284,
+    "maker_fills": 0,
+    "taker_fills": 2050
+   },
+   "IS_2023_2024": {
+    "trades": 700,
+    "net_dollars": -232166.74,
+    "avg_dollars": -331.67,
+    "win_rate": 0.2771,
+    "max_drawdown_dollars": -232166.74,
+    "profit_factor": 0.29,
+    "maker_fills": 0,
+    "taker_fills": 1400
+   },
+   "OOS_2025": {
+    "trades": 325,
+    "net_dollars": -159238.07,
+    "avg_dollars": -489.96,
+    "win_rate": 0.24,
+    "max_drawdown_dollars": -160142.06,
+    "profit_factor": 0.274,
+    "maker_fills": 0,
+    "taker_fills": 650
+   },
+   "2023": {
+    "trades": 366,
+    "net_dollars": -107965.56,
+    "avg_dollars": -294.99,
+    "win_rate": 0.2732,
+    "max_drawdown_dollars": -107965.56,
+    "profit_factor": 0.272,
+    "maker_fills": 0,
+    "taker_fills": 732
+   },
+   "2024": {
+    "trades": 334,
+    "net_dollars": -124201.18,
+    "avg_dollars": -371.86,
+    "win_rate": 0.2814,
+    "max_drawdown_dollars": -124886.55,
+    "profit_factor": 0.305,
+    "maker_fills": 0,
+    "taker_fills": 668
+   }
+  },
+  "range_above_median_200": {
+   "violations": 0,
+   "full": {
+    "trades": 772,
+    "net_dollars": -300466.74,
+    "avg_dollars": -389.21,
+    "win_rate": 0.1995,
+    "max_drawdown_dollars": -300466.74,
+    "profit_factor": 0.212,
+    "maker_fills": 0,
+    "taker_fills": 1544
+   },
+   "IS_2023_2024": {
+    "trades": 514,
+    "net_dollars": -180805.8,
+    "avg_dollars": -351.76,
+    "win_rate": 0.2023,
+    "max_drawdown_dollars": -183701.11,
+    "profit_factor": 0.195,
+    "maker_fills": 0,
+    "taker_fills": 1028
+   },
+   "OOS_2025": {
+    "trades": 258,
+    "net_dollars": -119660.94,
+    "avg_dollars": -463.8,
+    "win_rate": 0.1938,
+    "max_drawdown_dollars": -119660.94,
+    "profit_factor": 0.236,
+    "maker_fills": 0,
+    "taker_fills": 516
+   },
+   "2023": {
+    "trades": 260,
+    "net_dollars": -83088.31,
+    "avg_dollars": -319.57,
+    "win_rate": 0.1923,
+    "max_drawdown_dollars": -83850.04,
+    "profit_factor": 0.171,
+    "maker_fills": 0,
+    "taker_fills": 520
+   },
+   "2024": {
+    "trades": 254,
+    "net_dollars": -97717.49,
+    "avg_dollars": -384.71,
+    "win_rate": 0.2126,
+    "max_drawdown_dollars": -101495.3,
+    "profit_factor": 0.214,
+    "maker_fills": 0,
+    "taker_fills": 508
+   }
+  },
+  "entry_ladder_4_rungs": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -412948.88,
+    "avg_dollars": -317.41,
+    "win_rate": 0.1983,
+    "max_drawdown_dollars": -412948.88,
+    "profit_factor": 0.242,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -268978.09,
+    "avg_dollars": -306.35,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -268978.09,
+    "profit_factor": 0.204,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -143970.79,
+    "avg_dollars": -340.36,
+    "win_rate": 0.2199,
+    "max_drawdown_dollars": -145374.09,
+    "profit_factor": 0.305,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -124870.56,
+    "avg_dollars": -278.11,
+    "win_rate": 0.1782,
+    "max_drawdown_dollars": -125648.69,
+    "profit_factor": 0.191,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -144107.53,
+    "avg_dollars": -335.91,
+    "win_rate": 0.1981,
+    "max_drawdown_dollars": -145088.44,
+    "profit_factor": 0.214,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  }
+ },
+ "venues": {
+  "venue_binance_spot_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -1040872.92,
+    "avg_dollars": -796.99,
+    "win_rate": 0.0773,
+    "max_drawdown_dollars": -1040872.92,
+    "profit_factor": 0.053,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -650182.96,
+    "avg_dollars": -738.01,
+    "win_rate": 0.0692,
+    "max_drawdown_dollars": -650182.96,
+    "profit_factor": 0.038,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -390689.95,
+    "avg_dollars": -919.27,
+    "win_rate": 0.0941,
+    "max_drawdown_dollars": -390689.95,
+    "profit_factor": 0.077,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -304129.56,
+    "avg_dollars": -675.84,
+    "win_rate": 0.0667,
+    "max_drawdown_dollars": -304285.2,
+    "profit_factor": 0.031,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -346053.4,
+    "avg_dollars": -802.91,
+    "win_rate": 0.0719,
+    "max_drawdown_dollars": -346499.43,
+    "profit_factor": 0.045,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_binance_spot_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -1042273.49,
+    "avg_dollars": -801.13,
+    "win_rate": 0.0815,
+    "max_drawdown_dollars": -1042273.49,
+    "profit_factor": 0.046,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -657854.51,
+    "avg_dollars": -749.26,
+    "win_rate": 0.0672,
+    "max_drawdown_dollars": -657854.51,
+    "profit_factor": 0.032,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -384418.97,
+    "avg_dollars": -908.79,
+    "win_rate": 0.1111,
+    "max_drawdown_dollars": -384418.97,
+    "profit_factor": 0.067,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -301040.37,
+    "avg_dollars": -670.47,
+    "win_rate": 0.0757,
+    "max_drawdown_dollars": -301211.01,
+    "profit_factor": 0.026,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -356814.14,
+    "avg_dollars": -831.73,
+    "win_rate": 0.0583,
+    "max_drawdown_dollars": -357305.15,
+    "profit_factor": 0.038,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_binance_perp_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -516451.46,
+    "avg_dollars": -395.45,
+    "win_rate": 0.1761,
+    "max_drawdown_dollars": -516451.46,
+    "profit_factor": 0.187,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -322348.98,
+    "avg_dollars": -365.89,
+    "win_rate": 0.1714,
+    "max_drawdown_dollars": -322348.98,
+    "profit_factor": 0.16,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -194102.48,
+    "avg_dollars": -456.71,
+    "win_rate": 0.1859,
+    "max_drawdown_dollars": -194850.75,
+    "profit_factor": 0.228,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -154702.28,
+    "avg_dollars": -343.78,
+    "win_rate": 0.1556,
+    "max_drawdown_dollars": -155237.6,
+    "profit_factor": 0.144,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -167646.7,
+    "avg_dollars": -388.97,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -168529.21,
+    "profit_factor": 0.175,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_binance_perp_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -412948.88,
+    "avg_dollars": -317.41,
+    "win_rate": 0.1983,
+    "max_drawdown_dollars": -412948.88,
+    "profit_factor": 0.242,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -268978.09,
+    "avg_dollars": -306.35,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -268978.09,
+    "profit_factor": 0.204,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -143970.79,
+    "avg_dollars": -340.36,
+    "win_rate": 0.2199,
+    "max_drawdown_dollars": -145374.09,
+    "profit_factor": 0.305,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -124870.56,
+    "avg_dollars": -278.11,
+    "win_rate": 0.1782,
+    "max_drawdown_dollars": -125648.69,
+    "profit_factor": 0.191,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -144107.53,
+    "avg_dollars": -335.91,
+    "win_rate": 0.1981,
+    "max_drawdown_dollars": -145088.44,
+    "profit_factor": 0.214,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_okx_spot_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -1040872.92,
+    "avg_dollars": -796.99,
+    "win_rate": 0.0773,
+    "max_drawdown_dollars": -1040872.92,
+    "profit_factor": 0.053,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -650182.96,
+    "avg_dollars": -738.01,
+    "win_rate": 0.0692,
+    "max_drawdown_dollars": -650182.96,
+    "profit_factor": 0.038,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -390689.95,
+    "avg_dollars": -919.27,
+    "win_rate": 0.0941,
+    "max_drawdown_dollars": -390689.95,
+    "profit_factor": 0.077,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -304129.56,
+    "avg_dollars": -675.84,
+    "win_rate": 0.0667,
+    "max_drawdown_dollars": -304285.2,
+    "profit_factor": 0.031,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -346053.4,
+    "avg_dollars": -802.91,
+    "win_rate": 0.0719,
+    "max_drawdown_dollars": -346499.43,
+    "profit_factor": 0.045,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_okx_spot_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -970979.91,
+    "avg_dollars": -746.33,
+    "win_rate": 0.0915,
+    "max_drawdown_dollars": -970979.91,
+    "profit_factor": 0.055,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -616398.4,
+    "avg_dollars": -702.05,
+    "win_rate": 0.0786,
+    "max_drawdown_dollars": -616398.4,
+    "profit_factor": 0.04,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -354581.51,
+    "avg_dollars": -838.25,
+    "win_rate": 0.1182,
+    "max_drawdown_dollars": -354581.51,
+    "profit_factor": 0.08,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -283023.96,
+    "avg_dollars": -630.34,
+    "win_rate": 0.0869,
+    "max_drawdown_dollars": -283346.47,
+    "profit_factor": 0.033,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -333374.44,
+    "avg_dollars": -777.1,
+    "win_rate": 0.0699,
+    "max_drawdown_dollars": -333940.72,
+    "profit_factor": 0.045,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_okx_perp_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -516451.46,
+    "avg_dollars": -395.45,
+    "win_rate": 0.1761,
+    "max_drawdown_dollars": -516451.46,
+    "profit_factor": 0.187,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -322348.98,
+    "avg_dollars": -365.89,
+    "win_rate": 0.1714,
+    "max_drawdown_dollars": -322348.98,
+    "profit_factor": 0.16,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -194102.48,
+    "avg_dollars": -456.71,
+    "win_rate": 0.1859,
+    "max_drawdown_dollars": -194850.75,
+    "profit_factor": 0.228,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -154702.28,
+    "avg_dollars": -343.78,
+    "win_rate": 0.1556,
+    "max_drawdown_dollars": -155237.6,
+    "profit_factor": 0.144,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -167646.7,
+    "avg_dollars": -388.97,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -168529.21,
+    "profit_factor": 0.175,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_okx_perp_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -412948.88,
+    "avg_dollars": -317.41,
+    "win_rate": 0.1983,
+    "max_drawdown_dollars": -412948.88,
+    "profit_factor": 0.242,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -268978.09,
+    "avg_dollars": -306.35,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -268978.09,
+    "profit_factor": 0.204,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -143970.79,
+    "avg_dollars": -340.36,
+    "win_rate": 0.2199,
+    "max_drawdown_dollars": -145374.09,
+    "profit_factor": 0.305,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -124870.56,
+    "avg_dollars": -278.11,
+    "win_rate": 0.1782,
+    "max_drawdown_dollars": -125648.69,
+    "profit_factor": 0.191,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -144107.53,
+    "avg_dollars": -335.91,
+    "win_rate": 0.1981,
+    "max_drawdown_dollars": -145088.44,
+    "profit_factor": 0.214,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_bybit_spot_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -1040872.92,
+    "avg_dollars": -796.99,
+    "win_rate": 0.0773,
+    "max_drawdown_dollars": -1040872.92,
+    "profit_factor": 0.053,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -650182.96,
+    "avg_dollars": -738.01,
+    "win_rate": 0.0692,
+    "max_drawdown_dollars": -650182.96,
+    "profit_factor": 0.038,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -390689.95,
+    "avg_dollars": -919.27,
+    "win_rate": 0.0941,
+    "max_drawdown_dollars": -390689.95,
+    "profit_factor": 0.077,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -304129.56,
+    "avg_dollars": -675.84,
+    "win_rate": 0.0667,
+    "max_drawdown_dollars": -304285.2,
+    "profit_factor": 0.031,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -346053.4,
+    "avg_dollars": -802.91,
+    "win_rate": 0.0719,
+    "max_drawdown_dollars": -346499.43,
+    "profit_factor": 0.045,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_bybit_spot_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -1042273.49,
+    "avg_dollars": -801.13,
+    "win_rate": 0.0815,
+    "max_drawdown_dollars": -1042273.49,
+    "profit_factor": 0.046,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -657854.51,
+    "avg_dollars": -749.26,
+    "win_rate": 0.0672,
+    "max_drawdown_dollars": -657854.51,
+    "profit_factor": 0.032,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -384418.97,
+    "avg_dollars": -908.79,
+    "win_rate": 0.1111,
+    "max_drawdown_dollars": -384418.97,
+    "profit_factor": 0.067,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -301040.37,
+    "avg_dollars": -670.47,
+    "win_rate": 0.0757,
+    "max_drawdown_dollars": -301211.01,
+    "profit_factor": 0.026,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -356814.14,
+    "avg_dollars": -831.73,
+    "win_rate": 0.0583,
+    "max_drawdown_dollars": -357305.15,
+    "profit_factor": 0.038,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_bybit_perp_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -568893.61,
+    "avg_dollars": -435.6,
+    "win_rate": 0.1554,
+    "max_drawdown_dollars": -568893.61,
+    "profit_factor": 0.162,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -355132.38,
+    "avg_dollars": -403.1,
+    "win_rate": 0.1464,
+    "max_drawdown_dollars": -355132.38,
+    "profit_factor": 0.137,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -213761.23,
+    "avg_dollars": -502.97,
+    "win_rate": 0.1741,
+    "max_drawdown_dollars": -214421.32,
+    "profit_factor": 0.201,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -169645.01,
+    "avg_dollars": -376.99,
+    "win_rate": 0.14,
+    "max_drawdown_dollars": -170142.36,
+    "profit_factor": 0.123,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -185487.37,
+    "avg_dollars": -430.37,
+    "win_rate": 0.1531,
+    "max_drawdown_dollars": -186294.63,
+    "profit_factor": 0.149,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_bybit_perp_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -447363.91,
+    "avg_dollars": -343.86,
+    "win_rate": 0.1899,
+    "max_drawdown_dollars": -447363.91,
+    "profit_factor": 0.22,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -291283.29,
+    "avg_dollars": -331.76,
+    "win_rate": 0.1788,
+    "max_drawdown_dollars": -291283.29,
+    "profit_factor": 0.183,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -156080.62,
+    "avg_dollars": -368.98,
+    "win_rate": 0.2128,
+    "max_drawdown_dollars": -156926.54,
+    "profit_factor": 0.28,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -135280.98,
+    "avg_dollars": -301.29,
+    "win_rate": 0.1648,
+    "max_drawdown_dollars": -136059.11,
+    "profit_factor": 0.171,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -156002.31,
+    "avg_dollars": -363.64,
+    "win_rate": 0.1935,
+    "max_drawdown_dollars": -156964.34,
+    "profit_factor": 0.194,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_coinbase_spot_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -9431616.28,
+    "avg_dollars": -7221.76,
+    "win_rate": 0.0008,
+    "max_drawdown_dollars": -9431616.28,
+    "profit_factor": 0.0,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -5895526.68,
+    "avg_dollars": -6691.86,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -5895526.68,
+    "profit_factor": 0.0,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -3536089.6,
+    "avg_dollars": -8320.21,
+    "win_rate": 0.0024,
+    "max_drawdown_dollars": -3536089.6,
+    "profit_factor": 0.0,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -2694966.09,
+    "avg_dollars": -5988.81,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -2694966.09,
+    "profit_factor": 0.0,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -3200560.6,
+    "avg_dollars": -7425.89,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -3200560.6,
+    "profit_factor": 0.0,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_coinbase_spot_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -7974549.9,
+    "avg_dollars": -6129.55,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -7974549.9,
+    "profit_factor": 0.0,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -5055808.41,
+    "avg_dollars": -5758.32,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -5055808.41,
+    "profit_factor": 0.0,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -2918741.49,
+    "avg_dollars": -6900.1,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -2918741.49,
+    "profit_factor": 0.0,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -2327035.05,
+    "avg_dollars": -5182.71,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -2327035.05,
+    "profit_factor": 0.0,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -2728773.36,
+    "avg_dollars": -6360.78,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -2728773.36,
+    "profit_factor": 0.0,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_coinbase_futures_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -1041264.72,
+    "avg_dollars": -797.29,
+    "win_rate": 0.0773,
+    "max_drawdown_dollars": -1041264.72,
+    "profit_factor": 0.053,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -650447.27,
+    "avg_dollars": -738.31,
+    "win_rate": 0.0692,
+    "max_drawdown_dollars": -650447.27,
+    "profit_factor": 0.038,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -390817.46,
+    "avg_dollars": -919.57,
+    "win_rate": 0.0941,
+    "max_drawdown_dollars": -390817.46,
+    "profit_factor": 0.077,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -304264.56,
+    "avg_dollars": -676.14,
+    "win_rate": 0.0667,
+    "max_drawdown_dollars": -304419.9,
+    "profit_factor": 0.031,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -346182.7,
+    "avg_dollars": -803.21,
+    "win_rate": 0.0719,
+    "max_drawdown_dollars": -346628.43,
+    "profit_factor": 0.045,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_coinbase_futures_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -1024840.39,
+    "avg_dollars": -787.73,
+    "win_rate": 0.083,
+    "max_drawdown_dollars": -1024840.39,
+    "profit_factor": 0.048,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -647753.88,
+    "avg_dollars": -737.76,
+    "win_rate": 0.0683,
+    "max_drawdown_dollars": -647753.88,
+    "profit_factor": 0.034,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -377086.51,
+    "avg_dollars": -891.46,
+    "win_rate": 0.1135,
+    "max_drawdown_dollars": -377086.51,
+    "profit_factor": 0.07,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -296670.97,
+    "avg_dollars": -660.74,
+    "win_rate": 0.078,
+    "max_drawdown_dollars": -296879.27,
+    "profit_factor": 0.027,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -351082.92,
+    "avg_dollars": -818.38,
+    "win_rate": 0.0583,
+    "max_drawdown_dollars": -351592.44,
+    "profit_factor": 0.039,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_kraken_spot_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -8382773.36,
+    "avg_dollars": -6418.66,
+    "win_rate": 0.0008,
+    "max_drawdown_dollars": -8382773.36,
+    "profit_factor": 0.0,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -5239858.72,
+    "avg_dollars": -5947.63,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -5239858.72,
+    "profit_factor": 0.0,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -3142914.64,
+    "avg_dollars": -7395.09,
+    "win_rate": 0.0024,
+    "max_drawdown_dollars": -3142914.64,
+    "profit_factor": 0.001,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -2396111.52,
+    "avg_dollars": -5324.69,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -2396111.52,
+    "profit_factor": 0.0,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -2843747.2,
+    "avg_dollars": -6598.02,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -2843747.2,
+    "profit_factor": 0.0,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_kraken_spot_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -6929781.42,
+    "avg_dollars": -5326.5,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -6929781.42,
+    "profit_factor": 0.0,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -4402423.9,
+    "avg_dollars": -5014.15,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -4402423.9,
+    "profit_factor": 0.0,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -2527357.52,
+    "avg_dollars": -5974.84,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -2527357.52,
+    "profit_factor": 0.0,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -2028744.68,
+    "avg_dollars": -4518.36,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -2028744.68,
+    "profit_factor": 0.0,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -2373679.22,
+    "avg_dollars": -5533.05,
+    "win_rate": 0.0,
+    "max_drawdown_dollars": -2373679.22,
+    "profit_factor": 0.0,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_kraken_futures_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -516451.46,
+    "avg_dollars": -395.45,
+    "win_rate": 0.1761,
+    "max_drawdown_dollars": -516451.46,
+    "profit_factor": 0.187,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -322348.98,
+    "avg_dollars": -365.89,
+    "win_rate": 0.1714,
+    "max_drawdown_dollars": -322348.98,
+    "profit_factor": 0.16,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -194102.48,
+    "avg_dollars": -456.71,
+    "win_rate": 0.1859,
+    "max_drawdown_dollars": -194850.75,
+    "profit_factor": 0.228,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -154702.28,
+    "avg_dollars": -343.78,
+    "win_rate": 0.1556,
+    "max_drawdown_dollars": -155237.6,
+    "profit_factor": 0.144,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -167646.7,
+    "avg_dollars": -388.97,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -168529.21,
+    "profit_factor": 0.175,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_kraken_futures_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -412948.88,
+    "avg_dollars": -317.41,
+    "win_rate": 0.1983,
+    "max_drawdown_dollars": -412948.88,
+    "profit_factor": 0.242,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -268978.09,
+    "avg_dollars": -306.35,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -268978.09,
+    "profit_factor": 0.204,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -143970.79,
+    "avg_dollars": -340.36,
+    "win_rate": 0.2199,
+    "max_drawdown_dollars": -145374.09,
+    "profit_factor": 0.305,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -124870.56,
+    "avg_dollars": -278.11,
+    "win_rate": 0.1782,
+    "max_drawdown_dollars": -125648.69,
+    "profit_factor": 0.191,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -144107.53,
+    "avg_dollars": -335.91,
+    "win_rate": 0.1981,
+    "max_drawdown_dollars": -145088.44,
+    "profit_factor": 0.214,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_hyperliquid_perp_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -464009.31,
+    "avg_dollars": -355.29,
+    "win_rate": 0.1891,
+    "max_drawdown_dollars": -464009.31,
+    "profit_factor": 0.217,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -289565.58,
+    "avg_dollars": -328.68,
+    "win_rate": 0.185,
+    "max_drawdown_dollars": -289565.58,
+    "profit_factor": 0.189,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -174443.73,
+    "avg_dollars": -410.46,
+    "win_rate": 0.1976,
+    "max_drawdown_dollars": -175282.58,
+    "profit_factor": 0.259,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -139759.55,
+    "avg_dollars": -310.58,
+    "win_rate": 0.1622,
+    "max_drawdown_dollars": -140332.84,
+    "profit_factor": 0.168,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -149806.03,
+    "avg_dollars": -347.58,
+    "win_rate": 0.2088,
+    "max_drawdown_dollars": -150763.79,
+    "profit_factor": 0.207,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_hyperliquid_perp_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -360710.46,
+    "avg_dollars": -277.26,
+    "win_rate": 0.2214,
+    "max_drawdown_dollars": -360710.46,
+    "profit_factor": 0.284,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -236308.87,
+    "avg_dollars": -269.14,
+    "win_rate": 0.2107,
+    "max_drawdown_dollars": -236308.87,
+    "profit_factor": 0.242,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -124401.59,
+    "avg_dollars": -294.09,
+    "win_rate": 0.2435,
+    "max_drawdown_dollars": -126872.99,
+    "profit_factor": 0.352,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -109956.05,
+    "avg_dollars": -244.89,
+    "win_rate": 0.2049,
+    "max_drawdown_dollars": -110772.14,
+    "profit_factor": 0.227,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -126352.82,
+    "avg_dollars": -294.53,
+    "win_rate": 0.2168,
+    "max_drawdown_dollars": -127371.44,
+    "profit_factor": 0.254,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_lighter_standard_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": 7970.0,
+    "avg_dollars": 6.1,
+    "win_rate": 0.4839,
+    "max_drawdown_dollars": -21920.0,
+    "profit_factor": 1.03,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": 5485.0,
+    "avg_dollars": 6.23,
+    "win_rate": 0.504,
+    "max_drawdown_dollars": -14410.0,
+    "profit_factor": 1.035,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": 2485.0,
+    "avg_dollars": 5.85,
+    "win_rate": 0.4424,
+    "max_drawdown_dollars": -21920.0,
+    "profit_factor": 1.022,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -5275.0,
+    "avg_dollars": -11.72,
+    "win_rate": 0.4889,
+    "max_drawdown_dollars": -10750.0,
+    "profit_factor": 0.928,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": 10760.0,
+    "avg_dollars": 24.97,
+    "win_rate": 0.5197,
+    "max_drawdown_dollars": -14410.0,
+    "profit_factor": 1.129,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_lighter_standard_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": 2495.0,
+    "avg_dollars": 1.92,
+    "win_rate": 0.4696,
+    "max_drawdown_dollars": -25620.0,
+    "profit_factor": 1.01,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -4470.0,
+    "avg_dollars": -5.09,
+    "win_rate": 0.4795,
+    "max_drawdown_dollars": -25620.0,
+    "profit_factor": 0.97,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": 6965.0,
+    "avg_dollars": 16.47,
+    "win_rate": 0.4492,
+    "max_drawdown_dollars": -13910.0,
+    "profit_factor": 1.069,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -2750.0,
+    "avg_dollars": -6.12,
+    "win_rate": 0.4655,
+    "max_drawdown_dollars": -14300.0,
+    "profit_factor": 0.959,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -1720.0,
+    "avg_dollars": -4.01,
+    "win_rate": 0.4942,
+    "max_drawdown_dollars": -25620.0,
+    "profit_factor": 0.979,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_lighter_plus_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -44472.15,
+    "avg_dollars": -34.05,
+    "win_rate": 0.4433,
+    "max_drawdown_dollars": -47346.59,
+    "profit_factor": 0.849,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -27298.4,
+    "avg_dollars": -30.99,
+    "win_rate": 0.4586,
+    "max_drawdown_dollars": -33919.67,
+    "profit_factor": 0.842,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -17173.75,
+    "avg_dollars": -40.41,
+    "win_rate": 0.4118,
+    "max_drawdown_dollars": -33208.74,
+    "profit_factor": 0.859,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -20217.73,
+    "avg_dollars": -44.93,
+    "win_rate": 0.4422,
+    "max_drawdown_dollars": -22915.52,
+    "profit_factor": 0.75,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -7080.67,
+    "avg_dollars": -16.43,
+    "win_rate": 0.4756,
+    "max_drawdown_dollars": -24446.43,
+    "profit_factor": 0.923,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_lighter_plus_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -49743.42,
+    "avg_dollars": -38.23,
+    "win_rate": 0.422,
+    "max_drawdown_dollars": -49743.42,
+    "profit_factor": 0.823,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -37139.23,
+    "avg_dollars": -42.3,
+    "win_rate": 0.4328,
+    "max_drawdown_dollars": -47225.16,
+    "profit_factor": 0.78,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -12604.2,
+    "avg_dollars": -29.8,
+    "win_rate": 0.3995,
+    "max_drawdown_dollars": -26842.55,
+    "profit_factor": 0.888,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -17664.52,
+    "avg_dollars": -39.34,
+    "win_rate": 0.4276,
+    "max_drawdown_dollars": -23523.7,
+    "profit_factor": 0.767,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -19474.71,
+    "avg_dollars": -45.4,
+    "win_rate": 0.4382,
+    "max_drawdown_dollars": -36660.74,
+    "profit_factor": 0.79,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_lighter_premium_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -285706.02,
+    "avg_dollars": -218.76,
+    "win_rate": 0.2688,
+    "max_drawdown_dollars": -285706.02,
+    "profit_factor": 0.37,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -178102.03,
+    "avg_dollars": -202.16,
+    "win_rate": 0.2667,
+    "max_drawdown_dollars": -178972.27,
+    "profit_factor": 0.341,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -107603.99,
+    "avg_dollars": -253.19,
+    "win_rate": 0.2729,
+    "max_drawdown_dollars": -109472.9,
+    "profit_factor": 0.414,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -88954.28,
+    "avg_dollars": -197.68,
+    "win_rate": 0.2422,
+    "max_drawdown_dollars": -89656.66,
+    "profit_factor": 0.3,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -89147.75,
+    "avg_dollars": -206.84,
+    "win_rate": 0.2923,
+    "max_drawdown_dollars": -91231.6,
+    "profit_factor": 0.377,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_lighter_premium_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -204487.89,
+    "avg_dollars": -157.18,
+    "win_rate": 0.299,
+    "max_drawdown_dollars": -204487.89,
+    "profit_factor": 0.47,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -137670.33,
+    "avg_dollars": -156.8,
+    "win_rate": 0.3018,
+    "max_drawdown_dollars": -138622.98,
+    "profit_factor": 0.419,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -66817.56,
+    "avg_dollars": -157.96,
+    "win_rate": 0.2931,
+    "max_drawdown_dollars": -72307.63,
+    "profit_factor": 0.552,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -64651.61,
+    "avg_dollars": -143.99,
+    "win_rate": 0.2851,
+    "max_drawdown_dollars": -65551.23,
+    "profit_factor": 0.399,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -73018.73,
+    "avg_dollars": -170.21,
+    "win_rate": 0.3193,
+    "max_drawdown_dollars": -75622.58,
+    "profit_factor": 0.436,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_lighter_rh_standard_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": 7970.0,
+    "avg_dollars": 6.1,
+    "win_rate": 0.4839,
+    "max_drawdown_dollars": -21920.0,
+    "profit_factor": 1.03,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": 5485.0,
+    "avg_dollars": 6.23,
+    "win_rate": 0.504,
+    "max_drawdown_dollars": -14410.0,
+    "profit_factor": 1.035,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": 2485.0,
+    "avg_dollars": 5.85,
+    "win_rate": 0.4424,
+    "max_drawdown_dollars": -21920.0,
+    "profit_factor": 1.022,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -5275.0,
+    "avg_dollars": -11.72,
+    "win_rate": 0.4889,
+    "max_drawdown_dollars": -10750.0,
+    "profit_factor": 0.928,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": 10760.0,
+    "avg_dollars": 24.97,
+    "win_rate": 0.5197,
+    "max_drawdown_dollars": -14410.0,
+    "profit_factor": 1.129,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_lighter_rh_standard_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": 2495.0,
+    "avg_dollars": 1.92,
+    "win_rate": 0.4696,
+    "max_drawdown_dollars": -25620.0,
+    "profit_factor": 1.01,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -4470.0,
+    "avg_dollars": -5.09,
+    "win_rate": 0.4795,
+    "max_drawdown_dollars": -25620.0,
+    "profit_factor": 0.97,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": 6965.0,
+    "avg_dollars": 16.47,
+    "win_rate": 0.4492,
+    "max_drawdown_dollars": -13910.0,
+    "profit_factor": 1.069,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -2750.0,
+    "avg_dollars": -6.12,
+    "win_rate": 0.4655,
+    "max_drawdown_dollars": -14300.0,
+    "profit_factor": 0.959,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -1720.0,
+    "avg_dollars": -4.01,
+    "win_rate": 0.4942,
+    "max_drawdown_dollars": -25620.0,
+    "profit_factor": 0.979,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_lighter_rh_plus_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -149356.44,
+    "avg_dollars": -114.36,
+    "win_rate": 0.3484,
+    "max_drawdown_dollars": -149356.44,
+    "profit_factor": 0.584,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -92865.19,
+    "avg_dollars": -105.41,
+    "win_rate": 0.3598,
+    "max_drawdown_dollars": -94673.18,
+    "profit_factor": 0.562,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -56491.24,
+    "avg_dollars": -132.92,
+    "win_rate": 0.3247,
+    "max_drawdown_dollars": -59292.9,
+    "profit_factor": 0.617,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -50103.18,
+    "avg_dollars": -111.34,
+    "win_rate": 0.3356,
+    "max_drawdown_dollars": -50904.28,
+    "profit_factor": 0.496,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -42762.01,
+    "avg_dollars": -99.22,
+    "win_rate": 0.3852,
+    "max_drawdown_dollars": -50492.87,
+    "profit_factor": 0.62,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_lighter_rh_plus_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -154220.27,
+    "avg_dollars": -118.54,
+    "win_rate": 0.3228,
+    "max_drawdown_dollars": -154220.27,
+    "profit_factor": 0.556,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -102477.68,
+    "avg_dollars": -116.72,
+    "win_rate": 0.3303,
+    "max_drawdown_dollars": -104335.48,
+    "profit_factor": 0.511,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -51742.6,
+    "avg_dollars": -122.32,
+    "win_rate": 0.3073,
+    "max_drawdown_dollars": -57558.31,
+    "profit_factor": 0.625,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -47493.56,
+    "avg_dollars": -105.78,
+    "win_rate": 0.3274,
+    "max_drawdown_dollars": -48309.65,
+    "profit_factor": 0.498,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -54984.12,
+    "avg_dollars": -128.17,
+    "win_rate": 0.3333,
+    "max_drawdown_dollars": -59517.32,
+    "profit_factor": 0.521,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_lighter_rh_premium_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -359125.02,
+    "avg_dollars": -274.98,
+    "win_rate": 0.2274,
+    "max_drawdown_dollars": -359125.02,
+    "profit_factor": 0.294,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -223998.79,
+    "avg_dollars": -254.26,
+    "win_rate": 0.2225,
+    "max_drawdown_dollars": -224457.71,
+    "profit_factor": 0.265,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -135126.23,
+    "avg_dollars": -317.94,
+    "win_rate": 0.2376,
+    "max_drawdown_dollars": -136557.38,
+    "profit_factor": 0.338,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -109874.1,
+    "avg_dollars": -244.16,
+    "win_rate": 0.1978,
+    "max_drawdown_dollars": -110523.32,
+    "profit_factor": 0.235,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -114124.69,
+    "avg_dollars": -264.79,
+    "win_rate": 0.2483,
+    "max_drawdown_dollars": -115691.86,
+    "profit_factor": 0.293,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_lighter_rh_premium_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -281186.36,
+    "avg_dollars": -216.13,
+    "win_rate": 0.256,
+    "max_drawdown_dollars": -281186.36,
+    "profit_factor": 0.363,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -185480.05,
+    "avg_dollars": -211.25,
+    "win_rate": 0.2517,
+    "max_drawdown_dollars": -185480.05,
+    "profit_factor": 0.316,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -95706.31,
+    "avg_dollars": -226.26,
+    "win_rate": 0.2648,
+    "max_drawdown_dollars": -99598.9,
+    "profit_factor": 0.437,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -86432.75,
+    "avg_dollars": -192.5,
+    "win_rate": 0.2405,
+    "max_drawdown_dollars": -87271.63,
+    "profit_factor": 0.3,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -99047.3,
+    "avg_dollars": -230.88,
+    "win_rate": 0.2634,
+    "max_drawdown_dollars": -100217.63,
+    "profit_factor": 0.33,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_dydx_tier1_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -516451.46,
+    "avg_dollars": -395.45,
+    "win_rate": 0.1761,
+    "max_drawdown_dollars": -516451.46,
+    "profit_factor": 0.187,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -322348.98,
+    "avg_dollars": -365.89,
+    "win_rate": 0.1714,
+    "max_drawdown_dollars": -322348.98,
+    "profit_factor": 0.16,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -194102.48,
+    "avg_dollars": -456.71,
+    "win_rate": 0.1859,
+    "max_drawdown_dollars": -194850.75,
+    "profit_factor": 0.228,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -154702.28,
+    "avg_dollars": -343.78,
+    "win_rate": 0.1556,
+    "max_drawdown_dollars": -155237.6,
+    "profit_factor": 0.144,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -167646.7,
+    "avg_dollars": -388.97,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -168529.21,
+    "profit_factor": 0.175,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_dydx_tier1_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -377302.1,
+    "avg_dollars": -290.01,
+    "win_rate": 0.2229,
+    "max_drawdown_dollars": -377302.1,
+    "profit_factor": 0.273,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -248250.04,
+    "avg_dollars": -282.74,
+    "win_rate": 0.2118,
+    "max_drawdown_dollars": -248250.04,
+    "profit_factor": 0.231,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -129052.06,
+    "avg_dollars": -305.09,
+    "win_rate": 0.2459,
+    "max_drawdown_dollars": -131476.78,
+    "profit_factor": 0.342,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -115862.36,
+    "avg_dollars": -258.05,
+    "win_rate": 0.2071,
+    "max_drawdown_dollars": -116716.42,
+    "profit_factor": 0.216,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -132387.68,
+    "avg_dollars": -308.6,
+    "win_rate": 0.2168,
+    "max_drawdown_dollars": -133406.23,
+    "profit_factor": 0.244,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_mexc_futures_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -201798.58,
+    "avg_dollars": -154.52,
+    "win_rate": 0.3216,
+    "max_drawdown_dollars": -201798.58,
+    "profit_factor": 0.488,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -125648.59,
+    "avg_dollars": -142.62,
+    "win_rate": 0.3292,
+    "max_drawdown_dollars": -127095.91,
+    "profit_factor": 0.461,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -76149.99,
+    "avg_dollars": -179.18,
+    "win_rate": 0.3059,
+    "max_drawdown_dollars": -78519.21,
+    "profit_factor": 0.527,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -65045.91,
+    "avg_dollars": -144.55,
+    "win_rate": 0.3022,
+    "max_drawdown_dollars": -65809.04,
+    "profit_factor": 0.407,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -60602.68,
+    "avg_dollars": -140.61,
+    "win_rate": 0.3573,
+    "max_drawdown_dollars": -65670.44,
+    "profit_factor": 0.51,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_mexc_futures_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -135165.12,
+    "avg_dollars": -103.89,
+    "win_rate": 0.342,
+    "max_drawdown_dollars": -135165.12,
+    "profit_factor": 0.6,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -93690.79,
+    "avg_dollars": -106.71,
+    "win_rate": 0.3474,
+    "max_drawdown_dollars": -97618.3,
+    "profit_factor": 0.546,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -41474.33,
+    "avg_dollars": -98.05,
+    "win_rate": 0.331,
+    "max_drawdown_dollars": -48264.79,
+    "profit_factor": 0.684,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -44391.66,
+    "avg_dollars": -98.87,
+    "win_rate": 0.3318,
+    "max_drawdown_dollars": -45321.66,
+    "profit_factor": 0.524,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -49299.13,
+    "avg_dollars": -114.92,
+    "win_rate": 0.3636,
+    "max_drawdown_dollars": -56785.2,
+    "profit_factor": 0.564,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  },
+  "venue_gmx_market": {
+   "violations": 0,
+   "full": {
+    "trades": 1306,
+    "net_dollars": -411567.17,
+    "avg_dollars": -315.14,
+    "win_rate": 0.2044,
+    "max_drawdown_dollars": -411567.17,
+    "profit_factor": 0.252,
+    "maker_fills": 0,
+    "taker_fills": 2612
+   },
+   "IS_2023_2024": {
+    "trades": 881,
+    "net_dollars": -256782.19,
+    "avg_dollars": -291.47,
+    "win_rate": 0.2009,
+    "max_drawdown_dollars": -256972.38,
+    "profit_factor": 0.223,
+    "maker_fills": 0,
+    "taker_fills": 1762
+   },
+   "OOS_2025": {
+    "trades": 425,
+    "net_dollars": -154784.98,
+    "avg_dollars": -364.2,
+    "win_rate": 0.2118,
+    "max_drawdown_dollars": -155903.43,
+    "profit_factor": 0.295,
+    "maker_fills": 0,
+    "taker_fills": 850
+   },
+   "2023": {
+    "trades": 450,
+    "net_dollars": -124816.83,
+    "avg_dollars": -277.37,
+    "win_rate": 0.18,
+    "max_drawdown_dollars": -125428.08,
+    "profit_factor": 0.198,
+    "maker_fills": 0,
+    "taker_fills": 900
+   },
+   "2024": {
+    "trades": 431,
+    "net_dollars": -131965.36,
+    "avg_dollars": -306.18,
+    "win_rate": 0.2227,
+    "max_drawdown_dollars": -133188.56,
+    "profit_factor": 0.246,
+    "maker_fills": 0,
+    "taker_fills": 862
+   }
+  },
+  "venue_gmx_all_limit": {
+   "violations": 0,
+   "full": {
+    "trades": 1301,
+    "net_dollars": -415412.39,
+    "avg_dollars": -319.3,
+    "win_rate": 0.1937,
+    "max_drawdown_dollars": -415412.39,
+    "profit_factor": 0.237,
+    "maker_fills": 876,
+    "taker_fills": 1726
+   },
+   "IS_2023_2024": {
+    "trades": 878,
+    "net_dollars": -265823.8,
+    "avg_dollars": -302.76,
+    "win_rate": 0.1879,
+    "max_drawdown_dollars": -265823.8,
+    "profit_factor": 0.201,
+    "maker_fills": 555,
+    "taker_fills": 1201
+   },
+   "OOS_2025": {
+    "trades": 423,
+    "net_dollars": -149588.59,
+    "avg_dollars": -353.64,
+    "win_rate": 0.2057,
+    "max_drawdown_dollars": -150242.55,
+    "profit_factor": 0.294,
+    "maker_fills": 321,
+    "taker_fills": 525
+   },
+   "2023": {
+    "trades": 449,
+    "net_dollars": -122066.15,
+    "avg_dollars": -271.86,
+    "win_rate": 0.1826,
+    "max_drawdown_dollars": -122692.4,
+    "profit_factor": 0.192,
+    "maker_fills": 272,
+    "taker_fills": 626
+   },
+   "2024": {
+    "trades": 429,
+    "net_dollars": -143757.66,
+    "avg_dollars": -335.1,
+    "win_rate": 0.1935,
+    "max_drawdown_dollars": -144701.06,
+    "profit_factor": 0.208,
+    "maker_fills": 283,
+    "taker_fills": 575
+   }
+  }
+ }
+}

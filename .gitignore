@@ -1,24 +1,35 @@
-# 访问令牌，绝不入库
-githubToken.md
-*.token
+# Data and session stores live on the share, not in git.
+/data/
+/agent-sessions/
+
+# Secrets and credentials
+OKX.txt
+"VPS and Trading API.txt"
+**/env-numerai.md
+**/env-hft.md
+**/githubToken.md
+**/1ruleAlgoDeploy.md
+**/*.token
 .env
-1ruleAlgoDeploy.md
 
-# vendor/alphakiln 是上游快照，不要在里面再放一个 git 仓库
-vendor/alphakiln/.git
+# Vendored upstream clones (recoverable from their own upstreams)
+/research/numerai-1ruleAlgo/example-scripts/
+/research/numerai-1ruleAlgo/numerai-cli/
+/research/numerai-1ruleAlgo/numerai-tools/
+/research/alphakiln-1ruleAlgo/vendor/alphakiln/
 
-# 可复现的下载缓存
-audit/cache/
+# Backtest data and regenerable artefacts
+/research/numerai-1ruleAlgo/data/
+/research/alphakiln-1ruleAlgo/audit/cache/
+/research/alphakiln-1ruleAlgo/results/operator/
 
-# 派生的回测与治理产物，可由脚本重建
-results/operator/marketdb/
-results/operator/harness/
-results/operator/calibrated/
-audit_nautilus_run.log
+# Agent session state
+**/.pi/
+**/.omp/
 
 # Python
 __pycache__/
 *.py[cod]
-
-# 本地 agent 会话目录
-.pi/
+.venv/
+*.egg-info/
+.pytest_cache/

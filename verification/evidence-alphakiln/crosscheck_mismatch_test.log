@@ -1,0 +1,3 @@
+series  model_trades  engine_trades  mismatched_trades  model_gross_dollars  engine_gross_dollars   status
+    ES          3540           3540                  1               9803.9                9803.9 MISMATCH
+EXIT_CODE=0

@@ -1,0 +1,12 @@
+{
+ "oos_sliced": {
+  "trades": 425,
+  "net": 6405.0,
+  "avg": 15.07
+ },
+ "oos_refolded": {
+  "trades": 423,
+  "net": 4755.0,
+  "avg": 11.24
+ }
+}

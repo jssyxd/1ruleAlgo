@@ -1,0 +1,4 @@
+shipped                                                  trades= 1301 net=$ -412,948.88 avg=$  -317.41 pf=0.242 rungs={0: 899, 1: 394, 2: 8} maker=876 taker=1726
+every limit rung charged at its own limit                trades= 1301 net=$ -484,846.97 avg=$  -372.67 pf=0.189 rungs={0: 900, 1: 393, 2: 8} maker=870 taker=1732
+entry rungs only charged at their own limit              trades= 1301 net=$ -479,252.61 avg=$  -368.37 pf=0.192 rungs={0: 900, 1: 393, 2: 8} maker=870 taker=1732
+entry rungs 1+ only charged at their own limit           trades= 1301 net=$ -415,628.30 avg=$  -319.47 pf=0.240 rungs={0: 899, 1: 394, 2: 8} maker=876 taker=1726

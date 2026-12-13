@@ -1,0 +1,16 @@
+[
+ {
+  "reason": "next_bar_open",
+  "trades": 1168,
+  "gross_dollars": 161350.0,
+  "avg_dollars": 138.14,
+  "wins": 646
+ },
+ {
+  "reason": "protective_stop",
+  "trades": 137,
+  "gross_dollars": -137000.0,
+  "avg_dollars": -1000.0,
+  "wins": 0
+ }
+]

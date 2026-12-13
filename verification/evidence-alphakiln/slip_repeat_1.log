@@ -1,0 +1,103 @@
+[1m2026-12-11T15:51:13.896893617Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:13.896925676Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine:  NAUTILUS TRADER - Automated Algorithmic Trading Platform[0m
+[1m2026-12-11T15:51:13.896926688Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine:  by Nautech Systems Pty Ltd.[0m
+[1m2026-12-11T15:51:13.896927275Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine:  Copyright (C) 2015-2025. All rights reserved.[0m
+[1m2026-12-11T15:51:13.896927809Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:13.896928366Z[0m [INFO] BACKTESTER-001.BacktestEngine: [0m
+[1m2026-12-11T15:51:13.896929007Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣴⣶⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-12-11T15:51:13.897126052Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣾⣿⣿⣿⠀⢸⣿⣿⣿⣿⣶⣶⣤⣀⠀⠀⠀⠀⠀[0m
+[1m2026-12-11T15:51:13.897133767Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⢀⣴⡇⢀⣾⣿⣿⣿⣿⣿⠀⣾⣿⣿⣿⣿⣿⣿⣿⠿⠓⠀⠀⠀⠀[0m
+[1m2026-12-11T15:51:13.897134635Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⠀⠀⣰⣿⣿⡀⢸⣿⣿⣿⣿⣿⣿⠀⣿⣿⣿⣿⣿⣿⠟⠁⣠⣄⠀⠀⠀⠀[0m
+[1m2026-12-11T15:51:13.897135418Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⠀⢠⣿⣿⣿⣇⠀⢿⣿⣿⣿⣿⣿⠀⢻⣿⣿⣿⡿⢃⣠⣾⣿⣿⣧⡀⠀⠀[0m
+[1m2026-12-11T15:51:13.897135966Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⠠⣾⣿⣿⣿⣿⣿⣧⠈⠋⢀⣴⣧⠀⣿⡏⢠⡀⢸⣿⣿⣿⣿⣿⣿⣿⡇⠀[0m
+[1m2026-12-11T15:51:13.897147617Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⣀⠙⢿⣿⣿⣿⣿⣿⠇⢠⣿⣿⣿⡄⠹⠃⠼⠃⠈⠉⠛⠛⠛⠛⠛⠻⠇⠀[0m
+[1m2026-12-11T15:51:13.897148786Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⢸⡟⢠⣤⠉⠛⠿⢿⣿⠀⢸⣿⡿⠋⣠⣤⣄⠀⣾⣿⣿⣶⣶⣶⣦⡄⠀⠀⠀[0m
+[1m2026-12-11T15:51:13.897149352Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠸⠀⣾⠏⣸⣷⠂⣠⣤⠀⠘⢁⣴⣾⣿⣿⣿⡆⠘⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀[0m
+[1m2026-12-11T15:51:13.897149857Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⠀⠛⠀⣿⡟⠀⢻⣿⡄⠸⣿⣿⣿⣿⣿⣿⣿⡀⠘⣿⣿⣿⣿⠟⠀⠀⠀⠀[0m
+[1m2026-12-11T15:51:13.897150355Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⣿⠇⠀⠀⢻⡿⠀⠈⠻⣿⣿⣿⣿⣿⡇⠀⢹⣿⠿⠋⠀⠀⠀⠀⠀[0m
+[1m2026-12-11T15:51:13.897150913Z[0m [INFO] BACKTESTER-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠋⠀⠀⠀⡘⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-12-11T15:51:13.897151419Z[0m [INFO] BACKTESTER-001.BacktestEngine: [0m
+[1m2026-12-11T15:51:13.897151851Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:13.897152332Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine:  SYSTEM SPECIFICATION[0m
+[1m2026-12-11T15:51:13.897152843Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:13.897155458Z[0m [INFO] BACKTESTER-001.BacktestEngine: CPU architecture: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz[0m
+[1m2026-12-11T15:51:13.897157297Z[0m [INFO] BACKTESTER-001.BacktestEngine: CPU(s): 5 @ 2419 Mhz[0m
+[1m2026-12-11T15:51:13.897159193Z[0m [INFO] BACKTESTER-001.BacktestEngine: OS: kernel-6.17.0-41-generic Linux (Ubuntu 25.10)[0m
+[1m2026-12-11T15:51:14.067548243Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:14.067563938Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine:  MEMORY USAGE[0m
+[1m2026-12-11T15:51:14.067564815Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:14.067894601Z[0m [INFO] BACKTESTER-001.BacktestEngine: RAM-Total: 11.17 GiB[0m
+[1m2026-12-11T15:51:14.067910951Z[0m [INFO] BACKTESTER-001.BacktestEngine: RAM-Used: 4.49 GiB (40.18%)[0m
+[1m2026-12-11T15:51:14.067912361Z[0m [INFO] BACKTESTER-001.BacktestEngine: RAM-Avail: 6.68 GiB (59.82%)[0m
+[1m2026-12-11T15:51:14.067915875Z[0m [INFO] BACKTESTER-001.BacktestEngine: Swap-Total: 12.00 GiB[0m
+[1m2026-12-11T15:51:14.068148504Z[0m [INFO] BACKTESTER-001.BacktestEngine: Swap-Used: 9.78 GiB (81.46%)[0m
+[1m2026-12-11T15:51:14.068162667Z[0m [INFO] BACKTESTER-001.BacktestEngine: Swap-Avail: 2.22 GiB (18.54%)[0m
+[1m2026-12-11T15:51:14.078225547Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:14.078248711Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine:  IDENTIFIERS[0m
+[1m2026-12-11T15:51:14.078249543Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:14.078252915Z[0m [INFO] BACKTESTER-001.BacktestEngine: trader_id: BACKTESTER-001[0m
+[1m2026-12-11T15:51:14.078254553Z[0m [INFO] BACKTESTER-001.BacktestEngine: machine_id: da[0m
+[1m2026-12-11T15:51:14.078257850Z[0m [INFO] BACKTESTER-001.BacktestEngine: instance_id: 4f3f31c0-d13d-4b50-b08c-6c2dfa24c6f0[0m
+[1m2026-12-11T15:51:14.078259351Z[0m [INFO] BACKTESTER-001.BacktestEngine: PID: 2656364[0m
+[1m2026-12-11T15:51:14.078260230Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:14.078260800Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine:  VERSIONING[0m
+[1m2026-12-11T15:51:14.078261337Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:14.079059422Z[0m [INFO] BACKTESTER-001.BacktestEngine: nautilus_trader: 1.221.0[0m
+[1m2026-12-11T15:51:14.079310906Z[0m [INFO] BACKTESTER-001.BacktestEngine: python: 3.11.14[0m
+[1m2026-12-11T15:51:14.079324924Z[0m [INFO] BACKTESTER-001.BacktestEngine: numpy: 2.4.6[0m
+[1m2026-12-11T15:51:14.079331205Z[0m [INFO] BACKTESTER-001.BacktestEngine: pandas: 2.3.3[0m
+[1m2026-12-11T15:51:14.079351810Z[0m [INFO] BACKTESTER-001.BacktestEngine: msgspec: 0.22.0[0m
+[1m2026-12-11T15:51:14.079364638Z[0m [INFO] BACKTESTER-001.BacktestEngine: pyarrow: 25.0.1[0m
+[1m2026-12-11T15:51:14.079369932Z[0m [INFO] BACKTESTER-001.BacktestEngine: pytz: 2026.3.post1[0m
+[1m2026-12-11T15:51:14.079388656Z[0m [INFO] BACKTESTER-001.BacktestEngine: uvloop: 0.22.1[0m
+[1m2026-12-11T15:51:14.079394190Z[0m [36m[INFO] BACKTESTER-001.BacktestEngine: =================================================================[0m
+[1m2026-12-11T15:51:14.091408561Z[0m [INFO] BACKTESTER-001.BacktestEngine: Building system kernel[0m
+[1m2026-12-11T15:51:14.091639301Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.database=None[0m
+[1m2026-12-11T15:51:14.091649407Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.encoding='msgpack'[0m
+[1m2026-12-11T15:51:14.091651819Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.timestamps_as_iso8601=False[0m
+[1m2026-12-11T15:51:14.091653447Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.buffer_interval_ms=None[0m
+[1m2026-12-11T15:51:14.091655186Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.autotrim_mins=None[0m
+[1m2026-12-11T15:51:14.091657412Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.use_trader_prefix=True[0m
+[1m2026-12-11T15:51:14.091659155Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.use_trader_id=True[0m
+[1m2026-12-11T15:51:14.091671998Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.use_instance_id=False[0m
+[1m2026-12-11T15:51:14.091732836Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.streams_prefix='stream'[0m
+[1m2026-12-11T15:51:14.091736722Z[0m [94m[INFO] BACKTESTER-001.MessageBus: config.types_filter=None[0m
+[1m2026-12-11T15:51:14.092834778Z[0m [INFO] BACKTESTER-001.Cache: READY[0m
+[1m2026-12-11T15:51:14.095096515Z[0m [INFO] BACKTESTER-001.DataEngine: READY[0m
+[1m2026-12-11T15:51:14.095486151Z[0m [INFO] BACKTESTER-001.RiskEngine: READY[0m
+[1m2026-12-11T15:51:14.095629833Z[0m [94m[INFO] BACKTESTER-001.RiskEngine: TradingState is ACTIVE[0m
+[1m2026-12-11T15:51:14.096099089Z[0m [INFO] BACKTESTER-001.Throttler-ORDER_SUBMIT_THROTTLER: READY[0m
+[1m2026-12-11T15:51:14.096224032Z[0m [94m[INFO] BACKTESTER-001.RiskEngine: Set MAX_ORDER_SUBMIT_RATE: 100/00:00:01[0m
+[1m2026-12-11T15:51:14.096311780Z[0m [INFO] BACKTESTER-001.Throttler-ORDER_MODIFY_THROTTLER: READY[0m
+[1m2026-12-11T15:51:14.096338784Z[0m [94m[INFO] BACKTESTER-001.RiskEngine: Set MAX_ORDER_MODIFY_RATE: 100/00:00:01[0m
+[1m2026-12-11T15:51:14.096537708Z[0m [INFO] BACKTESTER-001.ExecEngine: READY[0m
+[1m2026-12-11T15:51:14.096642770Z[0m [94m[INFO] BACKTESTER-001.ExecEngine: config.snapshot_orders=False[0m
+[1m2026-12-11T15:51:14.096655523Z[0m [94m[INFO] BACKTESTER-001.ExecEngine: config.snapshot_positions=False[0m
+[1m2026-12-11T15:51:14.096658283Z[0m [94m[INFO] BACKTESTER-001.ExecEngine: config.snapshot_positions_interval_secs=None[0m
+[1m2026-12-11T15:51:14.096761066Z[0m [INFO] BACKTESTER-001.Cache: Cached 0 general objects from database[0m
+[1m2026-12-11T15:51:14.096787053Z[0m [INFO] BACKTESTER-001.Cache: Cached 0 currencies from database[0m
+[1m2026-12-11T15:51:14.096802117Z[0m [INFO] BACKTESTER-001.Cache: Cached 0 instruments from database[0m
+[1m2026-12-11T15:51:14.097054036Z[0m [INFO] BACKTESTER-001.Cache: Cached 0 accounts from database[0m
+[1m2026-12-11T15:51:14.097285395Z[0m [INFO] BACKTESTER-001.Cache: Cached 0 orders from database[0m
+[1m2026-12-11T15:51:14.097309274Z[0m [INFO] BACKTESTER-001.Cache: Cached 0 order lists from database[0m
+[1m2026-12-11T15:51:14.097321973Z[0m [INFO] BACKTESTER-001.Cache: Cached 0 positions from database[0m
+[1m2026-12-11T15:51:14.097583905Z[0m [INFO] BACKTESTER-001.Cache: Checking data integrity[0m
+[1m2026-12-11T15:51:14.097611113Z[0m [92m[INFO] BACKTESTER-001.Cache: Integrity check passed in 23μs[0m
+[1m2026-12-11T15:51:14.097832525Z[0m [INFO] BACKTESTER-001.ExecEngine: Loaded cache in 1ms[0m
+[1m2026-12-11T15:51:14.098200049Z[0m [INFO] BACKTESTER-001.OrderEmulator: READY[0m
+[1m2026-12-11T15:51:14.098906360Z[0m [INFO] BACKTESTER-001.BACKTESTER-001: READY[0m
+[1m2026-12-11T15:51:14.099048314Z[0m [INFO] BACKTESTER-001.BacktestEngine: Initialized in 450ms[0m
+[1m2026-12-11T15:51:14.100277608Z[0m [INFO] BACKTESTER-001.SimulatedExchange(SIP): OmsType=HEDGING[0m
+[1m2026-12-11T15:51:14.100482433Z[0m [INFO] BACKTESTER-001.ExecClient-SIP: READY[0m
+[1m2026-12-11T15:51:14.100612741Z[0m [INFO] BACKTESTER-001.SimulatedExchange(SIP): Registered ExecutionClient-SIP[0m
+[1m2026-12-11T15:51:14.100846616Z[0m [INFO] BACKTESTER-001.ExecEngine: Registered ExecutionClient-SIP[0m
+[1m2026-12-11T15:51:14.101650800Z[0m [INFO] BACKTESTER-001.DataClient-SIP: READY[0m
+[1m2026-12-11T15:51:14.101968180Z[0m [INFO] BACKTESTER-001.DataEngine: Registered SIP[0m
+[1m2026-12-11T15:51:14.101989712Z[0m [INFO] BACKTESTER-001.BacktestEngine: Added SimulatedExchange(id=SIP, oms_type=HEDGING, account_type=MARGIN)[0m
+[1m2026-12-11T15:51:14.103129581Z[0m [INFO] BACKTESTER-001.SimulatedExchange(SIP): Added instrument MDY.SIP and created matching engine[0m
+[1m2026-12-11T15:51:14.103143379Z[0m [INFO] BACKTESTER-001.BacktestEngine: Added MDY.SIP Instrument[0m
+[1m2026-12-11T15:51:14.128047584Z[0m [INFO] BACKTESTER-001.BacktestEngine: Added 19_538 MDY.SIP-30-MINUTE-LAST-EXTERNAL Bar elements[0m
+[1m2026-12-11T15:51:14.128728474Z[0m [INFO] BACKTESTER-001.OneBarBreakout: READY[0m
+[1m2026-12-11T15:51:14.129213848Z[0m [INFO] BACKTESTER-001.ExecEngine: Registered OMS.UNSPECIFIED for Strategy OneBarBreakout-000[0m
+[1m2026-12-11T15:51:14.129228392Z[0m [INFO] BACKTESTER-001.BACKTESTER-001: Registered Strategy OneBarBreakout-000[0m
+EMD (MDY ETF): trades=1444 avg_net=-70.02661966759027 total_net=-101118.43880000035 max_dd=-100789.43860000023 sharpe=-10.234696998503763

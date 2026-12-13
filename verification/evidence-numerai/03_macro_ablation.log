@@ -1,0 +1,156 @@
+
+=== NQ: 34959 bars, RTH share 0.279 ===
+  raw              IS trades=  879 sharpe=  1.518 win=0.535 net=      1884.5 | OOS trades=  422 sharpe=  2.319 win=0.491 net=      2073.2
+  stop_points      IS trades=  879 sharpe=  1.518 win=0.535 net=      1884.5 | OOS trades=  422 sharpe=  2.319 win=0.491 net=      2073.2
+  stop_fraction    IS trades=  886 sharpe= -5.508 win=0.418 net=     -7285.6 | OOS trades=  430 sharpe= -7.426 win=0.328 net=     -6105.8
+  stop_atr2        IS trades=  883 sharpe= -2.494 win=0.481 net=     -3569.0 | OOS trades=  426 sharpe= -2.831 win=0.430 net=     -3231.2
+  regime_range     IS trades=  555 sharpe=  0.977 win=0.512 net=      1072.8 | OOS trades=  268 sharpe= -1.355 win=0.455 net=     -1205.8
+  session_rth      IS trades=  697 sharpe=  1.147 win=0.558 net=      1733.2 | OOS trades=  319 sharpe= -0.358 win=0.498 net=      -469.8
+  session_non_rth  IS trades=  597 sharpe=  0.874 win=0.519 net=       692.0 | OOS trades=  301 sharpe=  1.060 win=0.488 net=       937.2
+  best in sample: lookback=20 stop=none regime=none session=all sharpe=1.661 -> out of sample sharpe=0.814 avg=1.251
+
+=== BTCUSDT: 105307 bars, RTH share 0.271 ===
+  raw              IS trades= 2435 sharpe=  1.238 win=0.473 net=     36079.8 | OOS trades= 1170 sharpe=  2.965 win=0.521 net=     48983.5
+  stop_points      IS trades= 2439 sharpe= -0.335 win=0.464 net=    -10716.6 | OOS trades= 1174 sharpe= -0.552 win=0.493 net=    -10672.5
+  stop_fraction    IS trades= 2500 sharpe=-17.319 win=0.062 net=   -212671.4 | OOS trades= 1198 sharpe=-13.998 win=0.162 net=   -154866.1
+  stop_atr2        IS trades= 2443 sharpe= -1.342 win=0.445 net=    -43392.0 | OOS trades= 1176 sharpe= -1.342 win=0.480 net=    -26960.9
+  regime_range     IS trades= 1405 sharpe= -0.347 win=0.429 net=     -8402.1 | OOS trades=  693 sharpe=  0.881 win=0.476 net=     12440.1
+  session_rth      IS trades= 1398 sharpe= -0.467 win=0.456 net=     -9930.0 | OOS trades=  754 sharpe=  1.026 win=0.504 net=     14561.0
+  session_non_rth  IS trades= 1932 sharpe=  1.103 win=0.468 net=     30254.7 | OOS trades=  913 sharpe=  2.471 win=0.514 net=     36957.6
+  best in sample: lookback=20 stop=none regime=none session=all sharpe=1.343 -> out of sample sharpe=2.145 avg=22.794
+
+=== ETHUSDT: 105309 bars, RTH share 0.271 ===
+  raw              IS trades= 2507 sharpe=  2.012 win=0.477 net=      3655.2 | OOS trades= 1149 sharpe=  2.578 win=0.469 net=      2256.2
+  stop_points      IS trades= 2507 sharpe=  2.012 win=0.477 net=      3655.2 | OOS trades= 1149 sharpe=  2.578 win=0.469 net=      2256.2
+  stop_fraction    IS trades= 2574 sharpe=-24.716 win=0.039 net=    -13391.4 | OOS trades= 1188 sharpe=-18.132 win=0.052 net=     -6456.4
+  stop_atr2        IS trades= 2518 sharpe= -1.374 win=0.443 net=     -2918.0 | OOS trades= 1157 sharpe= -0.470 win=0.441 net=      -479.4
+  regime_range     IS trades= 1443 sharpe=  0.015 win=0.453 net=        22.0 | OOS trades=  638 sharpe=  0.766 win=0.450 net=       596.7
+  session_rth      IS trades= 1398 sharpe= -0.322 win=0.461 net=      -384.8 | OOS trades=  669 sharpe=  2.367 win=0.490 net=      1804.7
+  session_non_rth  IS trades= 2036 sharpe=  2.054 win=0.482 net=      3527.2 | OOS trades=  897 sharpe=  2.039 win=0.467 net=      1664.8
+  best in sample: lookback=20 stop=none regime=none session=non_rth sharpe=2.088 -> out of sample sharpe=1.527 avg=0.850
+
+=== SOLUSDT: 105069 bars, RTH share 0.271 ===
+  raw              IS trades= 2597 sharpe=  1.595 win=0.497 net=       137.4 | OOS trades= 1216 sharpe=  2.476 win=0.487 net=       125.6
+  stop_points      IS trades= 2597 sharpe=  1.595 win=0.497 net=       137.4 | OOS trades= 1216 sharpe=  2.476 win=0.487 net=       125.6
+  stop_fraction    IS trades= 2664 sharpe=-15.999 win=0.022 net=      -481.3 | OOS trades= 1246 sharpe=-19.631 win=0.044 net=      -347.7
+  stop_atr2        IS trades= 2601 sharpe= -0.215 win=0.480 net=       -20.7 | OOS trades= 1218 sharpe= -0.548 win=0.463 net=       -31.1
+  regime_range     IS trades= 1493 sharpe=  0.292 win=0.480 net=        22.8 | OOS trades=  684 sharpe=  0.841 win=0.450 net=        33.0
+  session_rth      IS trades= 1375 sharpe=  0.382 win=0.487 net=        29.1 | OOS trades=  748 sharpe=  0.514 win=0.496 net=        20.6
+  session_non_rth  IS trades= 2200 sharpe=  0.777 win=0.496 net=        63.6 | OOS trades=  998 sharpe=  2.228 win=0.476 net=       100.8
+  best in sample: lookback=50 stop=none regime=none session=all sharpe=1.595 -> out of sample sharpe=2.476 avg=0.103
+
+=== BNBUSDT: 105309 bars, RTH share 0.271 ===
+  raw              IS trades= 2535 sharpe=  2.103 win=0.501 net=       638.7 | OOS trades= 1214 sharpe=  2.360 win=0.508 net=       409.6
+  stop_points      IS trades= 2535 sharpe=  2.103 win=0.501 net=       638.7 | OOS trades= 1214 sharpe=  2.360 win=0.508 net=       409.6
+  stop_fraction    IS trades= 2609 sharpe=-17.858 win=0.088 net=     -1831.6 | OOS trades= 1231 sharpe=-14.098 win=0.181 net=     -1284.4
+  stop_atr2        IS trades= 2543 sharpe=  0.226 win=0.479 net=        74.8 | OOS trades= 1214 sharpe=  0.123 win=0.484 net=        23.4
+  regime_range     IS trades= 1400 sharpe=  1.168 win=0.487 net=       328.3 | OOS trades=  693 sharpe=  1.419 win=0.483 net=       452.8
+  session_rth      IS trades= 1237 sharpe=  0.411 win=0.481 net=        81.1 | OOS trades=  668 sharpe=  1.726 win=0.521 net=       216.9
+  session_non_rth  IS trades= 2176 sharpe=  2.374 win=0.507 net=       647.8 | OOS trades= 1034 sharpe=  2.542 win=0.510 net=       414.5
+  best in sample: lookback=50 stop=none regime=none session=non_rth sharpe=2.374 -> out of sample sharpe=2.542 avg=0.401
+
+=== SPY: 47712 bars, RTH share 0.410 ===
+  raw              IS trades= 1679 sharpe= -0.546 win=0.499 net=       -41.5 | OOS trades=  789 sharpe= -0.865 win=0.484 net=       -47.0
+  stop_points      IS trades= 1679 sharpe= -0.546 win=0.499 net=       -41.5 | OOS trades=  789 sharpe= -0.865 win=0.484 net=       -47.0
+  stop_fraction    IS trades= 1702 sharpe= -7.298 win=0.373 net=      -480.3 | OOS trades=  801 sharpe= -8.405 win=0.342 net=      -381.5
+  stop_atr2        IS trades= 1689 sharpe= -3.503 win=0.467 net=      -281.4 | OOS trades=  796 sharpe= -4.413 win=0.415 net=      -299.3
+  regime_range     IS trades=  947 sharpe= -0.614 win=0.483 net=       -36.8 | OOS trades=  442 sharpe= -0.936 win=0.505 net=       -42.7
+  session_rth      IS trades= 1318 sharpe=  1.241 win=0.545 net=        74.5 | OOS trades=  610 sharpe= -0.320 win=0.507 net=       -12.8
+  session_non_rth  IS trades= 1081 sharpe= -1.235 win=0.476 net=       -79.4 | OOS trades=  524 sharpe= -1.350 win=0.483 net=       -66.6
+  best in sample: lookback=20 stop=none regime=range_above_median session=rth sharpe=1.416 -> out of sample sharpe=-0.393 avg=-0.039
+
+=== QQQ: 47631 bars, RTH share 0.411 ===
+  raw              IS trades= 1645 sharpe= -0.291 win=0.511 net=       -25.1 | OOS trades=  787 sharpe= -0.916 win=0.485 net=       -64.1
+  stop_points      IS trades= 1645 sharpe= -0.291 win=0.511 net=       -25.1 | OOS trades=  787 sharpe= -0.916 win=0.485 net=       -64.1
+  stop_fraction    IS trades= 1675 sharpe= -7.601 win=0.325 net=      -496.8 | OOS trades=  803 sharpe=-10.676 win=0.274 net=      -518.1
+  stop_atr2        IS trades= 1659 sharpe= -3.956 win=0.454 net=      -384.5 | OOS trades=  794 sharpe= -5.139 win=0.406 net=      -438.6
+  regime_range     IS trades=  968 sharpe=  0.024 win=0.508 net=         1.5 | OOS trades=  440 sharpe= -1.138 win=0.493 net=       -60.1
+  session_rth      IS trades= 1278 sharpe=  0.965 win=0.546 net=        69.1 | OOS trades=  562 sharpe= -0.159 win=0.496 net=       -10.6
+  session_non_rth  IS trades= 1081 sharpe= -1.772 win=0.463 net=      -121.3 | OOS trades=  568 sharpe= -2.065 win=0.472 net=      -126.0
+  best in sample: lookback=50 stop=none regime=none session=rth sharpe=0.965 -> out of sample sharpe=-0.159 avg=-0.019
+
+=== MDY: 24273 bars, RTH share 0.805 ===
+  raw              IS trades= 1137 sharpe=  0.244 win=0.524 net=        30.0 | OOS trades=  486 sharpe=  0.657 win=0.566 net=        40.9
+  stop_points      IS trades= 1137 sharpe=  0.244 win=0.524 net=        30.0 | OOS trades=  486 sharpe=  0.657 win=0.566 net=        40.9
+  stop_fraction    IS trades= 1177 sharpe= -4.775 win=0.315 net=      -494.3 | OOS trades=  509 sharpe= -3.002 win=0.379 net=      -169.0
+  stop_atr2        IS trades= 1149 sharpe= -1.488 win=0.484 net=      -195.2 | OOS trades=  494 sharpe= -1.032 win=0.530 net=       -76.5
+  regime_range     IS trades=  623 sharpe=  0.109 win=0.526 net=        10.1 | OOS trades=  264 sharpe=  0.532 win=0.504 net=        25.7
+  session_rth      IS trades= 1059 sharpe=  1.057 win=0.544 net=       105.9 | OOS trades=  443 sharpe=  0.546 win=0.562 net=        28.8
+  session_non_rth  IS trades=  254 sharpe= -0.524 win=0.457 net=       -43.5 | OOS trades=  129 sharpe= -0.255 win=0.535 net=       -15.6
+  best in sample: lookback=20 stop=none regime=none session=rth sharpe=1.168 -> out of sample sharpe=1.075 avg=0.109
+
+=== US500: 90448 bars, RTH share 0.281 ===
+  raw              IS trades= 2840 sharpe=  1.809 win=0.530 net=      1636.6 | OOS trades=  845 sharpe= -0.581 win=0.476 net=      -201.9
+  stop_points      IS trades= 2840 sharpe=  1.809 win=0.530 net=      1636.6 | OOS trades=  845 sharpe= -0.581 win=0.476 net=      -201.9
+  stop_fraction    IS trades= 2873 sharpe= -5.302 win=0.416 net=     -4400.4 | OOS trades=  856 sharpe= -7.261 win=0.375 net=     -2751.1
+  stop_atr2        IS trades= 2853 sharpe= -1.152 win=0.492 net=     -1174.9 | OOS trades=  850 sharpe= -5.225 win=0.411 net=     -2238.3
+  regime_range     IS trades= 1787 sharpe=  0.789 win=0.518 net=       630.0 | OOS trades=  540 sharpe= -0.427 win=0.443 net=      -140.7
+  session_rth      IS trades= 2108 sharpe=  1.534 win=0.544 net=      1338.8 | OOS trades=  638 sharpe=  0.046 win=0.538 net=        17.0
+  session_non_rth  IS trades= 2071 sharpe=  1.502 win=0.519 net=      1087.4 | OOS trades=  612 sharpe= -0.661 win=0.453 net=      -191.9
+  best in sample: lookback=20 stop=none regime=none session=all sharpe=2.169 -> out of sample sharpe=-0.208 avg=-0.071
+
+=== USTEC: 90540 bars, RTH share 0.281 ===
+  raw              IS trades= 2820 sharpe=  3.247 win=0.565 net=     11822.2 | OOS trades=  847 sharpe=  0.125 win=0.510 net=       263.3
+  stop_points      IS trades= 2820 sharpe=  3.247 win=0.565 net=     11822.2 | OOS trades=  847 sharpe=  0.075 win=0.510 net=       162.5
+  stop_fraction    IS trades= 2876 sharpe= -6.087 win=0.389 net=    -20466.5 | OOS trades=  860 sharpe= -8.679 win=0.360 net=    -14029.7
+  stop_atr2        IS trades= 2840 sharpe= -0.802 win=0.516 net=     -3419.3 | OOS trades=  851 sharpe= -3.928 win=0.458 net=     -9068.8
+  regime_range     IS trades= 1781 sharpe=  1.929 win=0.540 net=      5785.7 | OOS trades=  546 sharpe= -1.427 win=0.487 net=     -3004.3
+  session_rth      IS trades= 2104 sharpe=  1.532 win=0.558 net=      6185.4 | OOS trades=  595 sharpe=  0.041 win=0.504 net=        99.3
+  session_non_rth  IS trades= 2001 sharpe=  2.803 win=0.563 net=      7191.3 | OOS trades=  659 sharpe=  0.110 win=0.511 net=       154.0
+  best in sample: lookback=20 stop=none regime=none session=all sharpe=4.081 -> out of sample sharpe=0.728 avg=1.105
+
+=== US30: 90530 bars, RTH share 0.281 ===
+  raw              IS trades= 2816 sharpe=  0.999 win=0.508 net=      7743.7 | OOS trades=  819 sharpe=  0.679 win=0.470 net=      1931.5
+  stop_points      IS trades= 2816 sharpe=  0.997 win=0.508 net=      7731.7 | OOS trades=  819 sharpe=  0.679 win=0.470 net=      1931.5
+  stop_fraction    IS trades= 2849 sharpe= -6.037 win=0.397 net=    -39284.4 | OOS trades=  835 sharpe= -6.116 win=0.365 net=    -17741.3
+  stop_atr2        IS trades= 2829 sharpe= -2.200 win=0.466 net=    -18518.0 | OOS trades=  828 sharpe= -3.330 win=0.408 net=    -11130.8
+  regime_range     IS trades= 1749 sharpe=  0.301 win=0.492 net=      2397.3 | OOS trades=  522 sharpe=  0.850 win=0.485 net=      2242.0
+  session_rth      IS trades= 2068 sharpe=  1.651 win=0.528 net=     11359.7 | OOS trades=  626 sharpe=  0.445 win=0.498 net=      1408.3
+  session_non_rth  IS trades= 2028 sharpe=  0.483 win=0.500 net=      3611.8 | OOS trades=  563 sharpe=  0.593 win=0.464 net=      1197.7
+  best in sample: lookback=20 stop=none regime=none session=rth sharpe=2.061 -> out of sample sharpe=1.744 avg=7.666
+
+=== QQQUSDT: 5572 bars, RTH share 0.271 ===
+  raw              IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  197 sharpe=  2.607 win=0.487 net=        35.3
+  stop_points      IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  197 sharpe=  2.607 win=0.487 net=        35.3
+  stop_fraction    IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  198 sharpe= -4.298 win=0.364 net=       -52.1
+  stop_atr2        IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  197 sharpe= -0.156 win=0.431 net=        -2.3
+  regime_range     IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  123 sharpe=  3.720 win=0.512 net=        42.1
+  session_rth      IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  123 sharpe=  1.596 win=0.496 net=        24.5
+  session_non_rth  IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  168 sharpe=  2.795 win=0.494 net=        24.0
+  no in-sample data, so no configuration is selected
+
+=== SPYUSDT: 5572 bars, RTH share 0.271 ===
+  raw              IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  206 sharpe=  0.304 win=0.437 net=         2.6
+  stop_points      IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  206 sharpe=  0.304 win=0.437 net=         2.6
+  stop_fraction    IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  206 sharpe= -5.475 win=0.383 net=       -43.8
+  stop_atr2        IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  207 sharpe= -3.656 win=0.391 net=       -26.5
+  regime_range     IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  119 sharpe=  2.294 win=0.445 net=        17.6
+  session_rth      IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  145 sharpe=  1.827 win=0.455 net=        18.3
+  session_non_rth  IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  173 sharpe= -0.788 win=0.445 net=        -4.4
+  no in-sample data, so no configuration is selected
+
+=== NDX100USDT: 9352 bars, RTH share 0.271 ===
+  raw              IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  345 sharpe= -1.494 win=0.426 net=     -1399.0
+  stop_points      IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  345 sharpe= -1.494 win=0.426 net=     -1399.0
+  stop_fraction    IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  346 sharpe= -4.365 win=0.364 net=     -3664.9
+  stop_atr2        IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  345 sharpe= -4.267 win=0.417 net=     -3568.4
+  regime_range     IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  214 sharpe=  0.426 win=0.481 net=       290.0
+  session_rth      IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  214 sharpe= -2.774 win=0.411 net=     -2954.0
+  session_non_rth  IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  303 sharpe= -2.550 win=0.416 net=     -1782.0
+  no in-sample data, so no configuration is selected
+
+=== SP500USDT: 9374 bars, RTH share 0.271 ===
+  raw              IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  326 sharpe= -3.084 win=0.433 net=      -628.3
+  stop_points      IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  326 sharpe= -3.084 win=0.433 net=      -628.3
+  stop_fraction    IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  328 sharpe= -9.105 win=0.366 net=     -1349.8
+  stop_atr2        IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  326 sharpe= -5.463 win=0.377 net=     -1190.6
+  regime_range     IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  189 sharpe= -1.983 win=0.413 net=      -371.3
+  session_rth      IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  216 sharpe= -1.042 win=0.458 net=      -201.3
+  session_non_rth  IS trades=    0 sharpe=  0.000 win=0.000 net=         0.0 | OOS trades=  266 sharpe= -4.417 win=0.421 net=      -637.1
+  no in-sample data, so no configuration is selected
+
+wrote results/macro_ablation.json
+
+real	0m54.326s
+user	3m51.381s
+sys	0m7.293s

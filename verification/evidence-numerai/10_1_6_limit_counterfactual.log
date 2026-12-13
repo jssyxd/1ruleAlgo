@@ -1,0 +1,2 @@
+shipped                                          trades= 1301 net=$    -412,949 pf=0.24224666275361878 rungs={0: 899, 1: 394, 2: 8} maker=876 taker=1726 violations=0
+limit fills charged at the limit (no improvement) trades= 1301 net=$    -334,903 pf=0.30150224096281636 rungs={0: 900, 1: 393, 2: 8} maker=2102 taker=500 violations=3411

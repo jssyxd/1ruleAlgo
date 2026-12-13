@@ -1,0 +1,239 @@
+{
+  "read_on": "2026-12-05",
+  "note": "Base tier rates as published by each venue on the read date. Every schedule here is tiered by volume or account type, so these are the lowest tier a new account would pay, not the rate a large account pays. Rates change; re-read before trusting a row.",
+  "fields": {
+    "maker_rate": "fraction of notional on a maker fill",
+    "taker_rate": "fraction of notional on a taker fill",
+    "maker_per_contract": "dollars per contract per fill on a maker fill",
+    "taker_per_contract": "dollars per contract per fill on a taker fill",
+    "maker_place_delay_ms": "published matching-engine delay before a maker order is live",
+    "taker_place_delay_ms": "published matching-engine delay before a taker order is live",
+    "cancel_delay_ms": "published matching-engine delay before a cancel takes effect"
+  },
+  "venues": {
+    "binance_spot": {
+      "market": "spot",
+      "maker_rate": 0.001,
+      "taker_rate": 0.001,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://www.binance.com/en/fee/schedule"
+    },
+    "binance_perp": {
+      "market": "perpetual",
+      "maker_rate": 0.0002,
+      "taker_rate": 0.0005,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://www.binance.com/en/fee/futureFee"
+    },
+    "okx_spot": {
+      "market": "spot",
+      "maker_rate": 0.0008,
+      "taker_rate": 0.001,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://www.okx.com/en-gb/help/advance-notice-spot-and-futures-trading-fee-adjustment"
+    },
+    "okx_perp": {
+      "market": "perpetual",
+      "maker_rate": 0.0002,
+      "taker_rate": 0.0005,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://www.okx.com/en-gb/help/advance-notice-spot-and-futures-trading-fee-adjustment"
+    },
+    "bybit_spot": {
+      "market": "spot",
+      "maker_rate": 0.001,
+      "taker_rate": 0.001,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://www.bybit.com/en/fee/spot"
+    },
+    "bybit_perp": {
+      "market": "perpetual",
+      "maker_rate": 0.0002,
+      "taker_rate": 0.00055,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://www.bybit.com/en/help-center/article/Trading-Fee-Structure"
+    },
+    "coinbase_spot": {
+      "market": "spot",
+      "maker_rate": 0.005,
+      "taker_rate": 0.009,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://www.coinbase.com/advanced-vip"
+    },
+    "coinbase_futures": {
+      "market": "perpetual",
+      "maker_rate": 0.00095,
+      "taker_rate": 0.001,
+      "maker_per_contract": 0.15,
+      "taker_per_contract": 0.15,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://www.coinbase.com/advanced-vip"
+    },
+    "kraken_spot": {
+      "market": "spot",
+      "maker_rate": 0.004,
+      "taker_rate": 0.008,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://support.kraken.com/articles/cross-platform-fee-tier-changes"
+    },
+    "kraken_futures": {
+      "market": "perpetual",
+      "maker_rate": 0.0002,
+      "taker_rate": 0.0005,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://support.kraken.com/articles/cross-platform-fee-tier-changes"
+    },
+    "hyperliquid_perp": {
+      "market": "perpetual",
+      "maker_rate": 0.00015,
+      "taker_rate": 0.00045,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+      "note": "No forced delay. The venue publishes an ordering rule instead: cancels and post-only orders sent at t almost always execute before IOC and GTC orders sent at t."
+    },
+    "lighter_standard": {
+      "market": "perpetual",
+      "maker_rate": 0.0,
+      "taker_rate": 0.0,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 300,
+      "cancel_delay_ms": 300,
+      "source": "https://docs.lighter.xyz/developers/reference/account-types",
+      "note": "The zero maker delay applies only to post-only orders, post-only modifies and cancels. IOC, market and GTC placements wait 300 ms, and a cancel queued behind a slower transaction on the same API key waits too."
+    },
+    "lighter_plus": {
+      "market": "perpetual",
+      "maker_rate": 0.00005,
+      "taker_rate": 0.00005,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 300,
+      "cancel_delay_ms": 300,
+      "source": "https://docs.lighter.xyz/trading/trading-fees"
+    },
+    "lighter_premium": {
+      "market": "perpetual",
+      "maker_rate": 0.00004,
+      "taker_rate": 0.00028,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 140,
+      "cancel_delay_ms": 0,
+      "source": "https://docs.lighter.xyz/developers/reference/account-types"
+    },
+    "lighter_rh_standard": {
+      "market": "perpetual",
+      "maker_rate": 0.0,
+      "taker_rate": 0.0,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 300,
+      "cancel_delay_ms": 300,
+      "source": "https://docs.lighter.xyz/developers/robinhood-chain/overview",
+      "note": "The venue's own pages state maker 0 ms, taker 300 ms and cancel 300 ms for this account type. A 200 ms figure for both placement and cancellation appears only in third-party integration notes and is not on the venue's pages."
+    },
+    "lighter_rh_plus": {
+      "market": "perpetual",
+      "maker_rate": 0.00015,
+      "taker_rate": 0.00015,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 300,
+      "cancel_delay_ms": 300,
+      "source": "https://docs.lighter.xyz/developers/robinhood-chain/overview"
+    },
+    "lighter_rh_premium": {
+      "market": "perpetual",
+      "maker_rate": 0.00012,
+      "taker_rate": 0.00035,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 140,
+      "cancel_delay_ms": 0,
+      "source": "https://docs.lighter.xyz/developers/reference/account-types"
+    },
+    "dydx_tier1": {
+      "market": "perpetual",
+      "maker_rate": 0.0001,
+      "taker_rate": 0.0005,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://docs.dydx.xyz/concepts/trading/rewards"
+    },
+    "mexc_futures": {
+      "market": "perpetual",
+      "maker_rate": 0.0,
+      "taker_rate": 0.0002,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://www.mexc.com/en-US/fee"
+    },
+    "gmx": {
+      "market": "perpetual",
+      "maker_rate": 0.0004,
+      "taker_rate": 0.0004,
+      "maker_per_contract": 0.0,
+      "taker_per_contract": 0.0,
+      "maker_place_delay_ms": 0,
+      "taker_place_delay_ms": 0,
+      "cancel_delay_ms": 0,
+      "source": "https://docs.gmx.io/docs/trading/fees/",
+      "note": "No maker or taker schedule. GMX charges an open and close fee of 0.04% or 0.06% of size depending on open-interest imbalance, and fills through a keeper rather than an order book, so a limit ladder does not apply. Modelled here as a flat 0.04% on both sides."
+    }
+  }
+}

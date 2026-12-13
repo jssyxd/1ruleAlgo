@@ -1,0 +1,103 @@
+== 1.1 baseline (summary.json, full window)
+   bars                     34959
+   trades                   1305
+   longs                    776
+   shorts                   529
+   net_dollars              24350.0
+   avg_dollars              18.66
+   win_rate                 0.495
+   max_drawdown_dollars     -20215.0
+   worst_trade_dollars      -1000.0
+   bar audit pass, roll ledger insufficient-evidence
+   log violations []
+
+== 1.2 / 1.3 assumption variants (matrix.json)
+   no_path_adverse_first      trades= 1316 net=  -265615.00 avg= -201.84 violations=0
+   both_sides_adverse_first   trades= 1306 net=    23350.00 avg=   17.88 violations=0
+   entry_in_exit_bar          trades= 1330 net=    28360.00 avg=   21.32 violations=0
+   slippage_1_tick            trades= 1306 net=     7970.00 avg=    6.10 violations=0
+   slippage_2_tick            trades= 1306 net=    -4595.00 avg=   -3.52 violations=0
+
+== 1.4 Lighter Standard venue rows
+   venue_lighter_standard_market        trades= 1306 net=    7970.00
+   venue_lighter_standard_all_limit     trades= 1301 net=    2495.00
+
+== 1.5 / 1.22 entry ladder (matrix.json)
+   trades=1301 net=-412948.88 maker=876 taker=1726 rung fills={'0': 899, '1': 394, '2': 8}
+
+== 1.7 the 50 combinations (optimization.json)
+   rows=50 all negative=True
+   best limit__ladder_bar_close__slip1: net=-391632.51 trades=1279 maker=1097
+   worst stop__next_close__slip2: net=-548776.49 trades=1306
+
+== 1.11 the ranking flip (matrix.json)
+   all_limit_pct                    trades= 1279 net=  -391632.51
+   all_limit_per_contract           trades= 1279 net=   -16586.80
+   ladder_bar_close_pct             trades= 1306 net=  -463017.89
+   ladder_bar_close_per_contract    trades= 1306 net=     3669.80
+
+== 1.12 per-year average trade (summary.json, no costs)
+   2023 trades=  450 net=   -925.00 avg=-2.06
+   2024 trades=  430 net=  18870.00 avg=43.88
+   2025 trades=  425 net=   6405.00 avg=15.07
+
+== 1.14 / 1.15 zero-friction macro, OOS Sharpe (macro_ablation.json)
+   NQ           raw OOS=  2.319 stop_fraction OOS=  -7.426
+   BTCUSDT      raw OOS=  2.965 stop_fraction OOS= -13.998
+   ETHUSDT      raw OOS=  2.578 stop_fraction OOS= -18.132
+   SOLUSDT      raw OOS=  2.476 stop_fraction OOS= -19.631
+   BNBUSDT      raw OOS=  2.360 stop_fraction OOS= -14.098
+   SPY          raw OOS= -0.865 stop_fraction OOS=  -8.405
+   QQQ          raw OOS= -0.916 stop_fraction OOS= -10.676
+   MDY          raw OOS=  0.657 stop_fraction OOS=  -3.002
+   US500        raw OOS= -0.581 stop_fraction OOS=  -7.261
+   USTEC        raw OOS=  0.125 stop_fraction OOS=  -8.679
+   US30         raw OOS=  0.679 stop_fraction OOS=  -6.116
+   QQQUSDT      raw OOS=  2.607 stop_fraction OOS=  -4.298
+   SPYUSDT      raw OOS=  0.304 stop_fraction OOS=  -5.475
+   NDX100USDT   raw OOS= -1.494 stop_fraction OOS=  -4.365
+   SP500USDT    raw OOS= -3.084 stop_fraction OOS=  -9.105
+
+== 1.16 hold 1/2/3 gross points (macro_hold.json)
+   NQ           hold1=     3957.75 hold2=     1385.50 hold3=     2394.00
+   BTCUSDT      hold1=    85063.28 hold2=   103710.76 hold3=   111415.39
+   ETHUSDT      hold1=     5911.40 hold2=     9071.41 hold3=     8528.35
+   SOLUSDT      hold1=      262.91 hold2=      292.19 hold3=      260.22
+   BNBUSDT      hold1=     1048.32 hold2=     1419.69 hold3=     1493.88
+   SPY          hold1=      -88.45 hold2=      -48.33 hold3=      -62.36
+   QQQ          hold1=      -89.20 hold2=     -123.86 hold3=      -28.90
+   MDY          hold1=       70.92 hold2=       86.88 hold3=      183.22
+   US500        hold1=     1434.63 hold2=     1578.86 hold3=     1899.86
+   USTEC        hold1=    12085.50 hold2=    12702.64 hold3=    13079.54
+   US30         hold1=     9675.20 hold2=    10799.19 hold3=     9508.55
+   QQQUSDT      hold1=       35.30 hold2=       39.26 hold3=       26.77
+   SPYUSDT      hold1=        2.60 hold2=       31.84 hold3=       33.82
+   NDX100USDT   hold1=    -1399.00 hold2=     -914.00 hold3=    -2866.00
+   SP500USDT    hold1=     -628.30 hold2=     -754.60 hold3=     -595.80
+
+== 1.18 / 1.19 / 1.20 stress cases (macro_stress.json)
+   NQ           venue: base_ret=  0.696 adverse_sharpe= -14.473 verdict=ABANDON | lighter: base_ret=  0.883 adverse_sharpe= -13.751 verdict=ABANDON
+   BTCUSDT      venue: base_ret= -1.674 adverse_sharpe= -26.518 verdict=ABANDON | lighter: base_ret=  0.864 adverse_sharpe= -19.242 verdict=ABANDON
+   ETHUSDT      venue: base_ret= -0.684 adverse_sharpe= -21.909 verdict=ABANDON | lighter: base_ret=  0.885 adverse_sharpe= -17.739 verdict=ABANDON
+   SOLUSDT      venue: base_ret= -0.553 adverse_sharpe= -15.473 verdict=ABANDON | lighter: base_ret=  0.844 adverse_sharpe= -12.872 verdict=ABANDON
+   BNBUSDT      venue: base_ret= -0.911 adverse_sharpe= -20.795 verdict=ABANDON | lighter: base_ret=  0.887 adverse_sharpe= -15.215 verdict=ABANDON
+   SPY          venue: base_ret=  1.244 adverse_sharpe= -11.503 verdict=ABANDON | lighter: base_ret=  1.285 adverse_sharpe= -11.491 verdict=ABANDON
+   QQQ          venue: base_ret=  1.204 adverse_sharpe= -13.115 verdict=ABANDON | lighter: base_ret=  1.326 adverse_sharpe= -13.159 verdict=ABANDON
+   MDY          venue: base_ret=  0.783 adverse_sharpe=  -9.897 verdict=ABANDON | lighter: base_ret=  0.616 adverse_sharpe=  -9.939 verdict=ABANDON
+   US500        venue: base_ret= -4.484 adverse_sharpe= -26.365 verdict=ABANDON | lighter: base_ret=  0.802 adverse_sharpe= -16.608 verdict=ABANDON
+   USTEC        venue: base_ret= -1.198 adverse_sharpe= -17.457 verdict=ABANDON | lighter: base_ret=  0.894 adverse_sharpe= -12.607 verdict=ABANDON
+   US30         venue: base_ret= -5.166 adverse_sharpe= -23.075 verdict=ABANDON | lighter: base_ret=  0.786 adverse_sharpe= -15.195 verdict=ABANDON
+   QQQUSDT      venue: base_ret= -3.345 adverse_sharpe= -44.195 verdict=ABANDON | lighter: base_ret=  0.926 adverse_sharpe= -21.680 verdict=ABANDON
+   SPYUSDT      venue: base_ret=-65.281 adverse_sharpe= -51.380 verdict=ABANDON | lighter: base_ret=  0.322 adverse_sharpe= -20.721 verdict=ABANDON
+   NDX100USDT   venue: base_ret=  8.935 adverse_sharpe= -32.487 verdict=ABANDON | lighter: base_ret=  1.119 adverse_sharpe= -16.784 verdict=ABANDON
+   SP500USDT    venue: base_ret=  5.324 adverse_sharpe= -29.237 verdict=ABANDON | lighter: base_ret=  1.042 adverse_sharpe= -13.768 verdict=ABANDON
+
+== committed artifacts vs the fresh run
+   summary.json             IDENTICAL
+   matrix.json              IDENTICAL
+   optimization.json        IDENTICAL
+   macro_ablation.json      IDENTICAL
+   macro_hold.json          IDENTICAL
+   macro_stress.json        IDENTICAL
+   qa_bars.json             IDENTICAL
+   roll_ledger.json         IDENTICAL
