@@ -8,7 +8,7 @@
 
 **不复用会话里的推理链，也不把仓库已提交的 `results/` 当证据。** 每个数字都从代码 + 数据湖重新跑出来：
 
-1. **numerai-1ruleAlgo**（组 1，22 条）：重跑 `run_backtest.py`、`optimize_orders.py`、`macro_ablation.py`、`macro_hold.py`、`macro_stress.py`，输出写 `/tmp/verify_numerai/`。宏观层与引擎的逐笔一致性、阶梯定价反事实、费率算术全部独立算。
+1. **numerai-1ruleAlgo**（组 1，22 条）：重跑 `run_backtest.py`、`optimize_orders.py`、`macro_ablation.py`、`macro_hold.py`、`macro_stress.py`，输出写 `verification/evidence-numerai/`。宏观层与引擎的逐笔一致性、阶梯定价反事实、费率算术全部独立算。
 2. **alphakiln-1ruleAlgo**（组 2，13 条）：重跑 `python3 -m nautilus.backtest`（基线 / `--exit-mode next_bar_close` / `--slippage-ticks 1` 三个变体），指标用自写脚本从逐笔 CSV 重算（**不 import 仓库的 `metrics()`**，避免用同一份代码证明自己），另跑 pandas 审计与交叉核对。
 
 原始命令与输出已随本工作区迁移：`verification/evidence-numerai/`（21 个日志）、`verification/evidence-alphakiln/`（18 个日志），复核脚本在 `verification/claims/`。

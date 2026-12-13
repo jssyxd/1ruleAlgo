@@ -113,7 +113,7 @@ LAKE_ROOT <share>/1barAlgo/data/datalake/03_governed_lake/v2_parquet_lake  exist
 | Numerai 竞赛方向 | `example-scripts/`（含 v6.0 数据，数据另存 `data/numerai-v6.0/`）、`numerai-cli/`、`numerai-tools/` | 上游 GitHub（`numerai/example-scripts`、`numerai/numerai-cli`、`numerai/numerai-tools`） |
 | 已被正式文档取代的过程记录 | `experiment.md`、`product_backtest.md`、`MACRO_MICRO_AUDIT.md` | `git show 072d33c:research/numerai-1ruleAlgo/...` |
 | 缓存与中间产物 | `__pycache__/`、`.pytest_cache/`、`audit/cache/`、`engine/results/` | 重跑对应脚本即可重建 |
-| 会话与日志 | `.pi/`、`agent-sessions` 中已裁剪部分、`operator_run.log`、`audit_nautilus_run.log`、`1ruleAlgoDeploy.md`、`githubToken.md`（凭据，见下） | 部分在 `072d33c`，部分本就不在库 |
+| 会话与日志 | `.pi/`、`agent-sessions` 中已裁剪部分、`operator_run.log`、`audit_nautilus_run.log`、`1ruleAlgoDeploy.md` | 部分在 `072d33c`，部分本就不在库 |
 
 **保留的内容**
 
@@ -164,4 +164,16 @@ LAKE_ROOT <share>/1barAlgo/data/datalake/03_governed_lake/v2_parquet_lake  exist
 目标盘是 SMB，不支持改权限、不支持符号链接。文件内容完整，但权限位统一为 `rwx------`、符号链接无法创建。跨机器使用时注意：
 
 - 需要可执行位的脚本要用 `bash script.sh` 或 `python3 script.py` 调用，不要 `./script.sh`
-- 在分享盘上直接 `git init` 会失败（chmod 不支持），因此仓库从本机克隆后推送，工作区根目录不自带 `.git`
+- 在分享盘上直接 `git init` 会失败（chmod 不支持）。工作区根目录的 `.git` 是从本机克隆好的仓库**复制**过去的，并设了 `core.fileMode=false`、`core.symlinks=false`，所以 `git status` / `git log` 在分享盘上直接可用
+- 复制过来的 `.git` 里 `origin` 指向 `https://github.com/jssyxd/1ruleAlgo.git`。分享盘上的提交要推送时，用 `git push` 即可；凭据用 `git-credential` 或 `GIT_ASKPASS` 提供，不要把 token 写进远端 URL
+
+### 分享盘上的仓库状态（2026-12-13）
+
+```
+main  c4d83f8  fix(gitignore): drop the quotes around the VPS credential pattern
+      aa193dd  chore(cleanup): keep only the NQ one-bar strategy and its verification trail
+      072d33c  chore(repo): restructure into workspace layout   ← 归档提交，被删内容都在这里
+      58cbab7  chore(audit): record the sizing cross-check ...   ← 原 alphakiln 仓库的 HEAD
+```
+
+分支只有 `main`。原 `alphakiln-1ruleAlgo` 子仓库的历史没有丢：它的 25 个提交都在根仓库历史里（`072d33c` 用 `git mv` 把子仓库并进来），所以分享盘上那个 17 MB 的嵌套 `.git` 已删除。
