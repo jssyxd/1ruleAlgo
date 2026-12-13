@@ -4,17 +4,12 @@ githubToken.md
 .env
 1ruleAlgoDeploy.md
 
-# vendor/alphakiln 是上游快照，不要在里面再放一个 git 仓库
-vendor/alphakiln/.git
-
 # 可复现的下载缓存
 audit/cache/
 
-# 派生的回测与治理产物，可由脚本重建
-results/operator/marketdb/
-results/operator/harness/
-results/operator/calibrated/
-audit_nautilus_run.log
+# 派生的回测产物，可由脚本重建
+audit/run.log
+audit/verify.log
 
 # Python
 __pycache__/

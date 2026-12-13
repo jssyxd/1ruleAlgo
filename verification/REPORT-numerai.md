@@ -10,7 +10,7 @@
 | 数据 | `research/numerai-1ruleAlgo/data/Dataset_NQ_1min_2022_2025.csv`（34,959 根 30m K 线）；数据湖 `data/datalake`（经 `ONE_BAR_LAKE_ROOT` 指向 share） |
 | Python | 3.11.14，pandas / numpy / pyarrow / matplotlib 可用 |
 | 机器 | 5 核，负载 6–9（运行期间有其它会话占用，计时类结论已标注） |
-| 证据目录 | `/tmp/verify_numerai/evidence/`（21 个日志），脚本 `/tmp/verify_numerai/scripts/` |
+| 证据目录 | `verification/evidence-numerai/`（21 个日志），脚本 `verification/claims/numerai/` |
 
 **关键前提：committed results 与重跑结果逐字节一致。** 重跑 `run_backtest.py`、`optimize_orders.py`、`macro_ablation.py`、`macro_hold.py`、`macro_stress.py` 后，新写的 8 个 JSON 与 share 上 committed 的 8 个 JSON 的 md5 全部相同（`evidence/21_consolidated.log` 末节）。所以本报告中从 `results/*.json` 读出的数字，同时也是「代码重跑得出的数字」，不是照抄 committed 文件。
 

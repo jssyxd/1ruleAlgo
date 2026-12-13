@@ -161,8 +161,8 @@ def simulate(
 
     `eligible` is an optional per-bar mask that removes signal bars *before* the daily cap is
     applied, so a filtered-out bar does not consume one of the day's `max_entries_per_day`
-    entries. `levels` replaces the completed-bar extremes with caller-supplied per-bar levels;
-    `macro.ablation` passes the factor library's own levels through it. Both default to `None`,
+    entries. `levels` replaces the completed-bar extremes with caller-supplied per-bar levels, so
+    a caller can run the rule against its own level definition. Both default to `None`,
     which is the behaviour `macro.verify_equivalence` proves against `audit/one_bar_audit.py`.
     """
     lookback = config.lookback

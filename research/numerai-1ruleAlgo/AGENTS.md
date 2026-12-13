@@ -2,122 +2,132 @@
 
 ## Project overview
 
-This workspace is a research bench for the "one rule, one bar" breakout strategy published by Breakout Trading Academy, plus three upstream Numerai clones kept as tooling. The workspace root is not a git repository, so run git commands with `git -C <dir>` or from inside the clone you mean.
+This repository is the backtest engine for the "one rule, one bar" breakout strategy published by Breakout Trading Academy. The engine in `onerule/` implements the strategy; the last section is the contract it implements, and it is the part not to reinterpret.
 
-The backtest engine in `onerule/` implements the strategy. The last section is the contract it implements, and it is the part not to reinterpret.
+The engine is one of two implementations of the same rule. The other, independent one lives in `research/alphakiln-1ruleAlgo/` and is checked against this one trade by trade.
 
 ## Architecture and data flow
 
-The three clones are independent. There is no workspace-level build, and each one installs and tests on its own.
+`onerule/` is a single package with no third-party dependency beyond numpy and pandas. Data enters through `onerule/data.py` and leaves through `onerule/result.py`; nothing in between touches the filesystem.
 
-`numerai-tools` is a pandas-only library. `numerai_tools/scoring.py` composes rank, gaussianize, neutralize and correlate into the tournament metrics. `numerai_tools/submissions.py` validates submission files per tournament. `numerai_tools/signals.py` computes churn and turnover. It has no CLI.
+| Module | Role |
+| --- | --- |
+| `data.py` | the boundary: reads the vendor CSV and the frozen JSON inputs |
+| `calendar.py` | exchange calendars, CME trade dates and the daily break |
+| `domain.py` | bars, fills, trades, positions, `Bar.path` for intrabar order |
+| `spec.py` | the typed rule: lookback, entry cap, stop, exit mode, risk policy |
+| `execute.py` | the price rules: breakout levels, ladder placement, next-bar exit |
+| `engine.py` | the fold: how a window of bars becomes a result |
+| `result.py` | result objects and the metrics computed from them |
+| `qa.py` | invariants the engine asserts on every run |
+| `fees.py` | commission and fee models, per contract and per notional |
+| `filters.py` | the filter registry: an entry filter is a row of data, not a branch |
+| `scenarios.py` | the execution scenarios: entry, exit and stop combinations |
+| `strategy.py` | the source rule expressed on the engine's types |
+| `venues.py` | contract specs, multipliers and point values |
+| `macro.py` | a vectorised implementation of the same rule, used for speed and for cross-checks |
 
-`numerai-cli` is a click CLI that deploys Numerai prediction nodes. `numerai/cli/__init__.py` builds the command groups. The `node` group resolves the model through `numerapi`, then `node config` runs Terraform, merges the provider output into `nodes.json` and registers the webhook. `node deploy` builds and pushes the Docker image, and `node test` triggers the webhook and polls cluster logs. API keys live in `$HOME/.numerai/.keys` with mode `0600`.
-
-`example-scripts` holds the tutorial notebooks and an agent training framework. `python -m agents.code.modeling` calls `utils/cli.py:main`, which calls `utils/pipeline.py:run_training`. Config is a `CONFIG` dict executed with `runpy`. Its own `AGENTS.md` is authoritative for that directory, so read it instead of restating it here.
-
-Across the three, `example-scripts` trains and produces predictions, `numerai-tools` scores and validates them, and `numerai-cli` deploys them.
+`onerule/macro.py` is not a second strategy: it is the same rule computed without the event
+loop, so a disagreement between the two is a finding rather than a preference.
 
 ## Key directories
 
 | Path | Contents |
 | --- | --- |
-| `onerule/` | the backtest engine: `data.py` boundary, `calendar.py`, `domain.py`, `spec.py`, `execute.py` price rules, `engine.py` fold, `result.py`, `qa.py`, `fees.py`, `filters.py`, `scenarios.py`, `strategy.py`, `venues.py` |
+| `onerule/` | the backtest engine, listed module by module above |
 | `strategy/` | the frozen inputs: `one_rule_one_bar.json`, `execution_scenarios.json` and `venues.json`, all fingerprinted into every result |
 | `tests/` | engine and boundary tests, run with `python3 -m pytest tests -q` |
 | `run_backtest.py` | the reproducible run: reads the vendor CSV and the frozen files, writes `results/` |
 | `plot_matrix.py` | the matrix plots, read from `results/matrix.json` |
-| `experiment.md` | the measured results, the data findings and the open questions |
-| `numerai-tools/numerai_tools/` | scoring, submissions and signals modules, plus `py.typed` |
-| `numerai-tools/tests/` | unittest classes run by pytest |
-| `numerai-cli/numerai/cli/` | click commands, with `node/` for per-model subcommands and `util/` for docker, terraform, keys and files helpers |
-| `numerai-cli/numerai/terraform/` | provider plans for `aws`, `azure` and `gcp` |
-| `numerai-cli/numerai/examples/` | copyable node templates such as `tournament-python3` and `signals-python3` |
-| `numerai-cli/tests/`, `numerai-cli/scripts/`, `numerai-cli/docs/` | unit tests, OS bootstrap scripts, per-provider guides |
-| `example-scripts/numerai/agents/code/` | `modeling`, `data`, `metrics` and `analysis` packages |
-| `example-scripts/numerai/agents/` | baseline and experiment configs, five `SKILL.md` workflows, unittest suite |
-| `example-scripts/numerai/v6.0/` | downloaded datasets, gitignored, 4.4 GB locally |
-| `example-scripts/cached-pickles/` | CI-committed example pickles |
+| `macro_ablation.py` | the component ablation and the entry/exit search, with an in-sample and out-of-sample split |
+| `macro_hold.py` | how the out-of-sample Sharpe changes with the number of bars held |
+| `macro_stress.py` | the macro layer against the engine, bar by bar, under hostile assumptions |
+| `optimize_orders.py` | the order-placement grid: 50 pre-registered combinations of entry and exit |
+| `verification/design/scripts/final_report.py` | the report generator: metrics, per-trade CSVs, the PnL curve and the written report |
+| `verification/design/outputs/final/` | the generated report artefacts |
+| `data/` | the downloaded NQ dataset and the derived frames; gitignored, regenerated on demand |
 
 ## Development commands
 
-The backtest engine, run from the workspace root
+Run from the repository root.
 
 ```bash
 python3 -m pytest tests -q
 python3 run_backtest.py
 python3 plot_matrix.py
+python3 verification/design/scripts/final_report.py
 ```
 
-numerai-tools
-
-```bash
-poetry install --with dev
-poetry run pytest
-poetry run ruff check .
-poetry run mypy .
-```
-
-numerai-cli
-
-```bash
-pip install .
-pip install -r numerai/examples/signals-python3/requirements.txt
-python -m unittest discover -s tests -v
-```
-
-example-scripts, run from `example-scripts/numerai/` or with `PYTHONPATH=numerai`
-
-```bash
-python -m agents.code.modeling --config <config_path>
-python -m agents.code.analysis.show_experiment
-python -m agents.code.data.build_full_datasets
-.venv/bin/python -m unittest
-```
+The report generator writes to `verification/design/outputs/final/` by default; pass a path to
+write elsewhere. The sizing and design scripts that produced the published tables live one
+level up, in the workspace's `verification/design/scripts/`, and find this repository by
+walking up from their own location.
 
 ## Code conventions and common patterns
 
-- `numerai-tools` validates with a bare `assert` and a message, not an exception. Inputs must be sorted and NaN-free, and `rank_series` asserts the index is sorted. Typing uses `typing.List`, `Tuple` and `Optional` with `TypeVar` and `cast` to keep pandas return types.
-- `numerai-cli` has no type hints. Modules import constants with `from numerai.cli.constants import *`. Failures print with `click.secho(..., fg="red")` and call `exit(1)`. Subprocess output is read through a threaded queue in `numerai/cli/util/docker.py`.
-- `example-scripts` uses `from __future__ import annotations` and PEP 604 hints. Config is a plain dict. Invalid input raises `ValueError`. Heavy optional imports sit inside the branch that needs them.
+- `from __future__ import annotations` first line of every module; stdlib imports, then
+  `numpy`/`pandas`, then project modules.
+- Types are explicit. A rule parameter is a dataclass field with a default, never a literal
+  written at the call site: `nautilus/rule.py` in the sibling repository and `spec.py` here
+  are the single owners, and `tools/check_rule_params.py` fails the build when a literal
+  copy appears anywhere else.
+- A filter, a scenario or a fee model is a row of data bound through a registry, not a
+  branch. `RunSpec` demands exactly one `daily_entry_cap` row with at most 2 entries, so the
+  source rule's hard limit lives in the type.
+- Verification is `assert` with an f-string naming the invariant, executed under plain
+  `python3` (never `-O`).
+- Error handling is deliberately thin: `RuntimeError` for a failed read, `float("nan")`
+  instead of dividing by zero, early `return` when a record is missing. Do not add defensive
+  branches for states the engine cannot produce.
+- Every module docstring states its exact `Run:` command. Inline comments explain non-obvious
+  engine interactions, not the code.
+- No formatter or linter is configured, so match the surrounding style rather than
+  reformatting.
 
 ## Important files
 
-- `numerai-tools/pyproject.toml` holds the version, which is `0.7.2`, and the only dependency pins.
-- `numerai-tools/.pre-commit-config.yaml` runs lint, type-check and test as `language: system` hooks.
-- `numerai-cli/setup.py` declares version `1.1.8` and the `numerai=numerai:main` entry point.
-- `numerai-cli/numerai/cli/constants.py` holds paths, `SIZE_PRESETS` and `DEFAULT_SETTINGS`.
-- `example-scripts/AGENTS.md`, `example-scripts/numerai/AGENTS.md` and `example-scripts/numerai/agents/AGENTS.md` hold the tournament workflow.
-- `env-numerai.md` at the workspace root holds plaintext Numerai API keys. See "Secrets".
+- `strategy/one_rule_one_bar.json` is the frozen rule; every run fingerprints it into the
+  result, so a result can be tied back to the inputs that produced it.
+- `onerule/spec.py` holds the typed rule. Changing a default here changes every published
+  number, so it is the place to look when a number moves.
+- `onerule/execute.py` holds the price rules. A rule that fills at a level it did not touch
+  is a bug in this file, not in the data.
 
 ## Runtime and tooling preferences
 
-- `numerai-tools` needs Python 3.11 or newer and uses Poetry with a committed `poetry.lock`. CI tests Python 3.11 to 3.14 against three pandas ranges.
-- `numerai-cli` installs with pip and has no root lockfile. CI runs Python 3.10 to 3.13, and the unit tests run only on 3.13. Terraform is pinned to `hashicorp/terraform:1.5.6`.
-- `example-scripts` has no `pyproject.toml` or lockfile. CI pins Python 3.13. Local `__pycache__` files are `cpython-311`, so the local interpreter is 3.11.
+- Python 3.11 or newer. numpy and pandas only; there is no lockfile and no pinned CI matrix
+  for this repository.
+- `data/` is gitignored. The NQ dataset is a vendor CSV downloaded once; the derived frames
+  are rebuilt from it. Nothing else in the repository depends on the network.
+- `results/` is written by `run_backtest.py` and read by `plot_matrix.py`. It is a run
+  artefact, not an input.
 
 ## Testing and QA
 
-- `numerai-tools` runs `poetry run pytest`, and CI adds `-W error::FutureWarning`. Fixtures seed `np.random.default_rng(0)`. No coverage threshold is configured.
-- `numerai-cli` loads each example `predict.py` by path and patches pandas, lightgbm, joblib and numerapi. No coverage threshold is configured.
-- `example-scripts` has two unittest files. The integration test trains the small baseline and asserts corr and BMC ranges. No coverage threshold is configured.
+`python3 -m pytest tests -q` is the gate. The suite covers the data boundary, the calendar
+and trade dates, the price rules, fees and scenarios, the filters and the ladder, the
+strategy as published, the venue specs, and the hand-sized risk rule.
 
 ## Known hazards
 
-- All three clones are shallow, so history before the clone point is unavailable.
-- `numerai-cli` commands mutate `$HOME/.numerai` and create real cloud resources. `numerai node test` posts to the live webhook.
-- `example-scripts` baseline configs set `"device_type": "gpu"` and `"n_jobs": 30`, so they fail without a GPU and 30 cores.
-- `numerai_tools/submissions.py` mutates the DataFrame it receives, so pass a copy.
+- The engine enforces the source rule in types and transitions. Changing `spec.py` or
+  `execute.py` changes published numbers silently, because nothing checks them against the
+  frozen inputs except the fingerprint.
+- `results/matrix.json` is the input `plot_matrix.py` reads. If it is missing, run
+  `run_backtest.py` first.
+- The 30-minute bars carry no intrabar path. Without `Bar.path`, the engine falls back to
+  the adverse-first rule, which is an assumption and not data.
 
 ## Secrets
 
-`env-numerai.md` holds two Numerai API key pairs in plaintext. Never commit it, never paste it into code, logs or a prompt, and add it to a `.gitignore` before running `git init` at the workspace root. `numerai-cli` keeps its own keys in `$HOME/.numerai/.keys`.
+`env-numerai.md` and `env-hft.md` hold plaintext API keys. Never commit them, never paste
+them into code, logs or a prompt, and keep them in `.gitignore`.
 
 ## Strategy contract
 
 Source: https://breakouttradingacademy.com/one-rule-one-bar-algo-strategy/ by Tomas Nesnidal, published 2024-04-24. The embedded video is not text-accessible, so do not guess what it adds.
 
-The implementation is `onerule/`, the frozen inputs are `strategy/one_rule_one_bar.json` and `strategy/execution_scenarios.json`, and `experiment.md` holds the measured results. The engine enforces the decisions below in types and transitions, not in comments.
+The implementation is `onerule/`, the frozen inputs are `strategy/one_rule_one_bar.json` and `strategy/execution_scenarios.json`. The engine enforces the decisions below in types and transitions, not in comments.
 
 ### Rules the source states
 

@@ -2,8 +2,8 @@
 
 Run:  python3 tools/check_imports.py [ROOT]
 
-`operator/` shadows the stdlib `operator` module, so `import operator.e2e` fails and no
-import-based smoke test can reach the operator's imports. This parses the sources instead and
+The repo is not a package, so its modules are imported by path rather than by name, and
+`import nautilus.x` cannot prove that `x` still exists. This parses the sources instead and
 resolves each from-import against the target module's top-level bindings.
 """
 

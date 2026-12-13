@@ -342,7 +342,7 @@ $ python3 -m pytest tests -q
 
 ### 优化 5：微观层入场优化（与定仓正交，可并行）
 
-- **做什么**：用 `.pi`/OKX 报价流模型优化入场（当前是"触价即成交"的理想化假设），目标是把"下一根开盘出场"的均笔从 $82.70 抬上去。
+- **做什么**：用报价流模型优化入场（当前是"触价即成交"的理想化假设），目标是把"下一根开盘出场"的均笔从 $82.70 抬上去。报价流模型在 Git 提交 `072d33c` 的 `nautilus/okx_*.py` 里（OKX 仿真线），需先取回并改到 NQ 上。
 - **为什么**：DESIGN §5 第 4 条已经指出这是剩下的真实空间。定仓改变的是仓位，不是入场时机，两者正交。
 - **判断标准**：入场改进后的规则，在**同一份 walk-forward 切分**下每笔夏普 ≥ 当前 C 的 0.0919，且逐块为正数 ≥ 当前 C 的 9/11。
 - **判负就停**：入场改进的增益必须单独归因，不能与定仓的增益混在一起报告。
@@ -381,4 +381,4 @@ cd research/alphakiln-1ruleAlgo
 python3 audit/sizing_crosscheck.py --out audit/results --cache audit/cache   # 独立实现交叉验证
 ```
 
-原始输出：`verification/design/outputs/`（`rules.json`、`protocols.json`、`mechanism.json`、`costs.json`、`diagnostics.json`、`trades_sized.csv`、`pnl_curve.svg`）。
+原始输出：`verification/design/outputs/`（`rules.json`、`protocols.json`、`mechanism.json`、`costs.json`、`diagnostics.json`、`trades_sized.csv`、`pnl_curve.svg`）；最终报告（逐笔 CSV、PnL 曲线、回测报告）在 `research/numerai-1ruleAlgo/verification/design/outputs/final/`。

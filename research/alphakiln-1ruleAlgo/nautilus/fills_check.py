@@ -20,7 +20,6 @@ import argparse
 import importlib
 from dataclasses import replace
 from pathlib import Path
-from types import SimpleNamespace
 
 import pandas as pd
 
@@ -411,39 +410,6 @@ def _check_cancelled_entry_fill() -> None:
         engine.dispose()
 
 
-def _check_unrecognised_okx_fill() -> None:
-    """The OKX strategy used to return silently from a fill it did not recognise."""
-    from nautilus.okx_breakout import OkxBreakout, OkxBreakoutConfig
-
-    strategy = OkxBreakout(
-        OkxBreakoutConfig(
-            instrument_id="QQQUSDT.OKX",
-            bar_type="QQQUSDT.OKX-30-MINUTE-LAST-EXTERNAL",
-        )
-    )
-    fill = SimpleNamespace(
-        client_order_id="O-UNKNOWN",
-        last_px=100.00,
-        last_qty=1.0,
-        commission=None,
-        liquidity_side=None,
-    )
-    try:
-        strategy.on_order_filled(fill)
-    except UndeclaredFillError:
-        pass
-    else:
-        raise AssertionError("a fill the strategy never declared must raise, not return silently")
-
-    assert guard_repeat_prints(strategy.diagnostics) == 0, "a clean run must drop no print"
-    strategy.diagnostics["entry_prints_after_record"] += 1
-    try:
-        guard_repeat_prints(strategy.diagnostics)
-    except FillContractError:
-        return
-    raise AssertionError("a print that arrived after its leg was recorded must fail the guard")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results", nargs="*", default=["results/nautilus"])
@@ -458,8 +424,6 @@ def main() -> None:
     _check_defect_is_detected()
     _check_cancelled_entry_fill()
     print("OK: a fill for a cancelled entry stop keeps the role and reference declared at submission")
-    _check_unrecognised_okx_fill()
-    print("OK: an unrecognised fill in the OKX strategy raises, and a dropped print fails the guard")
     for directory in args.results:
         legs = guard_results_dir(Path(directory))
         print(f"OK: {directory} — {legs} legs within {TOLERANCE_TICKS} tick of their declared reference")

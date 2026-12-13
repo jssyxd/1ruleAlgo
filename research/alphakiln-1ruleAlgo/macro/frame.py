@@ -5,7 +5,7 @@ Run:  python3 -m macro.frame --series ES EMD YM QQQ SPY
 Nothing here reads parquet. `nautilus.prepare.prepare` loads, rounds to the declared grid,
 applies the session filter and asserts both, so the macro layer sees exactly the frame the
 engine and the crosscheck see. `session_filter` lets a caller ask for the other filter on the
-same lake path, which is how `macro.ablation` measures the session filter's own contribution.
+same lake path, which is how a caller measures the session filter's own contribution.
 """
 
 from __future__ import annotations

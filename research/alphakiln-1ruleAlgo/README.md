@@ -14,16 +14,14 @@ One Rule, One Bar 突破策略的规格、独立审计与可复跑的回测工�
 | `audit/published_numbers.py` | 公开数字的算术检验 |
 | `audit/side_breakdown.py` | 多空拆分与市场漂移对照 |
 | `audit/stop_reachability.py` | 止损距离与 K 线振幅的关系 |
+| `audit/sizing_crosscheck.py` | 手数定仓规则的独立实现交叉验证 |
 | `audit/results/` | 指标、覆盖度、逐笔成交、假设清单 |
-| `nautilus/` | NautilusTrader 版的策略文件、回测运行器、语义校验与独立交叉核对 |
-| `nautilus/okx_*.py` | OKX QQQ-USDT-SWAP 仿真：报价流、深度成交模型、策略、运行器、独立校验、报告 |
-| `nautilus/okx_data/` | OKX 公开接口快照：合约规格、费率、保证金档、盘口深度、资金费、30m K 线 |
-| `operator/` | AlphaKiln 端到端操作员，驱动数据治理、因果门、回测与报告 |
+| `nautilus/` | NautilusTrader 版的策略文件、回测运行器、语义校验、成交契约与独立交叉核对 |
+| `macro/` | 规则的向量化实现，以及它与 `audit/` 的逐笔一致性证明 |
 | `results/nautilus/` | 五个市场的回测指标与逐笔成交 |
-| `results/okx/` | OKX 仿真的变体指标、逐笔成交与 `REPORT.md` |
-| `results/operator/e2e.json` | 操作员一次完整运行的信封 |
-| `对话.html` | 本项目全部会话的汇总记录 |
-| `vendor/alphakiln/` | 上游 AlphaKiln v0.3.1 的源码快照，见"上游快照"一节 |
+| `results/nautilus_next_bar_close/` | 下一根收盘出场变体的产物 |
+| `results/nautilus_slip1/` | 1 tick 滑点变体的产物 |
+| `tools/` | 静态检查：import 解析与规则参数唯一归属 |
 
 ## 重跑
 
@@ -43,23 +41,15 @@ NautilusTrader 回测用系统 `python3`，它装有 NautilusTrader 1.221.0。
 
 ```shell
 python3 -m nautilus.verify_semantics
+python3 -m nautilus.fills_check
 python3 -m nautilus.backtest --out results/nautilus --jobs 5
 python3 -m nautilus.crosscheck --series ES EMD YM QQQ SPY
-python3 operator/e2e.py --series ES EMD YM QQQ SPY
-```
-
-OKX 仿真用 datalake 的 30m QQQUSDT 作价格路径，用 OKX 公开数据校准合约、费率、保证金、盘口与资金费。
-
-```shell
-python3 -m nautilus.okx_fetch                     # 可选：刷新 nautilus/okx_data/
-python3 -m nautilus.okx_backtest --out results/okx
-python3 -m nautilus.okx_verify --out results/okx
-python3 -m nautilus.okx_report --out results/okx
+python3 -m macro.verify_equivalence --series ES EMD YM QQQ SPY
 ```
 
 回测数据来自本仓库同级的 `../data/datalake/03_governed_lake/v2_parquet_lake`，路径写在 `nautilus/series.py`，也可用环境变量 `ONE_BAR_LAKE_ROOT` 覆盖。交叉核对用独立的 pandas 模型逐笔比对引擎成交，五个序列全部一致。注意 `nautilus/crosscheck.py` 只写 `status` 列，不做非零退出：它能报告不匹配，但不会让流水线失败，篡改一笔成交价后它打印 `MISMATCH` 而退出码仍是 0。这是 `AGENTS.md` 里已登记的已知缺口。
 
-已提交的 `results/nautilus_slip1/` 权益产物是过期的：提交 `801f5d1` 把权益 `price_increment` 从 `0.0001` 提到 `0.000001` 时，重新生成了 `results/nautilus/` 与 `results/nautilus_next_bar_close/`，漏掉了 `results/nautilus_slip1/`。该目录的权益 CSV 里 `commission_ticks=200`（旧网格），其余目录都是 `20000`。重跑 slip1 变体后，EMD +$28.59、QQQ +$30.35、SPY +$30.77（约 0.03%），ES 与 YM 逐字节相同。
+`results/nautilus_slip1/` 已按修正后的权益网格重新生成：`commission_ticks` 与 `results/nautilus/`、`results/nautilus_next_bar_close/` 一致，都是 `20000`（1e-6 网格）。此前提交的版本用的是旧网格 `200`，与另外两个目录不一致；该发现及其影响（EMD +$28.59、QQQ +$30.35、SPY +$30.77，约 0.03%；ES 与 YM 逐字节相同）记录在 `VERIFICATION.md` 的"发现一"。
 
 ## 结论摘要
 
@@ -68,15 +58,7 @@ python3 -m nautilus.okx_report --out results/okx
 - 公开证据没有期间、笔数与成本口径，标题数字来自样本内优化。
 - 同一条 X 线程里有 2026 年单合约亏损约 $15,000、回撤接近 $40,000 的独立报告。
 
-完整论证见 `对话.html` 与 `strategy/one_rule_one_bar.md`。
-
-## 上游快照
-
-`vendor/alphakiln/` 是 AlphaKiln 的源码快照，取自 `github.com/GSX-Eis/alphakiln`，提交 `224a3f17dcb191e19414d1d6f7803284646f4252`，版本 0.3.1，共 850 个文件。
-
-- 版权归其作者所有，按 Apache License 2.0 授权。`vendor/alphakiln/LICENSE` 与 `vendor/alphakiln/NOTICE` 原样保留。
-- 快照不带 git 历史。要跟上游更新，删除该目录后重新克隆，或在该目录里执行 `git init` 并添加上游远端。
-- 本项目自己的改动都在 `strategy/`、`audit/` 与根目录文件里，没有改动快照内容。
+完整论证见 `strategy/one_rule_one_bar.md`，以及本工作区根目录的 `DESIGN.md`、`SIZING.md` 与 `VERIFICATION.md`。
 
 ## 依赖与归属
 

@@ -1,36 +1,47 @@
-# 1barAlgo 迁移说明
+# 1barAlgo 工作区说明
 
-迁移日期：2026-12-11
+迁移日期：2026-12-11；目录清理与 GitHub 同步：2026-12-13
 源机器：192.168.1.98 (ubuntu, hostname `da`)
 目标位置：SMB `//192.168.1.6/iflow/1barAlgo`（本机通过 gvfs 挂载在 `/run/user/1000/gvfs/smb-share:server=192.168.1.6,share=iflow/1barAlgo`）
 
-源机器上的原文件已删除，不留备份。所有内容可从本目录恢复。
+源机器上已迁移的文件已删除，不留备份。全部内容可从本目录或 GitHub 恢复。
 
 ## 本目录的文档
 
 | 文件 | 内容 |
 | --- | --- |
-| `MIGRATION.md` | 本文件：迁移说明、目录结构、会话裁剪、凭据处理、路径改法 |
+| `DESIGN.md` | 策略设计建议：标的、交易日分割、入场出场、防前视检验、优化空间 |
+| `SIZING.md` | 手数定仓方案：四条规则对照、块口径、成本、机制归因、分档边际与逐笔 CSV |
 | `VERIFICATION.md` | 对研发过程中 35 条回测汇报数字的独立复核报告（31 条复现、4 条需改口径） |
 | `POSITIVE_MATRIX.md` | 哪些组合矩阵回测出正收益，含样本内外拆分 |
-| `DESIGN.md` | 策略设计建议：标的、交易日分割、入场出场、防前视检验、优化空间 |
-| `verification/` | 两份复核 agent 报告、35 条断言清单、39 份原始证据日志、IS/OOS 拆分脚本与逐格结果 |
-| `verification/design/` | 设计建议的测量脚本与原始输出（出场分解、止损成本、块稳定性、止损距离扫描、标的筛选、前视检验） |
+| `MIGRATION.md` | 本文件：目录结构、凭据处理、路径改法、清理记录 |
+| `verification/` | 两份复核 agent 报告、35 条断言清单、39 份原始证据日志、复核脚本、IS/OOS 拆分脚本与逐格结果 |
+| `verification/design/` | 设计建议的测量脚本与原始输出（出场分解、止损成本、块稳定性、止损距离扫描、标的筛选、前视检验、定仓方案） |
 
 ## 目录结构
 
 | 路径 | 内容 | 原路径 |
 | --- | --- | --- |
-| `research/alphakiln-1ruleAlgo/` | One Rule One Bar 策略的规格、审计、Nautilus 回测、OKX 仿真、操作员与结果 | `~/桌面/alphakiln-1ruleAlgo/` |
-| `research/numerai-1ruleAlgo/` | 同一策略的 Numerai 版回测引擎 `onerule/`，冻结输入 `strategy/one_rule_one_bar.json`，实验记录 `experiment.md`，含 `example-scripts/numerai/v6.0/` 训练数据（4.4 GB） | `~/桌面/numerai-1ruleAlgo/` |
+| `research/numerai-1ruleAlgo/` | 回测引擎 `onerule/`（含向量化宏观层 `onerule/macro.py`）、冻结输入 `strategy/`、测试 `tests/`、运行器 `run_backtest.py`、报告生成器 `verification/design/scripts/final_report.py` | `~/桌面/numerai-1ruleAlgo/` |
+| `research/alphakiln-1ruleAlgo/` | 同一规则的独立实现：pandas 审计 `audit/`、NautilusTrader 回测 `nautilus/`、向量化实现与逐笔一致性证明 `macro/`、规格 `strategy/`、静态检查 `tools/` | `~/桌面/alphakiln-1ruleAlgo/` |
 | `data/datalake/` | 完整数据湖（1.1 GB，6886 文件）：30m 主数据 `03_governed_lake/v2_parquet_lake`、原始 `crypto_perp/30m`、`perp_proxy/30m`、`us_etf/30m`、`us_index_cfd/30m`、`calibration/`、`nautilus_databank`、`scripts/` | `~/桌面/datalake/` |
-| `agent-sessions/omp/` | omp 的会话记录、blobs、terminal-sessions、日志、history/agent/transcripts/models 四个 sqlite 库、browser-profiles | `~/.omp/` |
-| `agent-sessions/pi/` | pi 的会话、talk.db、tasks/todos/loops、browser-profile | `~/.pi/` |
-| `agent-sessions/opencode/` | opencode 的 storage、opencode.db、日志、state | `~/.local/share/opencode/`、`~/.local/state/opencode/` |
-| `agent-sessions/claude/` | Claude Code 的 transcripts、orchestrate、skills | `~/.claude/` |
-| `agent-sessions/herdr/` | herdr 的 session-snapshots 与 session.json | `~/.config/herdr/` |
-| `agent-sessions/loopx/` | loopx 的 skills 与运行状态 | `~/.local/share/loopx/` |
-| `agent-sessions/other-tools/` | cursor / gemini / zcode / kiro / agents 的 skills，omo codegraph 项目索引 | `~/.cursor/`、`~/.gemini/`、`~/.zcode/`、`~/.kiro/`、`~/.agents/`、`~/.omo/codegraph/projects/` |
+| `data/numerai-v6.0/` | Numerai 训练数据（4.4 GB），仅作数据留存，不入库 | `~/桌面/numerai-1ruleAlgo/example-scripts/numerai/v6.0/` |
+| `agent-sessions/` | 迁移过来的 agent 会话记录，按"只保留 1barAlgo 相关"裁剪过 | `~/.omp/`、`~/.pi/`、`~/.claude/`、`~/.config/herdr/` 等 |
+| `verification/` | 复核脚本与原始证据（见上表） | 本次复核时新建 |
+
+### 仓库结构
+
+GitHub 仓库 `jssyxd/1ruleAlgo` 的根目录即本工作区根目录：
+
+```
+DESIGN.md  SIZING.md  VERIFICATION.md  POSITIVE_MATRIX.md  MIGRATION.md
+research/numerai-1ruleAlgo/     回测引擎
+research/alphakiln-1ruleAlgo/   独立实现与交叉验证
+verification/                   复核脚本、原始证据与断言清单
+data/  agent-sessions/          本地数据与会话（.gitignore，不入库）
+```
+
+`data/` 与 `agent-sessions/` 只存在于分享盘，不进 Git。仓库里是代码、冻结输入、测量脚本、原始输出与证据日志。
 
 ## 会话裁剪
 
@@ -82,10 +93,7 @@
 | 文件 | 旧值 | 新值 |
 | --- | --- | --- |
 | `research/alphakiln-1ruleAlgo/nautilus/series.py` | `"/home/da/桌面/datalake/03_governed_lake/v2_parquet_lake"` | `Path(__file__).parents[3]/"data/datalake"` 下的 `03_governed_lake/v2_parquet_lake` |
-| `research/alphakiln-1ruleAlgo/nautilus/okx_path.py` | 同上 | 同上 |
-| `research/alphakiln-1ruleAlgo/nautilus/calibration.py` | `Path("/home/da/桌面/datalake")` | 同上 |
 | `research/numerai-1ruleAlgo/macro_ablation.py`、`macro_hold.py`、`macro_stress.py` | `Path("/home/da/桌面/datalake")` | `Path(__file__).parents[2]/"data/datalake"` |
-| `research/alphakiln-1ruleAlgo/README.md`、`AGENTS.md`、`docs/REFACTOR_PLAN.md`、`.claude/agents/repo-architect.md`、`research/numerai-1ruleAlgo/MACRO_MICRO_AUDIT.md` | 说明里的旧绝对路径 | 相对路径 |
 
 `nautilus/series.py` 在新位置解析出的值已实测指向真实目录：
 
@@ -93,26 +101,57 @@
 LAKE_ROOT <share>/1barAlgo/data/datalake/03_governed_lake/v2_parquet_lake  exists True
 ```
 
-两个项目都是 git 仓库（`.git` 一并迁移），origin 分别为 `github.com/jssyxd/1ruleAlgo.git` 与 `github.com/jssyxd/CSMOM-MA-by-numerai.git`，历史完整。路径修改是未提交的工作区改动，在新机器上 review 后再提交。
+## 2026-12-13 清理记录
+
+按"只保留最终确定继续发展继续开发的策略文件"的要求，删除了与本策略无关的研究分支内容。删除前已把完整工作区提交进 GitHub 归档提交 `072d33c`，任何被删文件都能从该提交取回。
+
+**删除的内容**
+
+| 类别 | 内容 | 恢复方式 |
+| --- | --- | --- |
+| OKX / 加密交易所方向 | `nautilus/okx_*.py`（9 个）、`nautilus/okx_data/`、`nautilus/symbol_sweep.py`、`nautilus/venue_specs.py`、`nautilus/lookahead_check.py`、`macro/ablation.py`、`macro/factor_bridge.py`、`operator/`、`vendor/alphakiln/`、`results/{okx,operator,ablation,calibration,lookahead,symbols}/`、`docs/`、`对话.html`、`.audit/` | `git show 072d33c:research/alphakiln-1ruleAlgo/...` |
+| Numerai 竞赛方向 | `example-scripts/`（含 v6.0 数据，数据另存 `data/numerai-v6.0/`）、`numerai-cli/`、`numerai-tools/` | 上游 GitHub（`numerai/example-scripts`、`numerai/numerai-cli`、`numerai/numerai-tools`） |
+| 已被正式文档取代的过程记录 | `experiment.md`、`product_backtest.md`、`MACRO_MICRO_AUDIT.md` | `git show 072d33c:research/numerai-1ruleAlgo/...` |
+| 缓存与中间产物 | `__pycache__/`、`.pytest_cache/`、`audit/cache/`、`engine/results/` | 重跑对应脚本即可重建 |
+| 会话与日志 | `.pi/`、`agent-sessions` 中已裁剪部分、`operator_run.log`、`audit_nautilus_run.log`、`1ruleAlgoDeploy.md`、`githubToken.md`（凭据，见下） | 部分在 `072d33c`，部分本就不在库 |
+
+**保留的内容**
+
+- 两套实现（`onerule/` 引擎与 `research/alphakiln-1ruleAlgo/` 的独立审计）、冻结输入、测试、策略规格
+- 测量脚本与原始输出：`verification/design/{scripts,output,outputs}/`、`verification/posmatrix/`
+- 复核脚本与证据：`verification/claims/`、`verification/evidence-numerai/`、`verification/evidence-alphakiln/`
+- 三个可复跑的结果目录：`results/nautilus/`、`results/nautilus_next_bar_close/`、`results/nautilus_slip1/`（后者已按修正后的权益网格重新生成）
+- `audit/results/`：pandas 审计的原始产物
+
+**凭据**
+
+分享盘上保留了两个凭据文件，都**不入库**，用完应轮换：
+
+- 根目录 `VPS and Trading API.txt`：VPS 登录信息
+- `research/alphakiln-1ruleAlgo/githubToken.md`：GitHub PAT
+
+`research/numerai-1ruleAlgo/env-numerai.md`（Numerai API key）与 `env-hft.md`（cryptohftdata key）同样保留在引擎目录、不入库。
 
 ## 源机器清理
 
 源机器 192.168.1.98 上以下内容已删除，不留备份：
 
-- `~/桌面/alphakiln-1ruleAlgo/`、`~/桌面/numerai-1ruleAlgo/`、`~/桌面/datalake/`、`~/桌面/datalake.zip`
+- `~/桌面/alphakiln-1ruleAlgo/`、`~/桌面/numerai-1ruleAlgo/`、`~/桌面/datalake/`、`~/桌面/datalake.zip`、`~/桌面/numerai/`（vendored 上游克隆与 v6.0 数据的旧副本）
 - `~/.omp/agent/{sessions,blobs,terminal-sessions}`、`~/.omp/logs/`、`~/.omp/browser-profiles/`
 - `~/.omp/agent/{history,agent,transcripts,models}.db*`
 - `~/.pi/agent/sessions/`、`~/.pi/agent/talk.db*`、`~/.pi/{tasks,todos,loops}`、`~/.pi/browser-profile/`
 - `~/.claude/{transcripts,orchestrate}/`
 - `~/.config/herdr/session-snapshots/`、`~/.config/herdr/session.json`
-- `~/.local/share/opencode/{storage,log}`、`~/.local/share/opencode/opencode.db*`、`~/.local/state/opencode/`
-- `~/.local/share/loopx/`、`~/.omo/codegraph/projects/`
+- `~/.local/share/opencode/{storage,log}`、`~/.local/share/opencode/opencode.db*`、`~/.local/share/loopx/`、`~/.omo/codegraph/projects/`
+- `/tmp/verify_numerai/`、`/tmp/verify_alphakiln/`、`/tmp/posmatrix/`（复核脚本与证据日志已先复制进 `verification/`）
 
 迁移时正在运行的 `omp` 进程仍持有部分 session 文件的打开句柄，这些内容已从 `/proc/<pid>/fd` 取回并存入 `agent-sessions/omp/sessions/`。这些进程结束后残留的句柄会自行释放。
 
+`~/桌面/CSMOM-MAR/` 未迁移也未删除：它是另一条独立研究线（加密动量 + 其自身的 Git 远端），不在本工作区范围内。
+
 ## 校验
 
-每一棵树都用 `rsync -a --dry-run -c`（逐文件 SHA-1 比对）跟源做过校验，差异数均为 0：
+迁移时每一棵树都用 `rsync -a --dry-run -c`（逐文件 SHA-1 比对）跟源做过校验，差异数均为 0：
 
 - `research/alphakiln-1ruleAlgo` → 0 处差异
 - `research/numerai-1ruleAlgo` → 0 处差异
@@ -125,4 +164,4 @@ LAKE_ROOT <share>/1barAlgo/data/datalake/03_governed_lake/v2_parquet_lake  exist
 目标盘是 SMB，不支持改权限、不支持符号链接。文件内容完整，但权限位统一为 `rwx------`、符号链接无法创建。跨机器使用时注意：
 
 - 需要可执行位的脚本要用 `bash script.sh` 或 `python3 script.py` 调用，不要 `./script.sh`
-- 源码里如果有 symlink 依赖（例如 `vendor/alphakiln`），需要重新 clone 或改成普通目录
+- 在分享盘上直接 `git init` 会失败（chmod 不支持），因此仓库从本机克隆后推送，工作区根目录不自带 `.git`

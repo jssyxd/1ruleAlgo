@@ -4,7 +4,7 @@ Run:  python3 -m tools.check_rule_params [repo_root]
 
 The rule parameters (lookback, daily entry cap, stop dollars, day boundary, exit mode) have
 one owner: `nautilus.rule.RuleParams`. A literal copy anywhere else in `nautilus/` or in
-`operator/factors/` is a finding, because the copies drifted before and nothing caught it.
+`macro/` is a finding, because the copies drifted before and nothing caught it.
 """
 
 from __future__ import annotations
@@ -26,9 +26,9 @@ CONST_NAMES = frozenset(
 )
 
 # Scanned packages. `audit/` re-derives the rule independently on purpose (see AGENTS.md), so it
-# is not a copy of this rule. `operator/factors/` is this repo's own factor code, and the causal
-# gate runs it against the same rule, so a literal there is a copy like any other.
-SCANNED = ("nautilus", "operator/factors")
+# is not a copy of this rule. `macro/` is this repo's own vectorised implementation of the same
+# rule, so a literal there is a copy like any other.
+SCANNED = ("nautilus", "macro")
 
 
 def _literal(node: ast.AST | None) -> bool:

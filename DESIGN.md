@@ -20,14 +20,14 @@
 
 ## 1. 一个必须先说的发现：止损不是风控，是最大的利润漏损
 
-`MACRO_MICRO_AUDIT.md` 里"固定 $1,000 止损在 NQ 上是中性的"这句话是错的，原因是宏观层给 NQ 传了 `multiplier=1.0`：
+已归档的审计记录（Git 归档提交 `072d33c`）里"固定 $1,000 止损在 NQ 上是中性的"这句话是错的，原因是宏观层给 NQ 传了 `multiplier=1.0`：
 
 ```
 multiplier=1.0  -> 止损距离 = 1000 点     （永远不会触发）
 multiplier=20   -> 止损距离 =   50 点     （这才是 $1,000 @ $20/点）
 ```
 
-复现（`verification/design/mstop.py` 输出）：
+复现（`verification/design/scripts/mstop.py` 输出）：
 
 | 宏观层配置 | 止损距离 | 笔数 | 点数合计 | 均笔 | 胜率 |
 | --- | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ multiplier=20   -> 止损距离 =   50 点     （这才是 $1,000 @ $20/点）
 | points, multiplier=20（真正的 $1,000） | 50 点 | 1,316 | **-265,615.00** | -201.835 | 38.8% |
 | fraction 0.0025（20,000 点的 0.25%，同样是 50 点） | 50 点 | 1,316 | -13,391.44 | -10.176 | 38.8% |
 
-事件引擎自己的数字（`verification/design/design.py`，NQ 1 分钟路径，$1,000 止损）：
+事件引擎自己的数字（`verification/design/scripts/design.py`，NQ 1 分钟路径，$1,000 止损）：
 
 | 出场方式 | 笔数 | 毛盈亏 | 均笔 | 盈利笔数 |
 | --- | --- | --- | --- | --- |
@@ -227,7 +227,7 @@ multiplier=20   -> 止损距离 =   50 点     （这才是 $1,000 @ $20/点）
 1. **风险从止损移到手数。** 每笔风险预算固定（如 $1,000），用 ATR 或波动率反推合约手数。这样"K 线内被扫"变成"少赚一点"而不是"亏满 $1,000"。这是唯一有理论依据的改法，因为它的参数由标的波动决定，不是从结果里挑的。
 2. **成本结构。** 毛边际 $58.50/笔、无止损，$2.10/边 的成本只吃掉 7%。真正能吃掉的百分比费率（$200/边）吃 68%。**优化方向是执行与费率，不是信号**：无止损 + 收盘出场阶梯 + 每张 $2.10 的组合在全样本 +$3,670、样本内 +$3,260、样本外 +$410（`POSITIVE_MATRIX.md`）。
 3. **持仓根数。** 宏观层实测持仓 1 根的样本外夏普 2.319 最高；2 根 0.466、3 根 0.786。所以**不要为了毛收益去加持仓**：BTC 上 2/3 根毛收益确实更高（$103,711 / $111,415 vs $85,063），但夏普全掉。
-4. **胜率提升的真实空间。** 现状胜率 52.0%、均笔 $58.50。表里的 137 次止损消失后，胜率从 49.5% 升到 52.0%——**把止损去掉本身就是胜率提升**，因为它不再把本来会盈利的单子砍成 -$1,000。剩下的空间在：止损距离（已验证单调，不建议动）、入场时机（1 分钟路径的微观结构尚未建模，`.pi`/OKX 仿真里那套报价流模型是现成的）、以及执行费率。
+4. **胜率提升的真实空间。** 现状胜率 52.0%、均笔 $58.50。表里的 137 次止损消失后，胜率从 49.5% 升到 52.0%——**把止损去掉本身就是胜率提升**，因为它不再把本来会盈利的单子砍成 -$1,000。剩下的空间在：止损距离（已验证单调，不建议动）、入场时机（1 分钟路径的微观结构尚未建模；报价流模型曾在 OKX 仿真里实现过，已随该研究线归档在 Git 提交 `072d33c`，要接着做需先取回）、以及执行费率。
 
 ### 不要做的
 
@@ -262,7 +262,7 @@ multiplier=20   -> 止损距离 =   50 点     （这才是 $1,000 @ $20/点）
 3. 拿真实券商的每边全成本替换 $2.10 占位值，按同一矩阵重跑——定仓的合约数是 1.5 倍，费用按手数放大，这个影响必须计入
 4. 收紧定仓手数上限：上限 2 在样本内和样本外**同时**给出更好的夏普（0.0956 / 0.1042）和更小回撤（-$12,695），钱主要来自 2 手档（均笔 +$200.43）、3-4 手档边际明显变差。但上限 4 是预先登记的、2 是看结果看出来的，**只能作为候选**，须在 2026 新数据上判定
 5. 把 $1,000 预算改成按标的波动率折算的相对预算——$1,000 是 NQ 的数，Yahoo 的 NQ=F ATR 中位 74 点，$1,000 连 1 手都买不起
-6. 在微观层上做入场优化（用 `.pi`/OKX 报价流模型），目标是把"下一根开盘出场"的 $138.14 均笔再往上抬
+6. 在微观层上做入场优化（报价流模型在 Git 提交 `072d33c` 的 `nautilus/okx_*.py` 里，需先取回并改到 NQ 上），目标是把"下一根开盘出场"的 $138.14 均笔再往上抬
 
 **不要做的**：止损和定仓不能同时要（1xATR 止损 + 定仓只有 5/11 块为正、最差块占毛利 33.3%，不通过 §6 标准）；不要持仓 2/3 根（`hold_full_bar` 场景下定仓的样本外反而不如 1 手：+$17,887 vs +$20,093）；不要把定仓和过滤器混着做。
 
@@ -273,14 +273,17 @@ multiplier=20   -> 止损距离 =   50 点     （这才是 $1,000 @ $20/点）
 ```bash
 cd research/numerai-1ruleAlgo
 python3 -m pytest tests -q                    # 89 tests（原 74 + 定仓 15）
-python3 verification/design/design.py          # 出场分解、止损成本、块稳定性、前视检验
-python3 verification/design/stability.py       # 止损开关对比、K 线内顺序敏感性
-python3 verification/design/sweep.py           # 止损距离扫描、过滤器、walk-forward 口径
-python3 verification/design/screen.py          # 15 标的成本筛选
 
-# 定仓（见 SIZING.md）；脚本在分享盘根的 verification/design/scripts/ 下，
+# 设计测量脚本在分享盘根的 verification/design/scripts/ 下，
 # 脚本自己找到 onerule 所在仓库，数据路径相对仓库根
 D=../../verification/design/scripts
+python3 "$D/design.py"         <out>   # 出场分解、止损成本、块稳定性、前视检验
+python3 "$D/stability.py"      <out>   # 止损开关对比、K 线内顺序敏感性
+python3 "$D/sweep.py"          <out>   # 止损距离扫描、过滤器、walk-forward 口径
+python3 "$D/screen.py"         <out>   # 15 标的成本筛选
+python3 "$D/mstop.py"                  # 止损距离与乘数对照（打印到 stdout）
+
+# 定仓（见 SIZING.md）
 python3 "$D/sizing.py"         <out>   # 四条规则 + 逐笔 CSV
 python3 "$D/sizing_protocols.py" <out>  # 四种块口径对照
 python3 "$D/sizing_blocks.py"          # 逐块对比
@@ -290,8 +293,11 @@ python3 "$D/sizing_diag.py"     <out>  # ATR 分档边际
 python3 "$D/sizing_curve.py"     <out>  # pnl_curve.svg
 python3 "$D/lookahead_sized.py"        # 前视不变性（含手数）
 
+# 最终报告（逐笔 CSV、PnL 曲线、回测报告）
+python3 verification/design/scripts/final_report.py   # 输出到 verification/design/outputs/final/
+
 cd research/alphakiln-1ruleAlgo
 python3 audit/sizing_crosscheck.py --out audit/results --cache audit/cache  # 独立实现交叉验证
 ```
 
-原始输出在 `verification/design/`，定仓的输出在 `verification/design/outputs/`，报告在 `SIZING.md`。
+原始输出在 `verification/design/output/`，定仓的输出在 `verification/design/outputs/`，最终报告在 `research/numerai-1ruleAlgo/verification/design/outputs/final/`，报告在 `SIZING.md`。

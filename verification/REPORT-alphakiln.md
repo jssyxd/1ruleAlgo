@@ -1,8 +1,8 @@
 # 组 2 复核报告 — alphakiln-1ruleAlgo「Nautilus 五市场回测」
 
-复核对象：`/tmp/CLAIMS.md` 组 2，claims 2.1–2.13。
+复核对象：`verification/CLAIMS.md` 组 2，claims 2.1–2.13。
 复核日期：2026-12-11/12。
-工作目录：`/tmp/verify_alphakiln/`（share 树未被修改；所有输出写本地 /tmp）。
+工作目录：复核时用的是 share 树的只读副本，所有输出写本地 `/tmp/verify_alphakiln/`；该目录已于 2026-12-13 随迁移清空，日志与脚本现存在 `verification/evidence-alphakiln/` 与 `verification/claims/alphakiln/`。
 
 ## 复核方法
 
@@ -15,9 +15,9 @@
 3. **出场变体**（2.8）：`--exit-mode next_bar_close --out /tmp/verify_alphakiln/nautilus_nbc`
 4. **滑点变体**（2.9）：`--slippage-ticks 1 --out /tmp/verify_alphakiln/nautilus_slip1`（`OneTickSlippageFillModel`）
 5. **交叉核对**（2.10）：`python3 -m nautilus.crosscheck --results /tmp/verify_alphakiln/nautilus`（对我自己的产物），另做一次**故意篡改**的失败性测试。
-6. **pandas 审计**（2.11–2.13）：`audit/one_bar_audit.py`、`audit/stop_reachability.py`、`audit/verify_sim.py`，`--cache` 指向从 share 复制到 `/tmp/verify_alphakiln/cache` 的缓存副本（网络到 data.binance.vision / query1.finance.yahoo.com 在本机被封，全部命中缓存，无网络请求成功）。
+6. **pandas 审计**（2.11–2.13）：`audit/one_bar_audit.py`、`audit/stop_reachability.py`、`audit/verify_sim.py`，`--cache` 指向复核时从 share 复制到 `/tmp/verify_alphakiln/cache` 的缓存副本（网络到 data.binance.vision / query1.finance.yahoo.com 在本机被封，全部命中缓存，无网络请求成功）。
 
-原始命令与输出：`/tmp/verify_alphakiln/evidence/`（逐条文件见下表「证据」列）。
+原始命令与输出：`verification/evidence-alphakiln/`（逐条文件见下表「证据」列）。
 
 ## 逐条结论表
 

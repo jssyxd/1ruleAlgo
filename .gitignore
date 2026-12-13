@@ -3,7 +3,6 @@
 /agent-sessions/
 
 # Secrets and credentials
-OKX.txt
 "VPS and Trading API.txt"
 **/env-numerai.md
 **/env-hft.md
@@ -12,16 +11,12 @@ OKX.txt
 **/*.token
 .env
 
-# Vendored upstream clones (recoverable from their own upstreams)
-/research/numerai-1ruleAlgo/example-scripts/
-/research/numerai-1ruleAlgo/numerai-cli/
-/research/numerai-1ruleAlgo/numerai-tools/
-/research/alphakiln-1ruleAlgo/vendor/alphakiln/
-
-# Backtest data and regenerable artefacts
+# Regenerable artefacts: re-run the script to rebuild them.
 /research/numerai-1ruleAlgo/data/
+/research/numerai-1ruleAlgo/results/
 /research/alphakiln-1ruleAlgo/audit/cache/
-/research/alphakiln-1ruleAlgo/results/operator/
+/research/alphakiln-1ruleAlgo/audit/run.log
+/research/alphakiln-1ruleAlgo/audit/verify.log
 
 # Agent session state
 **/.pi/

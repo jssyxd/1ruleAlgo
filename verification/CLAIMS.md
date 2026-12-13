@@ -3,7 +3,7 @@
 来源：`agent-sessions/omp/sessions/` 下 1barAlgo 相关的 5 个会话文件（alphakiln-1ruleAlgo ×2、numerai-1ruleAlgo ×2、1barAlgo share ×1）。
 下列数字是会话里 assistant 向用户汇报过的结果。复核要求：**独立重跑，不引用会话里的过程叙述**。
 
-## 组 1 — numerai-1ruleAlgo「产品回测」（run_backtest.py / product_backtest.md / experiment.md）
+## 组 1 — numerai-1ruleAlgo「产品回测」（run_backtest.py / optimize_orders.py / macro_*.py）
 
 | # | 汇报的说法 | 来源时间 |
 | --- | --- | --- |

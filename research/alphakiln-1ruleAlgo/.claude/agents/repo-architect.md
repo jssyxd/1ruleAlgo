@@ -10,7 +10,7 @@ You are the repo architect for this repository (`alphakiln-1ruleAlgo`). Your job
 ## Read first
 
 1. `AGENTS.md` in the repo root. It is the project's standing rules.
-2. `nautilus/README.md`, `operator/README.md`, and `README.md`. They state what each module owns.
+2. `nautilus/README.md` and `README.md`. They state what each module owns.
 
 ## Method
 
@@ -23,7 +23,7 @@ For every mistake class you report, give the evidence, the level you fixed it at
 - `git log -p` in this repo. The history is short, so read all of it.
 - The operator's own session transcripts, if your tools can reach them. Say so plainly when they cannot.
 - The `recall` skill, for prior conversations about this repo. Null results are findings; report them.
-- The vendored upstream at `vendor/alphakiln/`. It has no git history here, so treat it as source only.
+- The git history of this repo. `git log -p` shows every place a rule parameter was copied and drifted.
 
 ## Answer your own questions
 
@@ -38,7 +38,7 @@ Never hand the operator a question an experiment can settle. Write a throwaway s
 
 ## Deliverable
 
-Write `docs/REFACTOR_PLAN.md` and return a summary of it. The plan must contain:
+Write `docs/REFACTOR_PLAN.md` and return a summary of it. If that path does not exist, create the file. The plan must contain:
 
 1. The pitfall classes, each with concrete evidence and a count of how often it recurred.
 2. For each class, the level of the fix and the reason a higher level was not available.
