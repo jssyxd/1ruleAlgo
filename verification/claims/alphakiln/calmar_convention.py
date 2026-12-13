@@ -15,8 +15,17 @@ from pathlib import Path
 
 import pandas as pd
 
+# The alpha repo is imported by path, not as a package: this script lives in
+# verification/claims/alphakiln/ and the modules it needs are two levels up.
+ALPHA_ROOT = Path(__file__).resolve().parents[3] / "research" / "alphakiln-1ruleAlgo"
+sys.path.insert(0, str(ALPHA_ROOT))
+
 from nautilus.prepare import prepare
 from nautilus.series import SERIES
+
+# The evidence lands beside the script's sibling log directory, so the run is
+# reproducible from the repo alone.
+EVIDENCE = Path(__file__).resolve().parents[2] / "evidence-alphakiln"
 
 
 def main() -> None:
@@ -47,7 +56,8 @@ def main() -> None:
             }
         )
     print(pd.DataFrame(rows).to_string(index=False))
-    pd.DataFrame(rows).to_csv("/tmp/verify_alphakiln/evidence/calmar_convention.csv", index=False)
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(EVIDENCE / "calmar_convention.csv", index=False)
 
 
 if __name__ == "__main__":

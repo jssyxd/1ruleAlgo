@@ -38,7 +38,8 @@ from onerule import (
     to_domain_bars,
 )
 from onerule.macro import MacroSpec, run_macro
-from onerule.scenarios import KNOWN_ENTRY, KNOWN_EXIT, KNOWN_FILTERS
+from onerule.filters import KNOWN_FILTERS
+from onerule.scenarios import KNOWN_ENTRY, KNOWN_EXIT
 
 NQ = ContractSpec(symbol="NQ", multiplier=20.0, tick=0.25)
 FULL = SampleWindow(date(2022, 12, 27), date(2025, 12, 11), "full")
