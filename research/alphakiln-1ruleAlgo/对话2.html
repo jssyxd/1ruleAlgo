@@ -157,6 +157,102 @@ python3 verification/design/scripts/dialogue_rereun.py
   <li>把 <code>对话.html</code> §2.5 的表头"总净收益"改为"毛收益（零成本）"，或补一行零成本声明。</li>
 </ul>
 
+<h2>九、补充轮次（2026-12-15）：$1,000 止损占比、平仓挂单、滑点与 NautilusTrader 30m 回测</h2>
+
+<h3>9.1 本金 = 1 手 NQ 保证金时，$1,000 止损占多大比例</h3>
+
+<p>NQ 每点 $20，$1,000 止损 = 50 点 = 200 ticks。CME 交易所初始保证金（2026-12-14，SPAN 2 的 12/2026 合约，来源 goldencapitalpartners.com/futures-margin/nq）：</p>
+
+<table>
+  <thead><tr><th>口径</th><th>每手初始保证金</th><th>$1,000 占比</th></tr></thead>
+  <tbody>
+    <tr><td>交易所初始（非 HRP，多头）</td><td class="num">$42,114</td><td class="num">2.375%</td></tr>
+    <tr><td>交易所初始（非 HRP，空头）</td><td class="num">$39,719</td><td class="num">2.518%</td></tr>
+    <tr><td>交易所初始（HRP 客户，多头）</td><td class="num">$46,325.40</td><td class="num">2.159%</td></tr>
+    <tr><td>交易所初始（HRP 客户，空头）</td><td class="num">$43,690.90</td><td class="num">2.289%</td></tr>
+  </tbody>
+</table>
+
+<p>另一聚合源 olimpex.pro（2026-12-15）列 NQ 保证金 $41,793 → 2.393%。CME 页面给的 NQ 名义值约 $624,945（≈ 指数 31,247 点 × $20），所以 $1,000 止损 = 名义的 0.16%，而每手保证金 = 名义的 6.7%。</p>
+
+<p><strong>关键的可执行性问题：</strong>如果账户权益正好等于交易所初始保证金（“保证金占用 100%”），交易所维持保证金就是同一个数字，可用缓冲为 <strong>$0</strong>。任何一笔小额亏损都会立刻触发保证金不足；$1,000 止损还没碰到，账户已经在追保/强平区。要真按 $1,000 止损执行，账户权益至少要有 初始保证金 + $1,000：$43,114（多）/ $40,719（空），即保证金占用 ≤97.7% / 97.5%。若用券商日内保证金（如 TradeStation intraday initial $2,316.25，同一来源），$1,000 止损占本金 43.2% —— 必须说清楚用的哪一层保证金。</p>
+
+<h3>9.2 NautilusTrader + NQ 30m OHLCV 回测</h3>
+
+<p>数据：<code>research/numerai-1ruleAlgo/data/nq_30min.parquet</code>（34,959 根，2022-12-27 … 2025-12-11，来自 1 分钟数据重建）。合约 NQ、$20/点、tick 0.25；手续费占位 $2.10/边（往返 $4.20）；滑点单列到 9.3。脚本 <code>verification/design/scripts/nq30_nautilus_backtest.py</code>，输出 <code>verification/design/output/nq30_nautilus/</code>。</p>
+
+<table>
+  <thead><tr><th>模式</th><th>笔数</th><th>毛收益</th><th>手续费</th><th>净收益</th><th>均笔净</th><th>最大回撤</th><th>夏普</th><th>$1,000 止损触碰率</th></tr></thead>
+  <tbody>
+    <tr><td>entry_bar_close（默认），0 费</td><td class="num">1,390</td><td class="num">+$74,430</td><td class="num">$0</td><td class="num">+$74,430</td><td class="num">$53.55</td><td class="num">−$23,680</td><td class="num">1.256</td><td class="num">29.7%</td></tr>
+    <tr><td>entry_bar_close，$4.20</td><td class="num">1,390</td><td class="num">+$74,430</td><td class="num">$5,838</td><td class="num">+$68,592</td><td class="num">$49.35</td><td class="num">−$23,705</td><td class="num">1.158</td><td class="num">29.7%</td></tr>
+    <tr><td>next_bar_close，$4.20</td><td class="num">1,361</td><td class="num">+$53,465</td><td class="num">$5,716</td><td class="num">+$47,749</td><td class="num">$35.08</td><td class="num">−$27,619</td><td class="num">0.642</td><td class="num">30.2%</td></tr>
+  </tbody>
+</table>
+
+<p>注意事项：Nautilus 的 bar-only 回测<strong>不能强制执行 $1,000 止损</strong>——只能用 <code>stop_breached</code> 事后诊断（这里 29.7% 的入场 bar 反向极值 ≥50 点；而 1 分钟路径引擎的实际止损触发是 137/1,305 = 10.5%）；它也<strong>不能在下一根开盘成交</strong>（订单在 bar 收盘成交，即 entry bar close）；gap 越过止损位时仍按触发价成交。所以这张表是“不执行止损、bar 收盘出场”的变体，是上限；真正带止损的准确数看 9.3 的 1 分钟路径结果。</p>
+
+<h3>9.3 滑点是否吞噬全部收益</h3>
+
+<p>用经过验证的 1 分钟路径引擎（NQ，2022-12-27 … 2025-12-11，$1,000 止损，1 手，<code>results/matrix.json</code>）：</p>
+
+<table>
+  <thead><tr><th>场景</th><th>笔数</th><th>净额</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td>reference_no_fees</td><td class="num">1,305</td><td class="num">+$24,350</td><td>0 手续费、0 滑点</td></tr>
+    <tr><td>taker_1tick_per_contract</td><td class="num">1,306</td><td class="num">+$2,484.80</td><td>每边 1 tick + $2.10/边 → 只剩约 10.2%</td></tr>
+    <tr><td>taker_2tick_per_contract</td><td class="num">1,306</td><td class="num">−$10,080.20</td><td>每边 2 ticks → 转亏</td></tr>
+    <tr><td>taker_1tick_pct（0.02%/0.05% 名义）</td><td class="num">1,306</td><td class="num">−$516,451.46</td><td>百分比费率在 NQ 名义上完全不成立</td></tr>
+  </tbody>
+</table>
+
+<p>结论：<strong>在带 $1,000 止损的忠实回测里，滑点几乎吞噬全部收益</strong>——每边 1 tick（合计 $10/笔）加 $4.20 手续费，就能把 +$24,350 压到 +$2,485（89.8% 被吃掉）；再多 1 个 tick 直接 −$10,080。在 Nautilus 的 30m（未执行止损的）基线上，毛均笔 $53.55，加 $4.20 手续费 = $49.35，加每边 1 tick = $39.35（总 $54,692），每边 2 ticks = $29.35（总 $40,792）——基线不同，结论不同；以带止损的 1 分钟路径为准。</p>
+
+<h3>9.4 平仓用 maker 限价挂单行不行</h3>
+
+<p>用 NQ 30m OHLCV 独立模拟：入场后在本根收盘价挂限价卖单（多头 close + k ticks；空头 close − k ticks），若下一根开盘越过限价按开盘价成交（可成交/非 maker），否则等价格触及，未触及则继续持有，遇止损或收盘平仓。结果（3 年，$20/点）：</p>
+
+<table>
+  <thead><tr><th>平仓方式</th><th>close_confirmed 止损</th><th>adverse 止损</th></tr></thead>
+  <tbody>
+    <tr><td>下一根开盘市价（发布规则）</td><td class="num">+$111,185 / 1,248 笔</td><td class="num">−$298,350 / 1,265 笔</td></tr>
+    <tr><td>限价 close（k=0）</td><td class="num">+$77,425</td><td class="num">−$332,270</td></tr>
+    <tr><td>限价 close + 1 tick（k=1）</td><td class="num">+$61,415</td><td class="num">−$349,035</td></tr>
+    <tr><td>限价 close + 2 ticks（k=2）</td><td class="num">+$47,140</td><td class="num">−$362,690</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead><tr><th>close_confirmed, k</th><th>下一根限价成交</th><th>其中开盘即成交</th><th>盘内触价成交</th><th>之后止损</th><th>跨过下一根仍持仓</th><th>持仓期间出现新突破信号</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td class="num">1,143 / 1,186 (96.4%)</td><td class="num">729</td><td class="num">414</td><td class="num">40</td><td class="num">5 笔</td><td class="num">1 笔</td></tr>
+    <tr><td>1</td><td class="num">1,116 / 1,186 (94.1%)</td><td class="num">461</td><td class="num">655</td><td class="num">61</td><td class="num">12 笔</td><td class="num">4 笔</td></tr>
+    <tr><td>2</td><td class="num">1,088 / 1,186 (91.7%)</td><td class="num">260</td><td class="num">828</td><td class="num">81</td><td class="num">21 笔</td><td class="num">6 笔</td></tr>
+  </tbody>
+</table>
+
+<p>即使限价单 96% 能在下一根成交，收益仍从 $111k 降到 $77k/61k/47k：<strong>逆向选择</strong>——价格没走到你的限价时你被迫继续持有，最后常常吃到止损；而“开盘即成交”那部分其实不是 maker。1 分钟路径引擎的预注册结果也一致：taker_1tick_per_contract +$2,484.8；在 fill bar close 起挂阶梯限价的 ladder_bar_close_per_contract 只有 +$3,669.8（仅多 $1,185 / 1,306 笔，约 $0.9/笔）；ladder_entry_price_PER_CONTRACT −$4,450.2；all_limit_per_contract −$16,586.8；maker_entry_limit_per_contract（触价后限价入场）−$17,371.8；hold_full_bar（多持一根）−$17,620.2。</p>
+
+<h3>9.5 持仓到下一次条件触发时仍未平仓的次数</h3>
+<ul>
+  <li><strong>市价平仓基线</strong>：0 次。持仓总在下一根开盘（或 entry bar 收盘）平掉，早于下一根 bar 内的突破信号；但<strong>出场 bar 本身</strong>也满足 50 根突破条件的情况有 675/1,248（close_confirmed）、489/1,265（adverse）、682/1,247（none）——冻结规则 <code>allow_entry_in_exit_bar=false</code> 会跳过这些信号。</li>
+  <li><strong>maker 限价平仓变体</strong>：跨过下一根仍未平的笔数（close_confirmed）：k=0 为 5 笔，k=1 为 12 笔，k=2 为 21 笔（各 1,248 笔中）；其中持仓期间出现新突破信号的分别为 1 / 4 / 6 笔。adverse 下为 3 / 10 / 19 笔（信号 1 / 4 / 6 笔）。</li>
+</ul>
+
+<h3>9.6 应该怎么挂开仓单、平仓单</h3>
+<ul>
+  <li><strong>开仓</strong>：stop-market。多头止损买单位于 50 根最高点，空头止损卖单位于 50 根最低点；一边成交立即撤另一边（OCO）；每日上限 2 笔；16:00 CT（17:00 ET）收盘后及其后不挂新单；平仓 bar 不允许新开仓。不要用 limit-after-touch / 全限价开仓（引擎实测 −$17,372 / −$16,587，对比 stop 入场 +$2,485）。</li>
+  <li><strong>保护性止损</strong>：成交后立刻挂 reduce-only stop-market：多头 entry − 50 点，空头 entry + 50 点。Nautilus 的 30m bar-only 回测无法在同 bar 内执行保护止损；要精确必须先有 tick/1 分钟路径。</li>
+  <li><strong>平仓</strong>：首选 reduce-only market，在下一根开盘（bar-only Nautilus 中表现为 entry bar 收盘）成交；不要用裸 maker 限价（见 9.4，逆向选择使总收益下降）。若要试 maker，只能用带 fallback market rung 的 ladder，并按 1 分钟数据预注册；收益增量约 $0.9/笔。</li>
+  <li><strong>资金</strong>：本金=1 手保证金（100% 占用）时 $1,000 止损名义上占 2.37%（多）/2.52%（空），但保证金没有任何缓冲，任何亏损即追保；要真正执行止损，账户需 ≥ $43,114（多）/$40,719（空）。</li>
+</ul>
+
+<h3>9.7 本轮复跑</h3>
+<pre>python3 verification/design/scripts/nq30_execution_study.py
+python3 verification/design/scripts/nq30_nautilus_backtest.py
+# 输出：verification/design/output/nq30_execution_study.json
+#       verification/design/output/nq30_nautilus/{metrics.json,trades_*.csv}</pre>
+
 <p><a href="对话.html">← 返回 对话.html</a></p>
 
 </body>
