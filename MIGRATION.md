@@ -109,7 +109,7 @@ LAKE_ROOT <share>/1barAlgo/data/datalake/03_governed_lake/v2_parquet_lake  exist
 
 | 类别 | 内容 | 恢复方式 |
 | --- | --- | --- |
-| OKX / 加密交易所方向 | `nautilus/okx_*.py`（9 个）、`nautilus/okx_data/`、`nautilus/symbol_sweep.py`、`nautilus/venue_specs.py`、`nautilus/lookahead_check.py`、`macro/ablation.py`、`macro/factor_bridge.py`、`operator/`、`vendor/alphakiln/`、`results/{okx,operator,ablation,calibration,lookahead,symbols}/`、`docs/`、`对话.html`、`.audit/` | `git show 072d33c:research/alphakiln-1ruleAlgo/...` |
+| OKX / 加密交易所方向 | `nautilus/okx_*.py`（9 个）、`nautilus/okx_data/`、`nautilus/symbol_sweep.py`、`nautilus/venue_specs.py`、`nautilus/lookahead_check.py`、`macro/ablation.py`、`macro/factor_bridge.py`、`operator/`、`vendor/alphakiln/`、`results/{okx,operator,ablation,calibration,lookahead,symbols}/`、`docs/`、`.audit/`（`对话.html` 已于 2026-12-15 从归档取回，见 `对话2.html`） | `git show 072d33c:research/alphakiln-1ruleAlgo/...` |
 | Numerai 竞赛方向 | `example-scripts/`（含 v6.0 数据，数据另存 `data/numerai-v6.0/`）、`numerai-cli/`、`numerai-tools/` | 上游 GitHub（`numerai/example-scripts`、`numerai/numerai-cli`、`numerai/numerai-tools`） |
 | 已被正式文档取代的过程记录 | `experiment.md`、`product_backtest.md`、`MACRO_MICRO_AUDIT.md` | `git show 072d33c:research/numerai-1ruleAlgo/...` |
 | 缓存与中间产物 | `__pycache__/`、`.pytest_cache/`、`audit/cache/`、`engine/results/` | 重跑对应脚本即可重建 |
@@ -167,13 +167,21 @@ LAKE_ROOT <share>/1barAlgo/data/datalake/03_governed_lake/v2_parquet_lake  exist
 - 在分享盘上直接 `git init` 会失败（chmod 不支持）。工作区根目录的 `.git` 是从本机克隆好的仓库**复制**过去的，并设了 `core.fileMode=false`、`core.symlinks=false`，所以 `git status` / `git log` 在分享盘上直接可用
 - 复制过来的 `.git` 里 `origin` 指向 `https://github.com/jssyxd/1ruleAlgo.git`。分享盘上的提交要推送时，用 `git push` 即可；凭据用 `git-credential` 或 `GIT_ASKPASS` 提供，不要把 token 写进远端 URL
 
-### 分享盘上的仓库状态（2026-12-13）
+### 分享盘上的仓库状态（2026-12-15）
 
 ```
-main  c4d83f8  fix(gitignore): drop the quotes around the VPS credential pattern
+main  a732929  Add 对话.html back and a supplementary re-check of its backtest numbers
+      ad39963  fix(claims): make every claim script run from the repo alone
+      3589cac  fix(claims): make the two claim scripts run from the repo alone
+      d7e9aef  docs: record the share's repo state and point the re-run at the evidence dir
+      c4d83f8  fix(gitignore): drop the quotes around the VPS credential pattern
       aa193dd  chore(cleanup): keep only the NQ one-bar strategy and its verification trail
       072d33c  chore(repo): restructure into workspace layout   ← 归档提交，被删内容都在这里
       58cbab7  chore(audit): record the sizing cross-check ...   ← 原 alphakiln 仓库的 HEAD
 ```
 
-分支只有 `main`。原 `alphakiln-1ruleAlgo` 子仓库的历史没有丢：它的 25 个提交都在根仓库历史里（`072d33c` 用 `git mv` 把子仓库并进来），所以分享盘上那个 17 MB 的嵌套 `.git` 已删除。
+分支只有 `main`。2026-12-15 把 GitHub 仓库删除后同名重建，清掉了 10 条已关闭的 PR 记录（GitHub 不支持删 PR，只能连同仓库重建）；重建后 `main` = `a732929`，227 个文件与分享盘逐文件一致。
+
+`对话.html`（2026-12-04 的审计记录）已从归档提交取回放到 `research/alphakiln-1ruleAlgo/对话.html`；`对话2.html` 记录 2026-12-15 的复核轮次，后续补充接在它后面。两者的复核脚本在 `verification/design/scripts/dialogue_rereun.py`，输出 `verification/design/output/dialogue_rereun.json`。
+
+原 `alphakiln-1ruleAlgo` 子仓库的历史没有丢：它的 25 个提交都在根仓库历史里（`072d33c` 用 `git mv` 把子仓库并进来），所以分享盘上那个 17 MB 的嵌套 `.git` 已删除。
