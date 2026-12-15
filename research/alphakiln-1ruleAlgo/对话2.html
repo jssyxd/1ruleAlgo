@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会话记录（补充）· 对 对话.html 回测结果的复核</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 66rem; padding: 2rem 1.25rem 4rem;
+         font: 16px/1.7 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 1.7rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 1px solid #8884; padding-bottom: .3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.6rem; }
+  p, li { margin: .5rem 0; }
+  .meta { color: #6b7280; font-size: .9rem; margin-bottom: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92rem; }
+  th, td { border: 1px solid #8884; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #8881; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em;
+         background: #8881; padding: .1rem .3rem; border-radius: 3px; }
+  .bad { color: #b91c1c; font-weight: 600; }
+  .good { color: #15803d; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .bad { color: #f87171; } .good { color: #4ade80; } }
+  ul, ol { padding-left: 1.4rem; }
+  pre { background: #8881; padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; font-size: .88rem; }
+</style>
+</head>
+<body>
+
+<h1>会话记录（补充）</h1>
+<p class="meta">接续 <code>对话.html</code>（2026-12-04）· 本文件记录 2026-12-15 的复核轮次 · 后续补充继续在本文件接上。</p>
+
+<h2>一、结论</h2>
+
+<p><strong>数字是真的，可复现。</strong> <code>对话.html</code> §2.5 的 8 行"发布规则结果"用仓库里的 <code>audit/one_bar_audit.py</code>、同一批数据窗口重跑，8/8 逐项完全一致（笔数、总净、回撤、夏普）。不是编造。</p>
+
+<p><strong>但"美丽的回测结果"不能当作策略有效的证据。</strong> 它们同时建立在以下假设上：</p>
+<ol>
+  <li><span class="bad">零成本</span>：表里"总净收益"其实是毛收益（<code>cost=0</code>），无佣金、无滑点。BTC/ETH/SOL 的毛均笔只有 5.5 / 11.3 / 9.3 bps，低于永续 taker 往返（约 10 bps）和现货往返（约 20 bps）；加 5 bps 后 BTC 由 +$86,360 转为 −$25,882（独立数据实测），ETH/SOL 也几乎归零。</li>
+  <li><span class="bad">期货/ETF 只有约 60 天</span>：NQ 86 笔、ES 88 笔、YM 94 笔、QQQ 53 笔、SPY 54 笔。表中的夏普 3.46、卡玛 28.71（年化净额 $163,349）是把 2 个月（0.19 年）直接年化。后来用 3 年 1 分钟路径数据的验证结果：NQ 带 $1,000 止损只有 +$24,350、夏普 0.0297、回撤 −$20,215。</li>
+  <li><span class="bad">止损语义写的是 close_confirmed</span>：只有本根 K 线收盘穿过止损价才计止损（NQ 触发率 14.0%）。真实止损单触价即出（adverse_extreme，触发率 59.3%），此时 NQ 从 +$31,510 变 −$41,595、回撤 −$42,895。结果的符号由这条未写明的 K 线内假设决定。</li>
+  <li><span class="bad">ES 合约乘数写错</span>：脚本与规格用 $5/点，CME E-mini S&amp;P 500 (ES) 实际是 <strong>$50/点</strong>（$5 是 Micro E-mini MES）。$1,000 止损应为 20 点而非 200 点；ES 行的美元数值少了一个零，止损可达性、金额、成本结论都受影响。详见第五节第 1 条。</li>
+</ol>
+
+<p>用数据湖里更长、更干净的 30m 数据独立重跑（第四节）：零成本 + close_confirmed 下多数市场仍为正，但换成 adverse_extreme 或加上很小的成本后大面积翻负。所以 <code>对话.html</code> §2.6 自己的结论——"规则在当前发布框架下不可交易"——是对的；§2.5 的漂亮表格是样本窗口与假设的产物。</p>
+
+<h2>二、对话.html 是怎么产生的</h2>
+
+<p>从本仓库的 Git 历史和会话存档（<code>agent-sessions/omp/sessions/-桌面-alphakiln-1ruleAlgo/2026-12-04T11-55-55…jsonl</code>）可还原：</p>
+<ul>
+  <li><strong>2026-12-04 11:57 UTC</strong>：用户让 Agent 阅读并理解 GitHub 上的 alphakiln 仓库。</li>
+  <li><strong>14:59 UTC</strong>：用户贴入一段 Grok 对话（关于 Breakout Trading Academy 的 one-rule-one-bar 策略，含"$1,000 止损约 20 点""多数日子少于 2 笔"等说法），并给出帖子链接，要求"严格独立审计"。Agent 用 reader 抓取了 breakouttradingacademy.com 的帖子与 x.com/onlybreakouts/status/2127847732111171711 的线程，然后写了 <code>audit/one_bar_audit.py</code>、<code>verify_sim.py</code>、<code>published_numbers.py</code> 等脚本并运行，产出 <code>audit/results/metrics.csv</code>、<code>coverage.csv</code> 和逐笔 CSV。</li>
+  <li><strong>15:33 UTC</strong>：用户要求"策略文件写给我，把本项目推送到我的 github 开个新仓库 1ruleAlgo，本 session 内所有对话也汇总成为 对话.html 文档 传到仓库里"。</li>
+  <li><strong>15:35 UTC</strong>：Agent 写出 199 行的 <code>对话.html</code>，与审计代码、结果一起提交为 <code>d6770cc</code>（2026-12-04 23:35 CST，"Add one-rule-one-bar strategy spec, independent audit and session record"）。</li>
+</ul>
+<p>因此 <code>对话.html</code> 是 Agent 在会话结束时写的综述，不是逐字转录；文字是转述，数字来自同 session 的审计脚本输出。§2.3 引用的 Adam Grimes 2026-12-02 的 X 回复（"2026 年亏损约 $15,000、单合约回撤接近 $40,000"）在当时抓取的 X 线程文本里确实存在；但 NQZ26 维持保证金 $43,079 / $41,098 是二手引用，仓库内没有可追溯的原始链接。§1 的 AlphaKiln "深读"来自同一 session 的 clone 与运行，该上游副本已随清理移除，本地无法复核。</p>
+
+<h2>三、第一轮回测：与 对话.html 贴合</h2>
+
+<p>用仓库自带的 <code>audit/one_bar_audit.py</code> 重跑。数据窗口对齐到原审计：加密币安现货 30m 月度档案 2020-01 … 2026-10（原运行 2026-11 月档下载失败被跳过），期货/ETF 用 Yahoo 60d 30m 缓存（2026-09-25 … 2026-12-04，与 <code>audit/run.log</code> 一致）：</p>
+
+<table>
+  <thead><tr><th>市场</th><th>原表笔数</th><th>原表总净</th><th>重跑笔数</th><th>重跑总净</th><th>最大回撤</th><th>夏普</th><th>结果</th></tr></thead>
+  <tbody>
+    <tr><td>BTCUSDT</td><td class="num">4,250</td><td class="num">+$112,309.57</td><td class="num">4,250</td><td class="num">+$112,309.57</td><td class="num">−$7,862.64</td><td class="num">2.351</td><td class="good">MATCH</td></tr>
+    <tr><td>ETHUSDT</td><td class="num">4,330</td><td class="num">+$9,728.65</td><td class="num">4,330</td><td class="num">+$9,728.65</td><td class="num">−$479.31</td><td class="num">3.271</td><td class="good">MATCH</td></tr>
+    <tr><td>SOLUSDT</td><td class="num">4,088</td><td class="num">+$276.10</td><td class="num">4,088</td><td class="num">+$276.10</td><td class="num">−$19.75</td><td class="num">1.972</td><td class="good">MATCH</td></tr>
+    <tr><td>NQ=F</td><td class="num">86</td><td class="num">+$31,510.00</td><td class="num">86</td><td class="num">+$31,510.00</td><td class="num">−$5,690.00</td><td class="num">3.456</td><td class="good">MATCH</td></tr>
+    <tr><td>ES=F</td><td class="num">88</td><td class="num">+$336.25</td><td class="num">88</td><td class="num">+$336.25</td><td class="num">−$668.75</td><td class="num">0.943</td><td class="good">MATCH</td></tr>
+    <tr><td>YM=F</td><td class="num">94</td><td class="num">+$1,145.00</td><td class="num">94</td><td class="num">+$1,145.00</td><td class="num">−$2,430.00</td><td class="num">0.739</td><td class="good">MATCH</td></tr>
+    <tr><td>QQQ</td><td class="num">53</td><td class="num">+$2,060.88</td><td class="num">53</td><td class="num">+$2,060.88</td><td class="num">−$1,099.68</td><td class="num">2.489</td><td class="good">MATCH</td></tr>
+    <tr><td>SPY</td><td class="num">54</td><td class="num">−$452.29</td><td class="num">54</td><td class="num">−$452.29</td><td class="num">−$1,038.59</td><td class="num">−1.155</td><td class="good">MATCH</td></tr>
+  </tbody>
+</table>
+
+<p>备注：如果让加密数据带上 2026-11 月（重跑默认），BTC 为 4,302 笔 / +$117,854.58，ETH 4,383 笔 / +$9,898.03，SOL 4,140 笔 / +$278.68 —— 变化不大。ES 这行的精确复现用的是原脚本的错误乘数（$5/点），修正值见第五节第 1 条。</p>
+
+<h2>四、第二轮回测：独立数据（数据湖 30m）</h2>
+
+<p>把同一份 <code>simulate</code> 放到数据湖里更长的 30m 数据上（<code>verification/design/scripts/dialogue_rereun.py</code> → <code>verification/design/output/dialogue_rereun.json</code>）。窗口分别是：crypto 永续 2020-12 … 2026-12；指数 CFD 2019-01 … 2026-10；QQQ/SPY 只取美股常规时段 2020-12 … 2026-12。US500 用修正后的 $50/点。</p>
+
+<table>
+  <thead><tr><th>系列（窗口，K 线数）</th><th>published（close_confirmed, 0 成本）</th><th>stop_none</th><th>stop_adverse</th><th>+5 bps（no stop）</th><th>+20 bps（no stop）</th><th>published + $4.20/手</th></tr></thead>
+  <tbody>
+    <tr><td>BTCUSDT-perp（105,307）</td><td class="num">3,730 笔 +$86,360<br>DD −$7,886, 夏普 1.94</td><td class="num">+$80,876</td><td class="num">−$21,878<br>DD −$36,893</td><td class="num">−$25,882</td><td class="num">−$346,157</td><td class="num">+$70,694</td></tr>
+    <tr><td>ETHUSDT-perp（105,309）</td><td class="num">3,785 笔 +$7,078<br>DD −$537, 夏普 2.54</td><td class="num">+$7,078</td><td class="num">+$7,078</td><td class="num">+$2,397</td><td class="num">−$11,645</td><td class="num">−$8,819</td></tr>
+    <tr><td>SOLUSDT-perp（105,069）</td><td class="num">3,932 笔 +$218<br>DD −$20, 夏普 1.62</td><td class="num">+$218</td><td class="num">+$218</td><td class="num">+$27</td><td class="num">−$546</td><td class="num">−$16,296</td></tr>
+    <tr><td>USTEC-cfd（90,540，NQ 代理）</td><td class="num">3,620 笔 +$358,161<br>DD −$8,925, 夏普 3.60</td><td class="num">+$268,353</td><td class="num">−$503,253<br>DD −$516,998</td><td class="num">−$300,712</td><td class="num">−$2,007,906</td><td class="num">+$342,957</td></tr>
+    <tr><td>US500-cfd（90,448，ES 代理，$50/点）</td><td class="num">3,633 笔 +$96,994<br>DD −$11,331, 夏普 1.70</td><td class="num">+$71,185</td><td class="num">−$131,280<br>DD −$142,090</td><td class="num">−$350,136</td><td class="num">−$1,614,098</td><td class="num">+$81,735</td></tr>
+    <tr><td>US30-cfd（90,530，YM 代理）</td><td class="num">3,614 笔 +$45,313<br>DD −$8,634, 夏普 0.99</td><td class="num">+$22,828</td><td class="num">−$75,041<br>DD −$86,666</td><td class="num">−$299,440</td><td class="num">−$1,266,245</td><td class="num">+$30,135</td></tr>
+    <tr><td>QQQ-etf RTH（19,578）</td><td class="num">1,704 笔 +$3,949<br>DD −$6,011, 夏普 0.31</td><td class="num">+$3,949</td><td class="num">+$2,866</td><td class="num">−$33,643</td><td class="num">−$146,419</td><td class="num">−$3,208</td></tr>
+    <tr><td>SPY-etf RTH（19,578）</td><td class="num">1,718 笔 +$7,950<br>DD −$2,722, 夏普 0.73</td><td class="num">+$7,950</td><td class="num">+$6,892</td><td class="num">−$36,540</td><td class="num">−$170,010</td><td class="num">+$735</td></tr>
+  </tbody>
+</table>
+
+<p>观察：</p>
+<ul>
+  <li>零成本、乐观止损语义下，$ 方向与原表大体一致（BTC/ETH/SOL 与指数均正），但量级明显不同（BTC 6 年 +$86k vs 原表 6.8 年 +$112k；USTEC 7.75 年 +$358k 是 0 成本）。</li>
+  <li>止损语义一换（adverse_extreme），BTC、USTEC、US500、US30 全部由正转负，回撤放大数十倍。这与 <code>对话.html</code> §2.5 敏感性表对 NQ 的结论相同。</li>
+  <li>加成本后：5 bps 就让 BTC 转负；20 bps 全部为负；$4.20/手的往返成本让 ETH、SOL、QQQ 转负，SPY 仅剩 +$735。</li>
+  <li>零成本下 QQQ/SPY 的 6 年收益只有 +$3.9k/+$8k（100 股口径），与 60 天表里的 +$2,061 不是一回事：60 天刚好买到了 2026-09 … 12 这段行情。</li>
+</ul>
+
+<h2>五、对话.html 的明显疏漏与错误</h2>
+
+<ol>
+  <li><strong>ES 合约乘数写错（$5 应为 $50）。</strong>
+    <code>audit/one_bar_audit.py:58</code> 与 <code>strategy/one_rule_one_bar.md</code> §4 都把 <code>ES=F</code> 的每点美元写成 5.0。CME 的 E-mini S&amp;P 500 (ES) 合约单位是 $50 × 指数（$5 是 Micro E-mini）。后果：
+    <ul>
+      <li>"ES 的 $1,000 止损 = 200 点"应为 <strong>20 点</strong>；"振幅达到止损的 K 线占比 0%"应为 <strong>20.24%</strong>（2,253 根 30m K 线里 456 根 high−low ≥ 20）。</li>
+      <li>ES 行的美元值 ×10：published 总净 <strong>+$336.25 → +$6,262.50</strong>，均笔 +$3.82 → +$71.16，回撤 −$668.75 → −$6,437.50，夏普 0.94 → 1.88（止损触发率 0 → 3.4%）。</li>
+      <li>若按更接近真实止损单的 adverse_extreme：<strong>−$16,312.50</strong>，回撤 −$19,400，夏普 −6.24（触发率 20.5%）。</li>
+      <li>"ES 毛均笔 $3.82，加 $5 往返成本即转负"不再成立（修正后均笔 $71.16，即使 adverse 也不是这个数）。</li>
+      <li>bps 列的比较不受乘数影响，但修正止损距离后 ES 的成交集合变了，原表 ES 行整体作废。</li>
+    </ul>
+  </li>
+  <li><strong>止损语义 close_confirmed 是偏乐观的边界。</strong> 30 分钟 K 线无法知道入场后的反向极值是否发生在入场之前，所以只能用区间报。真实止损单触价即出（adverse_extreme）：原表 NQ 的披露里 14.0% ↔ 59.3%，+$31,510 ↔ −$41,595；独立数据里 USTEC +$358,161 ↔ −$503,253。原表有敏感性表，但摘要表只列 close_confirmed 行。</li>
+  <li><strong>"总净收益"实为毛收益。</strong> 代码 <code>cost_per_trade=0, cost_bps=0</code>，所有"净"等于毛；文字口径里写了"不计成本"，但表头用"净"字。BTC 等加密的毛均笔仅 5.5 / 11.3 / 9.3 bps，和成本同一量级。</li>
+  <li><strong>年化指标来自 0.19–0.23 年。</strong> NQ/ES/YM 的数据只有 61 天（<code>years=0.193</code>），QQQ/SPY 只有 0.230 年；表中的夏普 3.46、索提诺 9.68、卡玛 28.71、年化净额 $163,349 都是把半个月/两个月外推。86–94 笔的样本量不足以支撑这些数字。</li>
+  <li><strong>Yahoo 30m 数据质量被低估、换月未处理。</strong> 覆盖表显示 NQ 2,251 根 / 61 天 ≈ 36.9 根/日，对比全时段 48 根/日 缺了约 23%（文中说约 20%）；<code>NQ=F</code> 是 Yahoo 的连续前月合约，规格 §5 却写"默认单一近月合约，不做连续拼接"——实际拿到的正是连续拼接序列，且 50 根窗口跨过换月跳空时会产生伪突破。</li>
+  <li><strong>"每自然日 1.70–1.80 笔（加密）/1.41–1.54（期货）"与 <code>metrics.csv</code> 的 <code>trades_per_day</code>（1.87–1.96）用了两个分母</strong>：前者是除以日历日，后者是除以有交易的日子，文中没说明，容易和 2.2 的"至少 59% 的交易日打满"混起来读。</li>
+  <li><strong>"75% 至 94% 的日子有交易"不覆盖 QQQ/SPY</strong>：QQQ 与 SPY 都是 32/60 = 53%（<code>metrics.csv</code> days_with_trades / coverage days）。</li>
+  <li><strong>单合约的美元金额横向不可比。</strong> 1 手 BTC（约 $100k 名义）和 1 手 SOL（约 $150 名义）都被计作"1 合约"，所以 "总净收益 +$112,310" 与 "+$276" 并列没有经济意义；只有"均笔 bps"可比，而那列只有个位数 bps。</li>
+  <li><strong>多假设、无多重检验。</strong> 8 个市场 × 12 个变体（lookback 20/50/100、每日上限、止损模型、成本、费率）= 96 个结果；NQ lookback20 是 −$620、lookback100 是 +$15,885，只有 lookback50 是 +$31,510。表里只列 published 行。</li>
+  <li><strong>外部引用无法复核。</strong> §2.3 的 NQZ26 维持保证金 $43,079/$41,098 没有链接；Grok 的"5000 笔累计约 20 万美元"等是转述（数字在 Grok 原文里，不在 BTA 帖子里——§2.2 的"无法证实"判断正确）。Adam Grimes 的 X 回复可在会话存档的 X 抓取文本中找到。</li>
+  <li><strong>记录性质。</strong> 文件是 Agent 写的综述（并非逐字对话），且 12 天后的深度验证（DESIGN/SIZING/VERIFICATION，2026-12-12）已推翻其衍生用法：在 NQ 3 年 1 分钟路径上，带 $1,000 止损的总结果只是 <strong>+$24,350</strong>、夏普 0.0297、回撤 −$20,215；无止损 +$76,105、夏普 0.0817；定仓 +$107,595、夏普 0.0919。与"$31,510 / 夏普 3.46 / 卡玛 28.71"不是同一个量级。</li>
+</ol>
+
+<h2>六、与后续验证（2026-12-12）的对照</h2>
+
+<table>
+  <thead><tr><th>口径</th><th>数据</th><th>笔数</th><th>总净</th><th>均笔</th><th>夏普</th><th>最大回撤</th></tr></thead>
+  <tbody>
+    <tr><td>对话.html NQ</td><td>Yahoo 30m，61 天，close_confirmed，0 成本</td><td class="num">86</td><td class="num">+$31,510</td><td class="num">+$366.40</td><td class="num">3.46</td><td class="num">−$5,690</td></tr>
+    <tr><td>NQ 引擎，$1,000 止损（手数 1）</td><td>1 分钟路径，2022-12 … 2025-12</td><td class="num">1,305</td><td class="num">+$24,350</td><td class="num">+$18.66</td><td class="num">0.0297</td><td class="num">−$20,215</td></tr>
+    <tr><td>NQ 引擎，无止损</td><td>同上</td><td class="num">1,301</td><td class="num">+$76,105</td><td class="num">+$58.50</td><td class="num">0.0817</td><td class="num">−$14,045</td></tr>
+    <tr><td>NQ 引擎，无止损 + $1,000 预算/1xATR 定仓</td><td>同上</td><td class="num">1,301</td><td class="num">+$107,595</td><td class="num">+$82.70</td><td class="num">0.0919</td><td class="num">−$14,025</td></tr>
+    <tr><td>宏观层 adverse-first，$1,000 止损（multiplier=20）</td><td>30m，2022-12 … 2025-12</td><td class="num">1,316</td><td class="num">−$265,615</td><td class="num">−$201.84</td><td class="num">—</td><td class="num">—</td></tr>
+  </tbody>
+</table>
+
+<h2>七、复跑方式</h2>
+
+<pre># 1) 精确复现 对话.html（需要 2026-12-04 那次的 Yahoo 60d 缓存；否则 Yahoo 会返回当前 60 天）
+cd research/alphakiln-1ruleAlgo
+python3 audit/one_bar_audit.py --out audit/results --cache audit/cache --crypto-end 2026-10
+
+# 2) 独立数据（数据湖 30m，8 个系列）
+cd &lt;workspace root&gt;
+python3 verification/design/scripts/dialogue_rereun.py
+# 输出：verification/design/output/dialogue_rereun.json</pre>
+
+<h2>八、待办</h2>
+<ul>
+  <li>把 <code>audit/one_bar_audit.py</code> 与 <code>strategy/one_rule_one_bar.md</code> §4 的 ES 乘数从 5.0 改为 50.0，并重跑 <code>audit/results/</code> 与 <code>stop_reachability.csv</code>（同时修正 SIZING.md 里"ES 乘数 5，$1,000 能买 17 手"的说法）。本文件保留 2026-12-04 快照 <code>对话.html</code> 不改，只记录修正值。</li>
+  <li>把 <code>对话.html</code> §2.5 的表头"总净收益"改为"毛收益（零成本）"，或补一行零成本声明。</li>
+</ul>
+
+<p><a href="对话.html">← 返回 对话.html</a></p>
+
+</body>
+</html>

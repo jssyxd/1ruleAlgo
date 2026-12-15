@@ -1,0 +1,530 @@
+{
+ "BTCUSDT-perp": {
+  "bars": 105307,
+  "first": "2020-12-01 00:00:00+00:00",
+  "last": "2026-12-03 23:30:00+00:00",
+  "median_bar_range": 235.09999999999127,
+  "published_close_confirmed": {
+   "trades": 3730,
+   "win_rate": 0.4858,
+   "avg_net": 23.15,
+   "total_net": 86359.69,
+   "max_dd": -7885.6,
+   "sharpe": 1.937,
+   "profit_factor": 1.256,
+   "stop_hit_rate": 0.004
+  },
+  "stop_none": {
+   "trades": 3730,
+   "win_rate": 0.4858,
+   "avg_net": 21.68,
+   "total_net": 80876.1,
+   "max_dd": -7885.6,
+   "sharpe": 1.784,
+   "profit_factor": 1.236,
+   "stop_hit_rate": 0.0
+  },
+  "stop_adverse": {
+   "trades": 3730,
+   "win_rate": 0.4724,
+   "avg_net": -5.87,
+   "total_net": -21878.4,
+   "max_dd": -36893.41,
+   "sharpe": -0.44,
+   "profit_factor": 0.948,
+   "stop_hit_rate": 0.0346
+  },
+  "no_stop_cost_5bps": {
+   "trades": 3730,
+   "win_rate": 0.4196,
+   "avg_net": -6.94,
+   "total_net": -25882.17,
+   "max_dd": -39394.22,
+   "sharpe": -0.572,
+   "profit_factor": 0.935,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_20bps": {
+   "trades": 3730,
+   "win_rate": 0.2869,
+   "avg_net": -92.8,
+   "total_net": -346156.97,
+   "max_dd": -349060.42,
+   "sharpe": -7.495,
+   "profit_factor": 0.433,
+   "stop_hit_rate": 0.0
+  },
+  "published_cost_4.20": {
+   "trades": 3730,
+   "win_rate": 0.4764,
+   "avg_net": 18.95,
+   "total_net": 70693.69,
+   "max_dd": -8620.6,
+   "sharpe": 1.586,
+   "profit_factor": 1.205,
+   "stop_hit_rate": 0.004
+  }
+ },
+ "ETHUSDT-perp": {
+  "bars": 105309,
+  "first": "2020-12-01 00:00:00+00:00",
+  "last": "2026-12-03 23:30:00+00:00",
+  "median_bar_range": 13.8900000000001,
+  "published_close_confirmed": {
+   "trades": 3785,
+   "win_rate": 0.4787,
+   "avg_net": 1.87,
+   "total_net": 7078.2,
+   "max_dd": -536.55,
+   "sharpe": 2.54,
+   "profit_factor": 1.371,
+   "stop_hit_rate": 0.0
+  },
+  "stop_none": {
+   "trades": 3785,
+   "win_rate": 0.4787,
+   "avg_net": 1.87,
+   "total_net": 7078.2,
+   "max_dd": -536.55,
+   "sharpe": 2.54,
+   "profit_factor": 1.371,
+   "stop_hit_rate": 0.0
+  },
+  "stop_adverse": {
+   "trades": 3785,
+   "win_rate": 0.4787,
+   "avg_net": 1.87,
+   "total_net": 7078.2,
+   "max_dd": -536.55,
+   "sharpe": 2.54,
+   "profit_factor": 1.371,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_5bps": {
+   "trades": 3785,
+   "win_rate": 0.4367,
+   "avg_net": 0.63,
+   "total_net": 2397.46,
+   "max_dd": -889.47,
+   "sharpe": 0.862,
+   "profit_factor": 1.111,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_20bps": {
+   "trades": 3785,
+   "win_rate": 0.3339,
+   "avg_net": -3.08,
+   "total_net": -11644.77,
+   "max_dd": -11849.78,
+   "sharpe": -4.179,
+   "profit_factor": 0.614,
+   "stop_hit_rate": 0.0
+  },
+  "published_cost_4.20": {
+   "trades": 3785,
+   "win_rate": 0.3408,
+   "avg_net": -2.33,
+   "total_net": -8818.8,
+   "max_dd": -8854.7,
+   "sharpe": -3.176,
+   "profit_factor": 0.69,
+   "stop_hit_rate": 0.0
+  }
+ },
+ "SOLUSDT-perp": {
+  "bars": 105069,
+  "first": "2020-12-01 00:00:00+00:00",
+  "last": "2026-12-03 23:30:00+00:00",
+  "median_bar_range": 0.6799999999999997,
+  "published_close_confirmed": {
+   "trades": 3932,
+   "win_rate": 0.4799,
+   "avg_net": 0.06,
+   "total_net": 218.26,
+   "max_dd": -20.5,
+   "sharpe": 1.616,
+   "profit_factor": 1.235,
+   "stop_hit_rate": 0.0
+  },
+  "stop_none": {
+   "trades": 3932,
+   "win_rate": 0.4799,
+   "avg_net": 0.06,
+   "total_net": 218.26,
+   "max_dd": -20.5,
+   "sharpe": 1.616,
+   "profit_factor": 1.235,
+   "stop_hit_rate": 0.0
+  },
+  "stop_adverse": {
+   "trades": 3932,
+   "win_rate": 0.4799,
+   "avg_net": 0.06,
+   "total_net": 218.26,
+   "max_dd": -20.5,
+   "sharpe": 1.616,
+   "profit_factor": 1.235,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_5bps": {
+   "trades": 3932,
+   "win_rate": 0.4443,
+   "avg_net": 0.01,
+   "total_net": 27.15,
+   "max_dd": -62.88,
+   "sharpe": 0.201,
+   "profit_factor": 1.026,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_20bps": {
+   "trades": 3932,
+   "win_rate": 0.3428,
+   "avg_net": -0.14,
+   "total_net": -546.18,
+   "max_dd": -574.26,
+   "sharpe": -4.003,
+   "profit_factor": 0.604,
+   "stop_hit_rate": 0.0
+  },
+  "published_cost_4.20": {
+   "trades": 3932,
+   "win_rate": 0.0043,
+   "avg_net": -4.14,
+   "total_net": -16296.14,
+   "max_dd": -16287.75,
+   "sharpe": -89.185,
+   "profit_factor": 0.002,
+   "stop_hit_rate": 0.0
+  }
+ },
+ "USTEC-cfd": {
+  "bars": 90540,
+  "first": "2019-01-02 01:00:00+00:00",
+  "last": "2026-10-01 19:00:00+00:00",
+  "median_bar_range": 25.960000000002765,
+  "published_close_confirmed": {
+   "trades": 3620,
+   "win_rate": 0.5483,
+   "avg_net": 98.94,
+   "total_net": 358160.8,
+   "max_dd": -8925.4,
+   "sharpe": 3.601,
+   "profit_factor": 1.692,
+   "stop_hit_rate": 0.0412
+  },
+  "stop_none": {
+   "trades": 3620,
+   "win_rate": 0.5483,
+   "avg_net": 74.13,
+   "total_net": 268353.4,
+   "max_dd": -16756.2,
+   "sharpe": 2.45,
+   "profit_factor": 1.442,
+   "stop_hit_rate": 0.0
+  },
+  "stop_adverse": {
+   "trades": 3620,
+   "win_rate": 0.4403,
+   "avg_net": -139.02,
+   "total_net": -503252.6,
+   "max_dd": -516997.6,
+   "sharpe": -4.688,
+   "profit_factor": 0.543,
+   "stop_hit_rate": 0.2387
+  },
+  "no_stop_cost_5bps": {
+   "trades": 3620,
+   "win_rate": 0.3669,
+   "avg_net": -83.07,
+   "total_net": -300711.55,
+   "max_dd": -300782.76,
+   "sharpe": -2.729,
+   "profit_factor": 0.674,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_20bps": {
+   "trades": 3620,
+   "win_rate": 0.1293,
+   "avg_net": -554.67,
+   "total_net": -2007906.39,
+   "max_dd": -2006376.16,
+   "sharpe": -16.259,
+   "profit_factor": 0.116,
+   "stop_hit_rate": 0.0
+  },
+  "published_cost_4.20": {
+   "trades": 3620,
+   "win_rate": 0.5431,
+   "avg_net": 94.74,
+   "total_net": 342956.8,
+   "max_dd": -9043.0,
+   "sharpe": 3.449,
+   "profit_factor": 1.654,
+   "stop_hit_rate": 0.0412
+  }
+ },
+ "US500-cfd": {
+  "bars": 90448,
+  "first": "2019-01-02 01:00:00+00:00",
+  "last": "2026-10-01 19:00:00+00:00",
+  "median_bar_range": 5.859999999999673,
+  "published_close_confirmed": {
+   "trades": 3633,
+   "win_rate": 0.515,
+   "avg_net": 26.7,
+   "total_net": 96994.0,
+   "max_dd": -11330.5,
+   "sharpe": 1.705,
+   "profit_factor": 1.288,
+   "stop_hit_rate": 0.0121
+  },
+  "stop_none": {
+   "trades": 3633,
+   "win_rate": 0.5153,
+   "avg_net": 19.59,
+   "total_net": 71184.5,
+   "max_dd": -17465.0,
+   "sharpe": 1.127,
+   "profit_factor": 1.196,
+   "stop_hit_rate": 0.0
+  },
+  "stop_adverse": {
+   "trades": 3633,
+   "win_rate": 0.4869,
+   "avg_net": -36.14,
+   "total_net": -131279.5,
+   "max_dd": -142089.5,
+   "sharpe": -2.021,
+   "profit_factor": 0.745,
+   "stop_hit_rate": 0.0724
+  },
+  "no_stop_cost_5bps": {
+   "trades": 3633,
+   "win_rate": 0.2841,
+   "avg_net": -96.38,
+   "total_net": -350136.23,
+   "max_dd": -350944.5,
+   "sharpe": -5.473,
+   "profit_factor": 0.44,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_20bps": {
+   "trades": 3633,
+   "win_rate": 0.0809,
+   "avg_net": -444.29,
+   "total_net": -1614098.42,
+   "max_dd": -1613729.35,
+   "sharpe": -22.174,
+   "profit_factor": 0.055,
+   "stop_hit_rate": 0.0
+  },
+  "published_cost_4.20": {
+   "trades": 3633,
+   "win_rate": 0.5078,
+   "avg_net": 22.5,
+   "total_net": 81735.4,
+   "max_dd": -12862.2,
+   "sharpe": 1.437,
+   "profit_factor": 1.237,
+   "stop_hit_rate": 0.0121
+  }
+ },
+ "US30-cfd": {
+  "bars": 90530,
+  "first": "2019-01-02 01:00:00+00:00",
+  "last": "2026-10-01 19:00:00+00:00",
+  "median_bar_range": 43.5,
+  "published_close_confirmed": {
+   "trades": 3614,
+   "win_rate": 0.4947,
+   "avg_net": 12.54,
+   "total_net": 45313.3,
+   "max_dd": -8633.65,
+   "sharpe": 0.991,
+   "profit_factor": 1.158,
+   "stop_hit_rate": 0.0064
+  },
+  "stop_none": {
+   "trades": 3614,
+   "win_rate": 0.4947,
+   "avg_net": 6.32,
+   "total_net": 22828.45,
+   "max_dd": -24864.5,
+   "sharpe": 0.394,
+   "profit_factor": 1.074,
+   "stop_hit_rate": 0.0
+  },
+  "stop_adverse": {
+   "trades": 3614,
+   "win_rate": 0.4795,
+   "avg_net": -20.76,
+   "total_net": -75040.5,
+   "max_dd": -86666.35,
+   "sharpe": -1.398,
+   "profit_factor": 0.805,
+   "stop_hit_rate": 0.0398
+  },
+  "no_stop_cost_5bps": {
+   "trades": 3614,
+   "win_rate": 0.275,
+   "avg_net": -82.86,
+   "total_net": -299439.96,
+   "max_dd": -301097.22,
+   "sharpe": -5.154,
+   "profit_factor": 0.418,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_20bps": {
+   "trades": 3614,
+   "win_rate": 0.0797,
+   "avg_net": -350.37,
+   "total_net": -1266245.19,
+   "max_dd": -1266286.06,
+   "sharpe": -20.77,
+   "profit_factor": 0.057,
+   "stop_hit_rate": 0.0
+  },
+  "published_cost_4.20": {
+   "trades": 3614,
+   "win_rate": 0.4817,
+   "avg_net": 8.34,
+   "total_net": 30134.5,
+   "max_dd": -10640.15,
+   "sharpe": 0.659,
+   "profit_factor": 1.102,
+   "stop_hit_rate": 0.0064
+  }
+ },
+ "QQQ-etf": {
+  "bars": 19578,
+  "first": "2020-12-04 14:30:00+00:00",
+  "last": "2026-12-03 20:30:00+00:00",
+  "median_bar_range": 1.3799999999999955,
+  "published_close_confirmed": {
+   "trades": 1704,
+   "win_rate": 0.5276,
+   "avg_net": 2.32,
+   "total_net": 3948.62,
+   "max_dd": -6010.9,
+   "sharpe": 0.306,
+   "profit_factor": 1.048,
+   "stop_hit_rate": 0.0
+  },
+  "stop_none": {
+   "trades": 1704,
+   "win_rate": 0.5276,
+   "avg_net": 2.32,
+   "total_net": 3948.62,
+   "max_dd": -6010.9,
+   "sharpe": 0.306,
+   "profit_factor": 1.048,
+   "stop_hit_rate": 0.0
+  },
+  "stop_adverse": {
+   "trades": 1704,
+   "win_rate": 0.527,
+   "avg_net": 1.68,
+   "total_net": 2865.62,
+   "max_dd": -6405.6,
+   "sharpe": 0.221,
+   "profit_factor": 1.034,
+   "stop_hit_rate": 0.0006
+  },
+  "no_stop_cost_5bps": {
+   "trades": 1704,
+   "win_rate": 0.4284,
+   "avg_net": -19.74,
+   "total_net": -33643.38,
+   "max_dd": -35506.76,
+   "sharpe": -2.617,
+   "profit_factor": 0.673,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_20bps": {
+   "trades": 1704,
+   "win_rate": 0.2077,
+   "avg_net": -85.93,
+   "total_net": -146419.4,
+   "max_dd": -146510.45,
+   "sharpe": -11.112,
+   "profit_factor": 0.193,
+   "stop_hit_rate": 0.0
+  },
+  "published_cost_4.20": {
+   "trades": 1704,
+   "win_rate": 0.5029,
+   "avg_net": -1.88,
+   "total_net": -3208.18,
+   "max_dd": -8375.6,
+   "sharpe": -0.249,
+   "profit_factor": 0.963,
+   "stop_hit_rate": 0.0
+  }
+ },
+ "SPY-etf": {
+  "bars": 19578,
+  "first": "2020-12-04 14:30:00+00:00",
+  "last": "2026-12-03 20:30:00+00:00",
+  "median_bar_range": 1.1900000000000546,
+  "published_close_confirmed": {
+   "trades": 1718,
+   "win_rate": 0.5297,
+   "avg_net": 4.63,
+   "total_net": 7950.32,
+   "max_dd": -2722.38,
+   "sharpe": 0.729,
+   "profit_factor": 1.121,
+   "stop_hit_rate": 0.0
+  },
+  "stop_none": {
+   "trades": 1718,
+   "win_rate": 0.5297,
+   "avg_net": 4.63,
+   "total_net": 7950.32,
+   "max_dd": -2722.38,
+   "sharpe": 0.729,
+   "profit_factor": 1.121,
+   "stop_hit_rate": 0.0
+  },
+  "stop_adverse": {
+   "trades": 1718,
+   "win_rate": 0.5291,
+   "avg_net": 4.01,
+   "total_net": 6892.32,
+   "max_dd": -3780.38,
+   "sharpe": 0.603,
+   "profit_factor": 1.103,
+   "stop_hit_rate": 0.0006
+  },
+  "no_stop_cost_5bps": {
+   "trades": 1718,
+   "win_rate": 0.3609,
+   "avg_net": -21.27,
+   "total_net": -36539.64,
+   "max_dd": -36593.62,
+   "sharpe": -3.371,
+   "profit_factor": 0.597,
+   "stop_hit_rate": 0.0
+  },
+  "no_stop_cost_20bps": {
+   "trades": 1718,
+   "win_rate": 0.1397,
+   "avg_net": -98.96,
+   "total_net": -170009.54,
+   "max_dd": -169926.34,
+   "sharpe": -15.14,
+   "profit_factor": 0.123,
+   "stop_hit_rate": 0.0
+  },
+  "published_cost_4.20": {
+   "trades": 1718,
+   "win_rate": 0.4994,
+   "avg_net": 0.43,
+   "total_net": 734.72,
+   "max_dd": -4205.9,
+   "sharpe": 0.067,
+   "profit_factor": 1.011,
+   "stop_hit_rate": 0.0
+  }
+ }
+}
