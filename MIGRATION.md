@@ -180,7 +180,7 @@ main  a732929  Add 对话.html back and a supplementary re-check of its backtest
       58cbab7  chore(audit): record the sizing cross-check ...   ← 原 alphakiln 仓库的 HEAD
 ```
 
-分支只有 `main`。2026-12-15 把 GitHub 仓库删除后同名重建，清掉了 10 条已关闭的 PR 记录（GitHub 不支持删 PR，只能连同仓库重建）；重建后 `main` = `a732929`，227 个文件与分享盘逐文件一致。
+分支只有 `main`。2026-12-15 把 GitHub 仓库删除后同名重建，清掉了 10 条已关闭的 PR 记录（GitHub 不支持删 PR，只能连同仓库重建）；重建后首个提交是 `a732929`，随后 `9e03d60` 更新本文件，227 个文件与分享盘逐文件一致。
 
 `对话.html`（2026-12-04 的审计记录）已从归档提交取回放到 `research/alphakiln-1ruleAlgo/对话.html`；`对话2.html` 记录 2026-12-15 的复核轮次，后续补充接在它后面。两者的复核脚本在 `verification/design/scripts/dialogue_rereun.py`，输出 `verification/design/output/dialogue_rereun.json`。
 
